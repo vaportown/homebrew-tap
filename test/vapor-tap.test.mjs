@@ -96,6 +96,9 @@ test("vapor-casks renders vapor-app and vapor-browser casks with verified GitHub
     url: caskArchiveUrl("vapor-browser", "0.7.1"),
   };
   assert.match(renderVaporCask(appRec), /cask "vapor-app" do/);
+  assert.match(renderVaporCask(appRec), /version "0\.12\.3"/);
+  assert.match(renderVaporCask(appRec), /strategy :github_releases/);
   assert.match(renderVaporCask(browserRec), /binary "#\{appdir\}\/VaporBrowser\.app\/Contents\/MacOS\/vapor-browser"/);
+  assert.doesNotMatch(renderVaporCask(browserRec), /desc ".*macOS.*"/i);
   assert.throws(() => admitVaporCaskUpdate(appRec, { ...appRec, build: "37" }), /rollback/i);
 });
