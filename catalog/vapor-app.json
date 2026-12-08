@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "product": "vapor-app",
+  "version": "0.12.4",
+  "build": "39",
+  "sha256": "2068d0309d3bd6a2944ac2df84288327402383d74c5fdaeabad5f203d2ebbfaf",
+  "url": "https://github.com/vaportown/vapor-mac/releases/download/v0.12.4/Vapor-0.12.4-macos.zip"
+}
