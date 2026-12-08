@@ -55,7 +55,7 @@ jobs:
           else
             echo "formula=false" >> "$GITHUB_OUTPUT"
           fi
-          if grep -qE '^(Casks/|catalog/|tools/yaptake-|tools/oh-cask|tools/check-yaptake|tools/check-app-cask|test/|\.github/workflows/)' <<< "$changed"; then
+          if grep -qE '^(Casks/|catalog/|tools/yaptake-|tools/vapor-casks|tools/check-yaptake|tools/check-app-cask|test/|\.github/workflows/)' <<< "$changed"; then
             echo "cask=true" >> "$GITHUB_OUTPUT"
           else
             echo "cask=false" >> "$GITHUB_OUTPUT"
@@ -108,8 +108,9 @@ jobs:
       - name: Generator syntax
         run: |
           node --check tools/brew-formula.mjs
-          node --check tools/oh-cask.mjs
-          node --check tools/oh-router-formula.mjs
+          node --check tools/vapor-casks.mjs
+          node --check tools/vapor-formula.mjs
+          node --check tools/vapor-trail-formula.mjs
           node --check tools/presence-formula.mjs
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -119,8 +120,9 @@ jobs:
           node --test test/*.test.mjs
           python3 -m unittest discover -s test -p 'test_*.py' -v
           node tools/yaptake-cask.mjs --check
-          node tools/oh-cask.mjs --check
-          node tools/oh-router-formula.mjs --check
+          node tools/vapor-casks.mjs --check
+          node tools/vapor-formula.mjs --check
+          node tools/vapor-trail-formula.mjs --check
           node tools/presence-formula.mjs --check
           bash -n tools/check-yaptake-install
           bash -n tools/check-app-cask
@@ -170,7 +172,8 @@ jobs:
           # Older runner images can predate Homebrew's tap-trust command.
           if brew command trust >/dev/null 2>&1; then
             brew trust --formula hraness/tap/vhalla
-            brew trust --formula hraness/tap/oh-router
+            brew trust --formula hraness/tap/vapor
+            brew trust --formula hraness/tap/vapor-trail
             brew trust --formula hraness/tap/presence
           fi
       - name: brew style
@@ -178,17 +181,27 @@ jobs:
       - name: brew audit
         run: |
           brew audit --strict --formula hraness/tap/vhalla
-          brew audit --strict --formula hraness/tap/oh-router
+          brew audit --strict --formula hraness/tap/vapor
+          brew audit --strict --formula hraness/tap/vapor-trail
           brew audit --strict --formula hraness/tap/presence
-      - name: Install, test and uninstall oh-router formula
-        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'oh-router')
+      - name: Install, test and uninstall vapor formula
+        if: "(runner.os == 'macOS' || runner.arch == 'X64') && contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor')"
         run: |
-          brew install hraness/tap/oh-router
-          brew test hraness/tap/oh-router
-          version_out="$(oh-router --version)"
-          grep -Fq "oh-router " <<< "$version_out"
-          brew uninstall hraness/tap/oh-router
-          test ! -d "$(brew --cellar)/oh-router"
+          brew install hraness/tap/vapor
+          brew test hraness/tap/vapor
+          version_out="$(vapor --version)"
+          grep -Fq "vapor " <<< "$version_out"
+          brew uninstall hraness/tap/vapor
+          test ! -d "$(brew --cellar)/vapor"
+      - name: Install, test and uninstall vapor-trail formula
+        if: "(runner.os == 'macOS' || runner.arch == 'X64') && contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-trail')"
+        run: |
+          brew install hraness/tap/vapor-trail
+          brew test hraness/tap/vapor-trail
+          version_out="$(trail --version)"
+          grep -Fq "vapor-trail " <<< "$version_out"
+          brew uninstall hraness/tap/vapor-trail
+          test ! -d "$(brew --cellar)/vapor-trail"
       - name: Install, test and uninstall presence formula
         if: runner.os == 'macOS' && contains(fromJSON(needs.changes.outputs.formula_audit), 'presence')
         run: |
@@ -273,10 +286,17 @@ jobs:
             command: textmock
             arg: --help
             expect: 'usage: textmock'
-          - name: OH
-            cask: oh
-            app: Oh.app
-            bundle: computer.oh.app
+          - name: Vapor
+            cask: vapor-app
+            app: Vapor.app
+            bundle: town.vapor.mac
+          - name: Vapor Browser
+            cask: vapor-browser
+            app: VaporBrowser.app
+            bundle: town.vapor.browser
+            command: vapor-browser
+            arg: --version
+            expect: 'vapor-browser '
     env:
       CASK: hraness/tap/${{ matrix.cask }}
     steps:

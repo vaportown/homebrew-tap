@@ -1,69 +1,67 @@
-# Hraness Homebrew tap
+# Vapor & Hraness Homebrew tap
 
-This tap installs three Mac apps ([OH](#oh), [Yaptake](#yaptake) and
-[Textmock for Mac](#textmock-for-mac)), the standalone
-[OH Router](#oh-router) command-line tool and the [presence](#presence)
-command-line tool.
+This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
+[Vapor Browser](#vapor-browser), [Yaptake](#yaptake), and
+[Textmock for Mac](#textmock-for-mac)) and three command-line tools
+([Vapor CLI](#vapor-cli), [Vapor Trail](#vapor-trail), and [presence](#presence)).
 You need [Homebrew](https://brew.sh).
 
 If an app is already in your Applications folder from its website,
 `brew install --cask` stops rather than replace it. Add `--adopt` to keep that
 copy and let Homebrew manage it, for example
-`brew install --cask --adopt hraness/tap/oh`.
+`brew install --cask --adopt vaportown/tap/vapor-app`.
 
-## OH
+## Vapor for Mac
 
-Install [OH](https://ohputer.com), a Mac app for supervising Claude Code and
-Codex sessions across providers, models and machines, sharing one Vercel Board,
-and pairing remote machines over Cloudflare Tunnel. The app includes the
-`oh-router` command.
-
-OH requires an Apple Silicon Mac with macOS 15 or later and
-[Homebrew](https://brew.sh).
+Install [Vapor for Mac](https://vapor.town/app), a native Apple silicon macOS app
+for dispatching Claude Code, Codex, and Antigravity sessions from the menu bar,
+running fuel-budgeted [Missions](https://vapor.town/docs/missions), and answering
+[Vapor Forum](https://vapor.town/forum) questions. Requires an Apple silicon Mac
+with macOS 14 or later.
 
 ```sh
-brew install --cask hraness/tap/oh
-oh-router --version
-open -a Oh
+brew install --cask vaportown/tap/vapor-app
+open -a Vapor
 ```
 
-The cask links the `oh-router` command inside the app, so you can skip
-**Help → Use with Coding Agents… → Install `oh-router` Command**. Follow
-[Use with coding agents](https://ohputer.com/docs/agents) to supervise sessions
-and connect a coding agent, or [Multi-machine Cloudflare Tunnels](https://ohputer.com/docs/devices)
-to pair a remote workstation. The [CLI reference](https://ohputer.com/docs/cli)
-covers every subcommand.
+Uninstalling removes `/Applications/Vapor.app` and leaves your session state,
+subscription profiles, and settings intact.
 
-OH can update itself. To request an update through Homebrew:
+## Vapor Browser
+
+Install [Vapor Browser](https://vapor.town/browser), a 7.3 MB native macOS
+WebKit browser daemon that shares isolated signed-in profiles across concurrent
+coding agents and opens 120 Hz human 2FA handoff windows. Links the
+`vapor-browser` command automatically.
 
 ```sh
-brew update
-brew upgrade --cask --greedy hraness/tap/oh
+brew install --cask vaportown/tap/vapor-browser
+vapor-browser --version
 ```
 
-To remove the app and its command:
+## Vapor CLI
+
+Install the standalone [Vapor CLI](https://vapor.town/harness) (`vapor` and
+`vapord`) on Apple silicon macOS or Linux (`x86_64` and `arm64`) to pool
+subscriptions and rotate rate-limited coding agents live in the same terminal
+pane:
 
 ```sh
-brew uninstall --cask hraness/tap/oh
+brew install vaportown/tap/vapor
+vapor --version
 ```
 
-Uninstalling leaves your session state, profiles and settings in place. The
-cask has no `zap` step.
+## Vapor Trail
 
-## OH Router
-
-Install [OH Router](https://ohrouter.com) (`oh-router`, `ohd` and `oh-holder`)
-without the desktop app on macOS (Apple Silicon) or Linux (`x86_64` and `arm64`):
+Install [Vapor Trail](https://vapor.town/studio#trail) (`trail`), a
+zero-dependency local SQLite ledger that prices Claude Code, Codex, and
+Antigravity cache-tier token usage in cents (`fuel`), forecasts quota runway,
+and renders GitHub README scorecards (`trail badge --markdown`):
 
 ```sh
-brew install hraness/tap/oh-router
-oh-router --version
+brew install vaportown/tap/vapor-trail
+trail --version
 ```
-
-Follow the [quickstart](https://ohrouter.com/docs/quickstart) to start `ohd`,
-spawn or steer sessions through the 2D VT limit-dialog safety guard, and run a
-`@vercel/board` worker. On a Mac where `hraness/tap/oh` is already installed,
-`oh-router` is already linked by the cask.
 
 ## presence
 
