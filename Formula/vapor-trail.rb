@@ -6,7 +6,6 @@ class VaporTrail < Formula
   desc "Local coding agent transcript ledger, cache-tier fuel pricing, and forecasts"
   homepage "https://vapor.town/studio#trail"
   url "https://github.com/vaportown/vapor-trail/releases/download/v0.2.1/trail-aarch64-apple-darwin"
-  version "0.2.1"
   sha256 "832582c5daeabdf643b405388ab2c4db9954c69f82bd165de423c76224d4b96a"
   license "MIT"
 

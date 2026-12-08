@@ -96,8 +96,8 @@ cask "${spec.token}" do
 
   livecheck do
     url :url
-    regex(/^v(\d+(?:\.\d+)+)$/i)
-    strategy :github_releases
+    regex(/^v(\\d+\\.\\d+\\.\\d+)$/i)
+    strategy :git
   end
 
   auto_updates true

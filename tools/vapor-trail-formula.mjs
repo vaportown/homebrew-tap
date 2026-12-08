@@ -69,7 +69,6 @@ class VaporTrail < Formula
   desc "Local coding agent transcript ledger, cache-tier fuel pricing, and forecasts"
   homepage "https://vapor.town/studio#trail"
   url "${mac.url}"
-  version "${v.version}"
   sha256 "${mac.sha256}"
   license "MIT"
 
