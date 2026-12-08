@@ -32,6 +32,6 @@ class VaporTrail < Formula
 
   test do
     assert_match "vapor-trail #{version}", shell_output("#{bin}/trail --version")
-    assert_match "models.dev", shell_output("#{bin}/trail --db #{testpath}/trail.sqlite3 baseline")
+    assert_match "monthly_api_usd", shell_output("#{bin}/trail --db #{testpath}/trail.sqlite3 baseline")
   end
 end

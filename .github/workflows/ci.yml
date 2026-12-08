@@ -315,6 +315,8 @@ jobs:
       - run: brew style --cask "$CASK"
       - name: Audit online when this change updates the cask
         if: contains(fromJSON(needs.changes.outputs.audit), matrix.cask)
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: brew audit --strict --online --cask "$CASK"
       - name: Install, adopt an existing copy and uninstall with data kept
         if: contains(fromJSON(needs.changes.outputs.audit), matrix.cask)
