@@ -22,8 +22,3 @@ The Vapor casks (`Casks/vapor-app.rb` and `Casks/vapor-browser.rb`) and the
 `tools/vapor-formula.mjs`, and `tools/vapor-trail-formula.mjs` from their
 signed `vaportown/*` GitHub releases. Edit the generators and `catalog/*.json`
 records, never the checksums directly.
-
-The presence formula follows hraness/presence's latest GitHub release through
-`tools/presence-formula.mjs` and the scheduled `Update presence` workflow, which
-also verifies the archive's build provenance. Edit the generator, never the
-checksum.
