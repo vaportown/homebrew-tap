@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "yaptake",
-  "repository": "hraness/homebrew-tap",
+  "repository": "vaportown/homebrew-tap",
   "archives": [
     {
       "version": "0.1.0",
@@ -16,7 +16,7 @@
           "sha1": "538bb67efbd8386762af77c5ca7d652716c1c96c",
           "length": 15558,
           "assetID": 749005623,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-100-7bca7e24cf3bfaf243fdf63c827c66d413f830433c1b948c38f97d3acb8cb655/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-100-7bca7e24cf3bfaf243fdf63c827c66d413f830433c1b948c38f97d3acb8cb655/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/7bca7e24cf3bfaf243fdf63c827c66d413f830433c1b948c38f97d3acb8cb655/Yapwing-0.1.0-private.sha256",
@@ -24,7 +24,7 @@
           "sha1": "7487743673acfb81a40c5e41dc86ecaa5f5db520",
           "length": 92,
           "assetID": 749005659,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-100-7bca7e24cf3bfaf243fdf63c827c66d413f830433c1b948c38f97d3acb8cb655/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-100-7bca7e24cf3bfaf243fdf63c827c66d413f830433c1b948c38f97d3acb8cb655/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/7bca7e24cf3bfaf243fdf63c827c66d413f830433c1b948c38f97d3acb8cb655/Yapwing-0.1.0-private.zip",
@@ -32,7 +32,7 @@
           "sha1": "9fcab02374349b158066b7cb871ba3b94afbf6df",
           "length": 29276277,
           "assetID": 749005735,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-100-7bca7e24cf3bfaf243fdf63c827c66d413f830433c1b948c38f97d3acb8cb655/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-100-7bca7e24cf3bfaf243fdf63c827c66d413f830433c1b948c38f97d3acb8cb655/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -49,7 +49,7 @@
           "sha1": "0f315c96a7bbb1a001a8d7a76aa066b9389f0728",
           "length": 15558,
           "assetID": 749000476,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-105-32af95695398dc28532617172141bd2b421797edabdeb97d721738728888cf45/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-105-32af95695398dc28532617172141bd2b421797edabdeb97d721738728888cf45/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/32af95695398dc28532617172141bd2b421797edabdeb97d721738728888cf45/Yapwing-0.1.0-private.sha256",
@@ -57,7 +57,7 @@
           "sha1": "1397e032910432ac8c4e35556102782530f19ecd",
           "length": 92,
           "assetID": 749000514,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-105-32af95695398dc28532617172141bd2b421797edabdeb97d721738728888cf45/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-105-32af95695398dc28532617172141bd2b421797edabdeb97d721738728888cf45/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/32af95695398dc28532617172141bd2b421797edabdeb97d721738728888cf45/Yapwing-0.1.0-private.zip",
@@ -65,7 +65,7 @@
           "sha1": "20f0f775b1c5ad0d0b4772f9644b1565e9424e7e",
           "length": 29314645,
           "assetID": 749000592,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-105-32af95695398dc28532617172141bd2b421797edabdeb97d721738728888cf45/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-105-32af95695398dc28532617172141bd2b421797edabdeb97d721738728888cf45/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -82,7 +82,7 @@
           "sha1": "ba9cbdd2098d0de858a66dca6d4ff94adf1e6cba",
           "length": 15617,
           "assetID": 749008587,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-108-ba3145b55758bfb9e76c1e453d74fe5aec6c36be131c8731be6ed05e0c12875a/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-108-ba3145b55758bfb9e76c1e453d74fe5aec6c36be131c8731be6ed05e0c12875a/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/ba3145b55758bfb9e76c1e453d74fe5aec6c36be131c8731be6ed05e0c12875a/Yapwing-0.1.0-private.sha256",
@@ -90,7 +90,7 @@
           "sha1": "3722b7649472a64a386b801fe696918c36dbfb6c",
           "length": 92,
           "assetID": 749008613,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-108-ba3145b55758bfb9e76c1e453d74fe5aec6c36be131c8731be6ed05e0c12875a/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-108-ba3145b55758bfb9e76c1e453d74fe5aec6c36be131c8731be6ed05e0c12875a/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/ba3145b55758bfb9e76c1e453d74fe5aec6c36be131c8731be6ed05e0c12875a/Yapwing-0.1.0-private.zip",
@@ -98,7 +98,7 @@
           "sha1": "38b52da591db0afe5b72559e41ec918038f98828",
           "length": 29330270,
           "assetID": 749008677,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-108-ba3145b55758bfb9e76c1e453d74fe5aec6c36be131c8731be6ed05e0c12875a/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-108-ba3145b55758bfb9e76c1e453d74fe5aec6c36be131c8731be6ed05e0c12875a/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -115,7 +115,7 @@
           "sha1": "a59f9ae5f497bae5e3ec4cb98ca508ea4f985583",
           "length": 15617,
           "assetID": 749004058,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-110-6c36cde3ef690a79edf93d6df828f8dfd6bfea78567b9318307457be07713aec/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-110-6c36cde3ef690a79edf93d6df828f8dfd6bfea78567b9318307457be07713aec/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/6c36cde3ef690a79edf93d6df828f8dfd6bfea78567b9318307457be07713aec/Yapwing-0.1.0-private.sha256",
@@ -123,7 +123,7 @@
           "sha1": "04f7a5dd1a788fef3a2c32e45c0b3aeedad37c19",
           "length": 92,
           "assetID": 749004111,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-110-6c36cde3ef690a79edf93d6df828f8dfd6bfea78567b9318307457be07713aec/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-110-6c36cde3ef690a79edf93d6df828f8dfd6bfea78567b9318307457be07713aec/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/6c36cde3ef690a79edf93d6df828f8dfd6bfea78567b9318307457be07713aec/Yapwing-0.1.0-private.zip",
@@ -131,7 +131,7 @@
           "sha1": "fe991f7f9726e205535510b1ffc43765dfa42342",
           "length": 29331190,
           "assetID": 749004208,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-110-6c36cde3ef690a79edf93d6df828f8dfd6bfea78567b9318307457be07713aec/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-110-6c36cde3ef690a79edf93d6df828f8dfd6bfea78567b9318307457be07713aec/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -148,7 +148,7 @@
           "sha1": "7c0307472a0fd9820be2be624d2142f8ab735d8e",
           "length": 15617,
           "assetID": 749013476,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-112-f96c7a12ae25a321007ca72740ae300e734252394aa1ff95f3b6650524e02741/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-112-f96c7a12ae25a321007ca72740ae300e734252394aa1ff95f3b6650524e02741/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/f96c7a12ae25a321007ca72740ae300e734252394aa1ff95f3b6650524e02741/Yapwing-0.1.0-private.sha256",
@@ -156,7 +156,7 @@
           "sha1": "afe75a53b5202398f88582b748469d00d9373a83",
           "length": 92,
           "assetID": 749013535,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-112-f96c7a12ae25a321007ca72740ae300e734252394aa1ff95f3b6650524e02741/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-112-f96c7a12ae25a321007ca72740ae300e734252394aa1ff95f3b6650524e02741/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/f96c7a12ae25a321007ca72740ae300e734252394aa1ff95f3b6650524e02741/Yapwing-0.1.0-private.zip",
@@ -164,7 +164,7 @@
           "sha1": "b6d79f8a6a54438fc1fe412b9f4220813d749ace",
           "length": 29379531,
           "assetID": 749013588,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-112-f96c7a12ae25a321007ca72740ae300e734252394aa1ff95f3b6650524e02741/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-112-f96c7a12ae25a321007ca72740ae300e734252394aa1ff95f3b6650524e02741/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -181,7 +181,7 @@
           "sha1": "315fa06a06c232a60957d44bac653d86b6dd7978",
           "length": 15617,
           "assetID": 748997473,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-114-0dcef2479e1bba7357213a70092a652df7223ece6eeb3c4476c0b1c2ddeb66d6/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-114-0dcef2479e1bba7357213a70092a652df7223ece6eeb3c4476c0b1c2ddeb66d6/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/0dcef2479e1bba7357213a70092a652df7223ece6eeb3c4476c0b1c2ddeb66d6/Yapwing-0.1.0-private.sha256",
@@ -189,7 +189,7 @@
           "sha1": "336a0ffa695eff21cef9635eb7aec2bbe3b58a09",
           "length": 92,
           "assetID": 748997510,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-114-0dcef2479e1bba7357213a70092a652df7223ece6eeb3c4476c0b1c2ddeb66d6/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-114-0dcef2479e1bba7357213a70092a652df7223ece6eeb3c4476c0b1c2ddeb66d6/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/0dcef2479e1bba7357213a70092a652df7223ece6eeb3c4476c0b1c2ddeb66d6/Yapwing-0.1.0-private.zip",
@@ -197,7 +197,7 @@
           "sha1": "215a8c6d9b1531f6dfe16fd2abfbb4101eff8967",
           "length": 29405520,
           "assetID": 748997582,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-114-0dcef2479e1bba7357213a70092a652df7223ece6eeb3c4476c0b1c2ddeb66d6/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-114-0dcef2479e1bba7357213a70092a652df7223ece6eeb3c4476c0b1c2ddeb66d6/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -214,7 +214,7 @@
           "sha1": "1ea1f0cc9221fd6478ad34d294065f6e309c91c6",
           "length": 15617,
           "assetID": 749007687,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-117-a53505f50263c8eff9150e6d7d6f6be03c0bd8a98cdec6e879c8d37cbc445fe8/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-117-a53505f50263c8eff9150e6d7d6f6be03c0bd8a98cdec6e879c8d37cbc445fe8/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/a53505f50263c8eff9150e6d7d6f6be03c0bd8a98cdec6e879c8d37cbc445fe8/Yapwing-0.1.0-private.sha256",
@@ -222,7 +222,7 @@
           "sha1": "c4265cdfe4d62717aeaeab59a0e2252c2484af95",
           "length": 92,
           "assetID": 749007727,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-117-a53505f50263c8eff9150e6d7d6f6be03c0bd8a98cdec6e879c8d37cbc445fe8/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-117-a53505f50263c8eff9150e6d7d6f6be03c0bd8a98cdec6e879c8d37cbc445fe8/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/a53505f50263c8eff9150e6d7d6f6be03c0bd8a98cdec6e879c8d37cbc445fe8/Yapwing-0.1.0-private.zip",
@@ -230,7 +230,7 @@
           "sha1": "9f3b9da721b6cc968d8842213b737a345a571c25",
           "length": 29408386,
           "assetID": 749007771,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-117-a53505f50263c8eff9150e6d7d6f6be03c0bd8a98cdec6e879c8d37cbc445fe8/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-117-a53505f50263c8eff9150e6d7d6f6be03c0bd8a98cdec6e879c8d37cbc445fe8/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -247,7 +247,7 @@
           "sha1": "762152662918ad5879d191a49a54e1728a93f566",
           "length": 15617,
           "assetID": 749001403,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-120-41069877c6c2324fcd506dc154f44a5f186c78a8d4a10d3b917fad8af3e741a6/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-120-41069877c6c2324fcd506dc154f44a5f186c78a8d4a10d3b917fad8af3e741a6/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/41069877c6c2324fcd506dc154f44a5f186c78a8d4a10d3b917fad8af3e741a6/Yapwing-0.1.0-private.sha256",
@@ -255,7 +255,7 @@
           "sha1": "4a5abc64b94e7a45423451120f874d49df0091ea",
           "length": 92,
           "assetID": 749001454,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-120-41069877c6c2324fcd506dc154f44a5f186c78a8d4a10d3b917fad8af3e741a6/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-120-41069877c6c2324fcd506dc154f44a5f186c78a8d4a10d3b917fad8af3e741a6/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/41069877c6c2324fcd506dc154f44a5f186c78a8d4a10d3b917fad8af3e741a6/Yapwing-0.1.0-private.zip",
@@ -263,7 +263,7 @@
           "sha1": "d13b7fadca530569b86ad43c2a45081485fda38b",
           "length": 29409988,
           "assetID": 749001536,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-120-41069877c6c2324fcd506dc154f44a5f186c78a8d4a10d3b917fad8af3e741a6/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-120-41069877c6c2324fcd506dc154f44a5f186c78a8d4a10d3b917fad8af3e741a6/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -280,7 +280,7 @@
           "sha1": "71cce45e17e09206865a4a2e3a3201bacf260189",
           "length": 15617,
           "assetID": 749000022,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-122-3277fc832547fc22f91a82ed82c0f7574e99fd564158bf56e8901691d9fcd3e9/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-122-3277fc832547fc22f91a82ed82c0f7574e99fd564158bf56e8901691d9fcd3e9/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/3277fc832547fc22f91a82ed82c0f7574e99fd564158bf56e8901691d9fcd3e9/Yapwing-0.1.0-private.sha256",
@@ -288,7 +288,7 @@
           "sha1": "683500ea3d2995e545213ea7c3722598a9c001d7",
           "length": 92,
           "assetID": 749000086,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-122-3277fc832547fc22f91a82ed82c0f7574e99fd564158bf56e8901691d9fcd3e9/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-122-3277fc832547fc22f91a82ed82c0f7574e99fd564158bf56e8901691d9fcd3e9/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/3277fc832547fc22f91a82ed82c0f7574e99fd564158bf56e8901691d9fcd3e9/Yapwing-0.1.0-private.zip",
@@ -296,7 +296,7 @@
           "sha1": "964d0ba29c90077c31bf80a31d0f7705a95da209",
           "length": 29411114,
           "assetID": 749000164,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-122-3277fc832547fc22f91a82ed82c0f7574e99fd564158bf56e8901691d9fcd3e9/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-122-3277fc832547fc22f91a82ed82c0f7574e99fd564158bf56e8901691d9fcd3e9/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -313,7 +313,7 @@
           "sha1": "31743c2433440d861027af54a6222d96958926f0",
           "length": 15617,
           "assetID": 749008246,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-125-b199aadec4ce0c56671a740fbbfc0b495ed783c0984aa3a42b324acf19b84741/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-125-b199aadec4ce0c56671a740fbbfc0b495ed783c0984aa3a42b324acf19b84741/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/b199aadec4ce0c56671a740fbbfc0b495ed783c0984aa3a42b324acf19b84741/Yapwing-0.1.0-private.sha256",
@@ -321,7 +321,7 @@
           "sha1": "c3b2da916a5fda85e6794c97d24c8be94817b9aa",
           "length": 92,
           "assetID": 749008281,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-125-b199aadec4ce0c56671a740fbbfc0b495ed783c0984aa3a42b324acf19b84741/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-125-b199aadec4ce0c56671a740fbbfc0b495ed783c0984aa3a42b324acf19b84741/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/b199aadec4ce0c56671a740fbbfc0b495ed783c0984aa3a42b324acf19b84741/Yapwing-0.1.0-private.zip",
@@ -329,7 +329,7 @@
           "sha1": "9e139f2c8b71eb08c360604535afebef3b815b10",
           "length": 29418017,
           "assetID": 749008318,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-125-b199aadec4ce0c56671a740fbbfc0b495ed783c0984aa3a42b324acf19b84741/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-125-b199aadec4ce0c56671a740fbbfc0b495ed783c0984aa3a42b324acf19b84741/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -346,7 +346,7 @@
           "sha1": "ed5e014d63cd82921b8323178c84c1bde709a584",
           "length": 15617,
           "assetID": 749004545,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-127-70ea949c9c70854be9d169deb963506425433e97ae9fcc299e5708a242a5cb3b/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-127-70ea949c9c70854be9d169deb963506425433e97ae9fcc299e5708a242a5cb3b/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/70ea949c9c70854be9d169deb963506425433e97ae9fcc299e5708a242a5cb3b/Yapwing-0.1.0-private.sha256",
@@ -354,7 +354,7 @@
           "sha1": "e0f3b8984b0f83ee933e25de5e1e77178b5e9715",
           "length": 92,
           "assetID": 749004586,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-127-70ea949c9c70854be9d169deb963506425433e97ae9fcc299e5708a242a5cb3b/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-127-70ea949c9c70854be9d169deb963506425433e97ae9fcc299e5708a242a5cb3b/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/70ea949c9c70854be9d169deb963506425433e97ae9fcc299e5708a242a5cb3b/Yapwing-0.1.0-private.zip",
@@ -362,7 +362,7 @@
           "sha1": "de291d2784478d7a79733ca2b8b4c8ef881d44be",
           "length": 29420127,
           "assetID": 749004659,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-127-70ea949c9c70854be9d169deb963506425433e97ae9fcc299e5708a242a5cb3b/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-127-70ea949c9c70854be9d169deb963506425433e97ae9fcc299e5708a242a5cb3b/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -379,7 +379,7 @@
           "sha1": "c6035bb6eaf7c2950321ea2610b3248f95808140",
           "length": 15617,
           "assetID": 749009330,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-131-d5a58d44a1112f9993aa95bfa414c2cafadb4bd27a9a951ad0a29398f5c635c0/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-131-d5a58d44a1112f9993aa95bfa414c2cafadb4bd27a9a951ad0a29398f5c635c0/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/d5a58d44a1112f9993aa95bfa414c2cafadb4bd27a9a951ad0a29398f5c635c0/Yapwing-0.1.0-private.sha256",
@@ -387,7 +387,7 @@
           "sha1": "f461789b8ea27e9224820f5a513fb30081b91151",
           "length": 92,
           "assetID": 749009368,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-131-d5a58d44a1112f9993aa95bfa414c2cafadb4bd27a9a951ad0a29398f5c635c0/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-131-d5a58d44a1112f9993aa95bfa414c2cafadb4bd27a9a951ad0a29398f5c635c0/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/d5a58d44a1112f9993aa95bfa414c2cafadb4bd27a9a951ad0a29398f5c635c0/Yapwing-0.1.0-private.zip",
@@ -395,7 +395,7 @@
           "sha1": "e55eca9001746f7241e481e38f4df33e2529646c",
           "length": 29424229,
           "assetID": 749009423,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-131-d5a58d44a1112f9993aa95bfa414c2cafadb4bd27a9a951ad0a29398f5c635c0/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-131-d5a58d44a1112f9993aa95bfa414c2cafadb4bd27a9a951ad0a29398f5c635c0/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -412,7 +412,7 @@
           "sha1": "26e3554c0897ce69025c895bab091be40887d819",
           "length": 15617,
           "assetID": 749006044,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-137-83836989e711537cb9a23d56b40296008f2c9f24b61901ea39884e01331b0335/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-137-83836989e711537cb9a23d56b40296008f2c9f24b61901ea39884e01331b0335/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/83836989e711537cb9a23d56b40296008f2c9f24b61901ea39884e01331b0335/Yapwing-0.1.0-private.sha256",
@@ -420,7 +420,7 @@
           "sha1": "c6042290890a5d9619f183ea58869077e1e960bb",
           "length": 92,
           "assetID": 749006087,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-137-83836989e711537cb9a23d56b40296008f2c9f24b61901ea39884e01331b0335/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-137-83836989e711537cb9a23d56b40296008f2c9f24b61901ea39884e01331b0335/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/83836989e711537cb9a23d56b40296008f2c9f24b61901ea39884e01331b0335/Yapwing-0.1.0-private.zip",
@@ -428,7 +428,7 @@
           "sha1": "e1474334a4c6566014af7aab2e50173d9b5b5552",
           "length": 29490314,
           "assetID": 749006175,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-137-83836989e711537cb9a23d56b40296008f2c9f24b61901ea39884e01331b0335/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-137-83836989e711537cb9a23d56b40296008f2c9f24b61901ea39884e01331b0335/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -445,7 +445,7 @@
           "sha1": "f43f9ea59b00b9fa1a4e278d609ce82bb6ae0508",
           "length": 16464,
           "assetID": 749006844,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-182-99a5f7809ccec0852c9744afa1e2acedeceafd8b7cfa52fe2550f06f46db90a2/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-182-99a5f7809ccec0852c9744afa1e2acedeceafd8b7cfa52fe2550f06f46db90a2/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/99a5f7809ccec0852c9744afa1e2acedeceafd8b7cfa52fe2550f06f46db90a2/Yapwing-0.1.0-private.sha256",
@@ -453,7 +453,7 @@
           "sha1": "590bae168fe617d05a179250224735dc7b5c97c4",
           "length": 92,
           "assetID": 749006884,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-182-99a5f7809ccec0852c9744afa1e2acedeceafd8b7cfa52fe2550f06f46db90a2/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-182-99a5f7809ccec0852c9744afa1e2acedeceafd8b7cfa52fe2550f06f46db90a2/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/99a5f7809ccec0852c9744afa1e2acedeceafd8b7cfa52fe2550f06f46db90a2/Yapwing-0.1.0-private.zip",
@@ -461,7 +461,7 @@
           "sha1": "51abecafe52ba64374913441787cb7c171ea7a0e",
           "length": 30353728,
           "assetID": 749006983,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-182-99a5f7809ccec0852c9744afa1e2acedeceafd8b7cfa52fe2550f06f46db90a2/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-182-99a5f7809ccec0852c9744afa1e2acedeceafd8b7cfa52fe2550f06f46db90a2/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -478,7 +478,7 @@
           "sha1": "cfad46f344cde8f6d14483f25937c1592a7b20ae",
           "length": 16464,
           "assetID": 749012726,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-189-f24167b2530163e4b8444c7d903b1636071ce7da120a6842d99ee22073576f29/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-189-f24167b2530163e4b8444c7d903b1636071ce7da120a6842d99ee22073576f29/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/f24167b2530163e4b8444c7d903b1636071ce7da120a6842d99ee22073576f29/Yapwing-0.1.0-private.sha256",
@@ -486,7 +486,7 @@
           "sha1": "df173eea5c9111b1cd31fc34c4870305fdeb7a11",
           "length": 92,
           "assetID": 749012769,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-189-f24167b2530163e4b8444c7d903b1636071ce7da120a6842d99ee22073576f29/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-189-f24167b2530163e4b8444c7d903b1636071ce7da120a6842d99ee22073576f29/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/f24167b2530163e4b8444c7d903b1636071ce7da120a6842d99ee22073576f29/Yapwing-0.1.0-private.zip",
@@ -494,7 +494,7 @@
           "sha1": "7e1ff903a832dab494ed88dc3ae0c916b10ce298",
           "length": 30358513,
           "assetID": 749012827,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-189-f24167b2530163e4b8444c7d903b1636071ce7da120a6842d99ee22073576f29/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-189-f24167b2530163e4b8444c7d903b1636071ce7da120a6842d99ee22073576f29/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -511,7 +511,7 @@
           "sha1": "9c00bc4bdcd386f80cd05d23cabafe4ca7d54538",
           "length": 16501,
           "assetID": 749007275,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-200-9c30fb462e555c1b90db2bebd966abb91db6908324d142f91043c41d9f6b5c80/Yaptake-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-200-9c30fb462e555c1b90db2bebd966abb91db6908324d142f91043c41d9f6b5c80/Yaptake-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/9c30fb462e555c1b90db2bebd966abb91db6908324d142f91043c41d9f6b5c80/Yaptake-0.1.0-private.sha256",
@@ -519,7 +519,7 @@
           "sha1": "eaa188d42494edafdb61c61ef44599f6f80b0ba5",
           "length": 92,
           "assetID": 749007305,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-200-9c30fb462e555c1b90db2bebd966abb91db6908324d142f91043c41d9f6b5c80/Yaptake-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-200-9c30fb462e555c1b90db2bebd966abb91db6908324d142f91043c41d9f6b5c80/Yaptake-0.1.0-private.sha256"
         },
         {
           "path": "downloads/9c30fb462e555c1b90db2bebd966abb91db6908324d142f91043c41d9f6b5c80/Yaptake-0.1.0-private.zip",
@@ -527,7 +527,7 @@
           "sha1": "715852267b45775c504541fdb4925cb29d368736",
           "length": 30371880,
           "assetID": 749007370,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-200-9c30fb462e555c1b90db2bebd966abb91db6908324d142f91043c41d9f6b5c80/Yaptake-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-200-9c30fb462e555c1b90db2bebd966abb91db6908324d142f91043c41d9f6b5c80/Yaptake-0.1.0-private.zip"
         }
       ]
     },
@@ -544,7 +544,7 @@
           "sha1": "b11c89a2d468f8e52173c8655c6bb245e1b94505",
           "length": 16501,
           "assetID": 748999668,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-209-2fbb8a01057ad97fe7f8cdab610115f0aede7b5408a172be0050dab94c6ba4ba/Yaptake-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-209-2fbb8a01057ad97fe7f8cdab610115f0aede7b5408a172be0050dab94c6ba4ba/Yaptake-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/2fbb8a01057ad97fe7f8cdab610115f0aede7b5408a172be0050dab94c6ba4ba/Yaptake-0.1.0-private.sha256",
@@ -552,7 +552,7 @@
           "sha1": "e2eb19f4f669a9b8958424d047833e675000cf65",
           "length": 92,
           "assetID": 748999717,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-209-2fbb8a01057ad97fe7f8cdab610115f0aede7b5408a172be0050dab94c6ba4ba/Yaptake-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-209-2fbb8a01057ad97fe7f8cdab610115f0aede7b5408a172be0050dab94c6ba4ba/Yaptake-0.1.0-private.sha256"
         },
         {
           "path": "downloads/2fbb8a01057ad97fe7f8cdab610115f0aede7b5408a172be0050dab94c6ba4ba/Yaptake-0.1.0-private.zip",
@@ -560,7 +560,7 @@
           "sha1": "1688363e3a6f46f6484aa3f05cf4860eb2e5593b",
           "length": 30294004,
           "assetID": 748999759,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-209-2fbb8a01057ad97fe7f8cdab610115f0aede7b5408a172be0050dab94c6ba4ba/Yaptake-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-209-2fbb8a01057ad97fe7f8cdab610115f0aede7b5408a172be0050dab94c6ba4ba/Yaptake-0.1.0-private.zip"
         }
       ]
     },
@@ -577,7 +577,7 @@
           "sha1": "338b87a10e529c80f5b019f11ddae6baacf47bb4",
           "length": 9035,
           "assetID": 749008977,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-21-d0194069333c47031d27faf80fced81d84c71a22e6576c9b7236f5699f3aa023/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-21-d0194069333c47031d27faf80fced81d84c71a22e6576c9b7236f5699f3aa023/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/d0194069333c47031d27faf80fced81d84c71a22e6576c9b7236f5699f3aa023/Yapwing-0.1.0-private.sha256",
@@ -585,7 +585,7 @@
           "sha1": "c7a7b7c56424a0331d8fcefee638ff4ec72b049f",
           "length": 92,
           "assetID": 749009014,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-21-d0194069333c47031d27faf80fced81d84c71a22e6576c9b7236f5699f3aa023/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-21-d0194069333c47031d27faf80fced81d84c71a22e6576c9b7236f5699f3aa023/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/d0194069333c47031d27faf80fced81d84c71a22e6576c9b7236f5699f3aa023/Yapwing-0.1.0-private.zip",
@@ -593,7 +593,7 @@
           "sha1": "bdd66327d0aae5802e53131cf183da2883e44667",
           "length": 19174403,
           "assetID": 749009064,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-21-d0194069333c47031d27faf80fced81d84c71a22e6576c9b7236f5699f3aa023/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-21-d0194069333c47031d27faf80fced81d84c71a22e6576c9b7236f5699f3aa023/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -610,7 +610,7 @@
           "sha1": "a8803fa73e468a0ed6e997a2597590886bb5b5c1",
           "length": 16659,
           "assetID": 749012213,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-225-eddc4c297b4d405a7f3af76c38e3b76d6e8de26f09833156e210803870ce0450/Yaptake-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-225-eddc4c297b4d405a7f3af76c38e3b76d6e8de26f09833156e210803870ce0450/Yaptake-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/eddc4c297b4d405a7f3af76c38e3b76d6e8de26f09833156e210803870ce0450/Yaptake-0.1.0-private.sha256",
@@ -618,7 +618,7 @@
           "sha1": "0c4acc2dbee6cc48d8610c575e930e23f741f312",
           "length": 92,
           "assetID": 749012258,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-225-eddc4c297b4d405a7f3af76c38e3b76d6e8de26f09833156e210803870ce0450/Yaptake-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-225-eddc4c297b4d405a7f3af76c38e3b76d6e8de26f09833156e210803870ce0450/Yaptake-0.1.0-private.sha256"
         },
         {
           "path": "downloads/eddc4c297b4d405a7f3af76c38e3b76d6e8de26f09833156e210803870ce0450/Yaptake-0.1.0-private.zip",
@@ -626,7 +626,7 @@
           "sha1": "9c00b61edff3820b7914f0e6266440e6ca26741e",
           "length": 30313678,
           "assetID": 749012339,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-225-eddc4c297b4d405a7f3af76c38e3b76d6e8de26f09833156e210803870ce0450/Yaptake-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-225-eddc4c297b4d405a7f3af76c38e3b76d6e8de26f09833156e210803870ce0450/Yaptake-0.1.0-private.zip"
         }
       ]
     },
@@ -643,7 +643,7 @@
           "sha1": "5c7c2234ee1ff3b420c95a99e0bcef93e2586262",
           "length": 16659,
           "assetID": 749013906,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-231-1f4c00dc124f4574fab2efc67e1b649d7035b73a21ba76744a86e71ef8016288/Yaptake-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-231-1f4c00dc124f4574fab2efc67e1b649d7035b73a21ba76744a86e71ef8016288/Yaptake-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/1f4c00dc124f4574fab2efc67e1b649d7035b73a21ba76744a86e71ef8016288/Yaptake-0.1.0-private.sha256",
@@ -651,7 +651,7 @@
           "sha1": "0d6ae0bb64df8cca8957e2d00f4d2d8bfb99d545",
           "length": 92,
           "assetID": 749013952,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-231-1f4c00dc124f4574fab2efc67e1b649d7035b73a21ba76744a86e71ef8016288/Yaptake-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-231-1f4c00dc124f4574fab2efc67e1b649d7035b73a21ba76744a86e71ef8016288/Yaptake-0.1.0-private.sha256"
         },
         {
           "path": "downloads/1f4c00dc124f4574fab2efc67e1b649d7035b73a21ba76744a86e71ef8016288/Yaptake-0.1.0-private.zip",
@@ -659,7 +659,7 @@
           "sha1": "0e7e28b1a46c51193a8c7eb3d1166c1df02cfdff",
           "length": 30314840,
           "assetID": 749014029,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-231-1f4c00dc124f4574fab2efc67e1b649d7035b73a21ba76744a86e71ef8016288/Yaptake-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-231-1f4c00dc124f4574fab2efc67e1b649d7035b73a21ba76744a86e71ef8016288/Yaptake-0.1.0-private.zip"
         }
       ]
     },
@@ -676,7 +676,7 @@
           "sha1": "d0987234f69e4b2418a7c5616c9f0a9f26c7d55d",
           "length": 16651,
           "assetID": 756346758,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-255-761ef17aac5747f782f40f283813003573cf812c27615ab95bb08dce93715b50/Yaptake-0.1.0.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-255-761ef17aac5747f782f40f283813003573cf812c27615ab95bb08dce93715b50/Yaptake-0.1.0.manifest.json"
         },
         {
           "path": "downloads/761ef17aac5747f782f40f283813003573cf812c27615ab95bb08dce93715b50/Yaptake-0.1.0.sha256",
@@ -684,7 +684,7 @@
           "sha1": "ddf5b2c791bc8fe5e4e96dbeb21829079fae614a",
           "length": 84,
           "assetID": 756346827,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-255-761ef17aac5747f782f40f283813003573cf812c27615ab95bb08dce93715b50/Yaptake-0.1.0.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-255-761ef17aac5747f782f40f283813003573cf812c27615ab95bb08dce93715b50/Yaptake-0.1.0.sha256"
         },
         {
           "path": "downloads/761ef17aac5747f782f40f283813003573cf812c27615ab95bb08dce93715b50/Yaptake-0.1.0.zip",
@@ -692,7 +692,7 @@
           "sha1": "ee34372d4551145e3c2ca1db2f690f4e22a7f0b0",
           "length": 30327276,
           "assetID": 756346964,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-255-761ef17aac5747f782f40f283813003573cf812c27615ab95bb08dce93715b50/Yaptake-0.1.0.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-255-761ef17aac5747f782f40f283813003573cf812c27615ab95bb08dce93715b50/Yaptake-0.1.0.zip"
         }
       ]
     },
@@ -709,7 +709,7 @@
           "sha1": "eaa0984651e259c1e36a4a63161b3407c167e739",
           "length": 9035,
           "assetID": 749006470,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-26-922aaae779f8b53796b837628eab4849928663b073582d15a370da7315fb68e5/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-26-922aaae779f8b53796b837628eab4849928663b073582d15a370da7315fb68e5/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/922aaae779f8b53796b837628eab4849928663b073582d15a370da7315fb68e5/Yapwing-0.1.0-private.sha256",
@@ -717,7 +717,7 @@
           "sha1": "33c9ef9d2ff1ad1b3f84615861924ae403d4e4a2",
           "length": 92,
           "assetID": 749006518,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-26-922aaae779f8b53796b837628eab4849928663b073582d15a370da7315fb68e5/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-26-922aaae779f8b53796b837628eab4849928663b073582d15a370da7315fb68e5/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/922aaae779f8b53796b837628eab4849928663b073582d15a370da7315fb68e5/Yapwing-0.1.0-private.zip",
@@ -725,7 +725,7 @@
           "sha1": "eba89a38407893efedfad8ca4e27aec4f77cf32c",
           "length": 19195854,
           "assetID": 749006567,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-26-922aaae779f8b53796b837628eab4849928663b073582d15a370da7315fb68e5/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-26-922aaae779f8b53796b837628eab4849928663b073582d15a370da7315fb68e5/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -742,7 +742,7 @@
           "sha1": "82524bd0086e41d06a5a7e98e328d5aed0cbd2c4",
           "length": 16821,
           "assetID": 761666569,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-307-a4b1896b84e5f18bfccc8c189835c3b6ef8ff67ef1a18f5b36afdee46ffcda58/Yaptake-0.1.0.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-307-a4b1896b84e5f18bfccc8c189835c3b6ef8ff67ef1a18f5b36afdee46ffcda58/Yaptake-0.1.0.manifest.json"
         },
         {
           "path": "downloads/a4b1896b84e5f18bfccc8c189835c3b6ef8ff67ef1a18f5b36afdee46ffcda58/Yaptake-0.1.0.sha256",
@@ -750,7 +750,7 @@
           "sha1": "7b0b31d8b3a0873292e59a75a6a4ba50d223ce50",
           "length": 84,
           "assetID": 761666640,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-307-a4b1896b84e5f18bfccc8c189835c3b6ef8ff67ef1a18f5b36afdee46ffcda58/Yaptake-0.1.0.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-307-a4b1896b84e5f18bfccc8c189835c3b6ef8ff67ef1a18f5b36afdee46ffcda58/Yaptake-0.1.0.sha256"
         },
         {
           "path": "downloads/a4b1896b84e5f18bfccc8c189835c3b6ef8ff67ef1a18f5b36afdee46ffcda58/Yaptake-0.1.0.zip",
@@ -758,7 +758,7 @@
           "sha1": "90c0e85b61c988dfd44a6560fcb34df2f7df2dd2",
           "length": 31307994,
           "assetID": 761666698,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-307-a4b1896b84e5f18bfccc8c189835c3b6ef8ff67ef1a18f5b36afdee46ffcda58/Yaptake-0.1.0.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-307-a4b1896b84e5f18bfccc8c189835c3b6ef8ff67ef1a18f5b36afdee46ffcda58/Yaptake-0.1.0.zip"
         }
       ]
     },
@@ -775,7 +775,7 @@
           "sha1": "7493ff1ecf5f3f6d0a19a291a205e1bf834448ce",
           "length": 16821,
           "assetID": 764013851,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-320-8e4dd3ee36cef5ac5c741e6c43ecb8b879c60a321cff971bc9e2d490613d76d8/Yaptake-0.1.0.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-320-8e4dd3ee36cef5ac5c741e6c43ecb8b879c60a321cff971bc9e2d490613d76d8/Yaptake-0.1.0.manifest.json"
         },
         {
           "path": "downloads/8e4dd3ee36cef5ac5c741e6c43ecb8b879c60a321cff971bc9e2d490613d76d8/Yaptake-0.1.0.sha256",
@@ -783,7 +783,7 @@
           "sha1": "b6c22cc426b771f617d48a9e23b001730c03bbbe",
           "length": 84,
           "assetID": 764013900,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-320-8e4dd3ee36cef5ac5c741e6c43ecb8b879c60a321cff971bc9e2d490613d76d8/Yaptake-0.1.0.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-320-8e4dd3ee36cef5ac5c741e6c43ecb8b879c60a321cff971bc9e2d490613d76d8/Yaptake-0.1.0.sha256"
         },
         {
           "path": "downloads/8e4dd3ee36cef5ac5c741e6c43ecb8b879c60a321cff971bc9e2d490613d76d8/Yaptake-0.1.0.zip",
@@ -791,7 +791,7 @@
           "sha1": "6e5fdf41ea47c5e3bfb86a607a85b42e2d7d1393",
           "length": 33018873,
           "assetID": 764014003,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-320-8e4dd3ee36cef5ac5c741e6c43ecb8b879c60a321cff971bc9e2d490613d76d8/Yaptake-0.1.0.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-320-8e4dd3ee36cef5ac5c741e6c43ecb8b879c60a321cff971bc9e2d490613d76d8/Yaptake-0.1.0.zip"
         }
       ]
     },
@@ -808,7 +808,7 @@
           "sha256": "86244d35da9ab5fe41158d44e417fbb0b086f100dbe48e42c3d282e627ebf0f1",
           "sha1": "84bc9ffc83df2992cd79283dbd31f1d585431490",
           "assetID": 773684045,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-356-fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990/Yaptake-0.1.0.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-356-fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990/Yaptake-0.1.0.manifest.json"
         },
         {
           "path": "downloads/fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990/Yaptake-0.1.0.sha256",
@@ -816,7 +816,7 @@
           "sha256": "7086f41d82fbcedc872e47a14c75f3bf0926758f99717db491847d1bbc8b8521",
           "sha1": "8ebe95b3f89b2ca1b09484b14c3521cdc864b4c0",
           "assetID": 773684080,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-356-fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990/Yaptake-0.1.0.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-356-fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990/Yaptake-0.1.0.sha256"
         },
         {
           "path": "downloads/fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990/Yaptake-0.1.0.zip",
@@ -824,7 +824,7 @@
           "sha256": "fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990",
           "sha1": "dbaeee781fa11cb73ac6464c577fd54e94fccaf2",
           "assetID": 773684138,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-356-fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990/Yaptake-0.1.0.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-356-fe6b95cb97275c735e67d097ba2dc59c7d5a6bbc652408aeb26f0b468434a990/Yaptake-0.1.0.zip"
         }
       ]
     },
@@ -841,7 +841,7 @@
           "sha1": "9ad7454bfd5814137bde05cf09763cdc842ba8e5",
           "length": 12747,
           "assetID": 749011332,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-42-e31d89dd93e1b9c343fd5f25c85da2cbcee02983f673f2cc1a7626c727baeb05/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-42-e31d89dd93e1b9c343fd5f25c85da2cbcee02983f673f2cc1a7626c727baeb05/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/e31d89dd93e1b9c343fd5f25c85da2cbcee02983f673f2cc1a7626c727baeb05/Yapwing-0.1.0-private.sha256",
@@ -849,7 +849,7 @@
           "sha1": "f83b39403ab342d0fc876c1749d03208152e0db3",
           "length": 92,
           "assetID": 749011379,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-42-e31d89dd93e1b9c343fd5f25c85da2cbcee02983f673f2cc1a7626c727baeb05/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-42-e31d89dd93e1b9c343fd5f25c85da2cbcee02983f673f2cc1a7626c727baeb05/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/e31d89dd93e1b9c343fd5f25c85da2cbcee02983f673f2cc1a7626c727baeb05/Yapwing-0.1.0-private.zip",
@@ -857,7 +857,7 @@
           "sha1": "ca73e592c030c73045b340b3b5883934f6182af1",
           "length": 86359032,
           "assetID": 749011462,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-42-e31d89dd93e1b9c343fd5f25c85da2cbcee02983f673f2cc1a7626c727baeb05/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-42-e31d89dd93e1b9c343fd5f25c85da2cbcee02983f673f2cc1a7626c727baeb05/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -874,7 +874,7 @@
           "sha1": "43032f54f6d5aef91973db57dd3b8903aa115e69",
           "length": 12747,
           "assetID": 749003564,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-45-6c2e331f19a1acfbdd36cd7e21de708cae0682947e8f4bf4b9f2535079585796/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-45-6c2e331f19a1acfbdd36cd7e21de708cae0682947e8f4bf4b9f2535079585796/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/6c2e331f19a1acfbdd36cd7e21de708cae0682947e8f4bf4b9f2535079585796/Yapwing-0.1.0-private.sha256",
@@ -882,7 +882,7 @@
           "sha1": "0e77317df13266824eadb6d66735abb567ab169a",
           "length": 92,
           "assetID": 749003603,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-45-6c2e331f19a1acfbdd36cd7e21de708cae0682947e8f4bf4b9f2535079585796/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-45-6c2e331f19a1acfbdd36cd7e21de708cae0682947e8f4bf4b9f2535079585796/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/6c2e331f19a1acfbdd36cd7e21de708cae0682947e8f4bf4b9f2535079585796/Yapwing-0.1.0-private.zip",
@@ -890,7 +890,7 @@
           "sha1": "dbb5b4accaf3c74361888c041474991273e91cac",
           "length": 86359029,
           "assetID": 749003688,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-45-6c2e331f19a1acfbdd36cd7e21de708cae0682947e8f4bf4b9f2535079585796/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-45-6c2e331f19a1acfbdd36cd7e21de708cae0682947e8f4bf4b9f2535079585796/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -907,7 +907,7 @@
           "sha1": "4d0fb1cecc17b076edae5b083778d83786fa1201",
           "length": 12747,
           "assetID": 749004958,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-45-7ab5008f5fbee7e75556f3098e4ef0816b2daa2f037152c2556ce04af7ab09a1/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-45-7ab5008f5fbee7e75556f3098e4ef0816b2daa2f037152c2556ce04af7ab09a1/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/7ab5008f5fbee7e75556f3098e4ef0816b2daa2f037152c2556ce04af7ab09a1/Yapwing-0.1.0-private.sha256",
@@ -915,7 +915,7 @@
           "sha1": "d146d5234f0533a4511ff23b832ea79157ceefc6",
           "length": 92,
           "assetID": 749004991,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-45-7ab5008f5fbee7e75556f3098e4ef0816b2daa2f037152c2556ce04af7ab09a1/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-45-7ab5008f5fbee7e75556f3098e4ef0816b2daa2f037152c2556ce04af7ab09a1/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/7ab5008f5fbee7e75556f3098e4ef0816b2daa2f037152c2556ce04af7ab09a1/Yapwing-0.1.0-private.zip",
@@ -923,7 +923,7 @@
           "sha1": "ec166901c574d564a9162697a623ff84302f6ac3",
           "length": 86335707,
           "assetID": 749005054,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-45-7ab5008f5fbee7e75556f3098e4ef0816b2daa2f037152c2556ce04af7ab09a1/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-45-7ab5008f5fbee7e75556f3098e4ef0816b2daa2f037152c2556ce04af7ab09a1/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -940,7 +940,7 @@
           "sha1": "6c60049316a93ece9b0fb52f21f14ee73f254d2d",
           "length": 9035,
           "assetID": 748997857,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-50-1b18a6c1eeafb278501c6663d86636b39382367df6262706fd15d2673223637c/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-50-1b18a6c1eeafb278501c6663d86636b39382367df6262706fd15d2673223637c/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/1b18a6c1eeafb278501c6663d86636b39382367df6262706fd15d2673223637c/Yapwing-0.1.0-private.sha256",
@@ -948,7 +948,7 @@
           "sha1": "3fcc821c8fded8e93530179326a9fa802234f947",
           "length": 92,
           "assetID": 748997910,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-50-1b18a6c1eeafb278501c6663d86636b39382367df6262706fd15d2673223637c/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-50-1b18a6c1eeafb278501c6663d86636b39382367df6262706fd15d2673223637c/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/1b18a6c1eeafb278501c6663d86636b39382367df6262706fd15d2673223637c/Yapwing-0.1.0-private.zip",
@@ -956,7 +956,7 @@
           "sha1": "0b8561b9ee5eaba7e3d6a4f540082be523fb20b0",
           "length": 20173770,
           "assetID": 748997957,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-50-1b18a6c1eeafb278501c6663d86636b39382367df6262706fd15d2673223637c/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-50-1b18a6c1eeafb278501c6663d86636b39382367df6262706fd15d2673223637c/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -973,7 +973,7 @@
           "sha1": "82090730a2cdebb85cb5867550a4ca14dda583a1",
           "length": 11358,
           "assetID": 749002263,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-56-653272fc7652cc69d9da095c0ae6f8f8709ad931dbc0d8dad510a68f62a31100/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-56-653272fc7652cc69d9da095c0ae6f8f8709ad931dbc0d8dad510a68f62a31100/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/653272fc7652cc69d9da095c0ae6f8f8709ad931dbc0d8dad510a68f62a31100/Yapwing-0.1.0-private.sha256",
@@ -981,7 +981,7 @@
           "sha1": "d1a7cdc6b6c116bfd66e9dc25cd52920ba2fd538",
           "length": 92,
           "assetID": 749002311,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-56-653272fc7652cc69d9da095c0ae6f8f8709ad931dbc0d8dad510a68f62a31100/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-56-653272fc7652cc69d9da095c0ae6f8f8709ad931dbc0d8dad510a68f62a31100/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/653272fc7652cc69d9da095c0ae6f8f8709ad931dbc0d8dad510a68f62a31100/Yapwing-0.1.0-private.zip",
@@ -989,7 +989,7 @@
           "sha1": "0504ab7a9ae4fe5d5ef50b963249e8e270c3a9df",
           "length": 576816835,
           "assetID": 749002698,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-56-653272fc7652cc69d9da095c0ae6f8f8709ad931dbc0d8dad510a68f62a31100/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-56-653272fc7652cc69d9da095c0ae6f8f8709ad931dbc0d8dad510a68f62a31100/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -1006,7 +1006,7 @@
           "sha1": "0c110b43f11c63717db08cc40984239d6b76bd83",
           "length": 14372,
           "assetID": 749009721,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-63-d7036c1cd33f178f5b261ebde3341742a66e73869a60867877daa996ded29db9/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-63-d7036c1cd33f178f5b261ebde3341742a66e73869a60867877daa996ded29db9/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/d7036c1cd33f178f5b261ebde3341742a66e73869a60867877daa996ded29db9/Yapwing-0.1.0-private.sha256",
@@ -1014,7 +1014,7 @@
           "sha1": "5a51bb8c379c65b45be3fa8da585d5f3bbc67106",
           "length": 92,
           "assetID": 749009764,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-63-d7036c1cd33f178f5b261ebde3341742a66e73869a60867877daa996ded29db9/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-63-d7036c1cd33f178f5b261ebde3341742a66e73869a60867877daa996ded29db9/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/d7036c1cd33f178f5b261ebde3341742a66e73869a60867877daa996ded29db9/Yapwing-0.1.0-private.zip",
@@ -1022,7 +1022,7 @@
           "sha1": "d8df228bd472b6d421484c61d9ecf7c2d66c486b",
           "length": 577399648,
           "assetID": 749010091,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-63-d7036c1cd33f178f5b261ebde3341742a66e73869a60867877daa996ded29db9/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-63-d7036c1cd33f178f5b261ebde3341742a66e73869a60867877daa996ded29db9/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -1039,7 +1039,7 @@
           "sha1": "19fa214b4d26b32f109cc7ab6c2483e62f66a42f",
           "length": 14372,
           "assetID": 748998249,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-66-1c3964bfc73b5383ed78ee585645da2a5e1b78addcab0f9f54d6b555004f1f20/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-66-1c3964bfc73b5383ed78ee585645da2a5e1b78addcab0f9f54d6b555004f1f20/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/1c3964bfc73b5383ed78ee585645da2a5e1b78addcab0f9f54d6b555004f1f20/Yapwing-0.1.0-private.sha256",
@@ -1047,7 +1047,7 @@
           "sha1": "65fa6b795cc173d48ebc9c21dfb23af36c1537a5",
           "length": 92,
           "assetID": 748998280,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-66-1c3964bfc73b5383ed78ee585645da2a5e1b78addcab0f9f54d6b555004f1f20/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-66-1c3964bfc73b5383ed78ee585645da2a5e1b78addcab0f9f54d6b555004f1f20/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/1c3964bfc73b5383ed78ee585645da2a5e1b78addcab0f9f54d6b555004f1f20/Yapwing-0.1.0-private.zip",
@@ -1055,7 +1055,7 @@
           "sha1": "9cad90e0b89ef309087ab065b994143ec63d6957",
           "length": 577404073,
           "assetID": 748998528,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-66-1c3964bfc73b5383ed78ee585645da2a5e1b78addcab0f9f54d6b555004f1f20/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-66-1c3964bfc73b5383ed78ee585645da2a5e1b78addcab0f9f54d6b555004f1f20/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -1072,7 +1072,7 @@
           "sha1": "9d3d26416f7cdd44c042edbd3e380edf0b17a3b7",
           "length": 14684,
           "assetID": 749001834,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-71-442eea0a7d15817c2961b2cb7a9ded9d135f033c1599446f4687d32da2868321/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-71-442eea0a7d15817c2961b2cb7a9ded9d135f033c1599446f4687d32da2868321/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/442eea0a7d15817c2961b2cb7a9ded9d135f033c1599446f4687d32da2868321/Yapwing-0.1.0-private.sha256",
@@ -1080,7 +1080,7 @@
           "sha1": "e8551648ae8ed2f93f00305b7876cbb0d2db26bf",
           "length": 92,
           "assetID": 749001875,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-71-442eea0a7d15817c2961b2cb7a9ded9d135f033c1599446f4687d32da2868321/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-71-442eea0a7d15817c2961b2cb7a9ded9d135f033c1599446f4687d32da2868321/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/442eea0a7d15817c2961b2cb7a9ded9d135f033c1599446f4687d32da2868321/Yapwing-0.1.0-private.zip",
@@ -1088,7 +1088,7 @@
           "sha1": "ef626763b3c301af05faf3b10158a5a9650edecf",
           "length": 22729869,
           "assetID": 749001969,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-71-442eea0a7d15817c2961b2cb7a9ded9d135f033c1599446f4687d32da2868321/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-71-442eea0a7d15817c2961b2cb7a9ded9d135f033c1599446f4687d32da2868321/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -1105,7 +1105,7 @@
           "sha1": "2a3096888c92c29adb3efc12317c8547edce9eee",
           "length": 14757,
           "assetID": 749011791,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-77-e87fbbdf46de86de84ae6492cb69474ac82b9077f891ddfc30ecab7322b75c61/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-77-e87fbbdf46de86de84ae6492cb69474ac82b9077f891ddfc30ecab7322b75c61/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/e87fbbdf46de86de84ae6492cb69474ac82b9077f891ddfc30ecab7322b75c61/Yapwing-0.1.0-private.sha256",
@@ -1113,7 +1113,7 @@
           "sha1": "04d4c12253abf01df5d88a83198062444c0a9d53",
           "length": 92,
           "assetID": 749011827,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-77-e87fbbdf46de86de84ae6492cb69474ac82b9077f891ddfc30ecab7322b75c61/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-77-e87fbbdf46de86de84ae6492cb69474ac82b9077f891ddfc30ecab7322b75c61/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/e87fbbdf46de86de84ae6492cb69474ac82b9077f891ddfc30ecab7322b75c61/Yapwing-0.1.0-private.zip",
@@ -1121,7 +1121,7 @@
           "sha1": "c20f785c2dc92d1f02d9f161abb7d7c10da99588",
           "length": 23086648,
           "assetID": 749011905,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-77-e87fbbdf46de86de84ae6492cb69474ac82b9077f891ddfc30ecab7322b75c61/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-77-e87fbbdf46de86de84ae6492cb69474ac82b9077f891ddfc30ecab7322b75c61/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -1138,7 +1138,7 @@
           "sha1": "1e4f38afdfcf4b4ec91e0c7157f6c8b2b02bae07",
           "length": 14757,
           "assetID": 749013078,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-80-f87f7e715c7ff8ca2725816301256bad541942426a53931372bc04853291c57a/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-80-f87f7e715c7ff8ca2725816301256bad541942426a53931372bc04853291c57a/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/f87f7e715c7ff8ca2725816301256bad541942426a53931372bc04853291c57a/Yapwing-0.1.0-private.sha256",
@@ -1146,7 +1146,7 @@
           "sha1": "0031b5acb3f9f757438bac957240c54f011a1d9f",
           "length": 92,
           "assetID": 749013129,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-80-f87f7e715c7ff8ca2725816301256bad541942426a53931372bc04853291c57a/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-80-f87f7e715c7ff8ca2725816301256bad541942426a53931372bc04853291c57a/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/f87f7e715c7ff8ca2725816301256bad541942426a53931372bc04853291c57a/Yapwing-0.1.0-private.zip",
@@ -1154,7 +1154,7 @@
           "sha1": "4997c834acfed3554b41d2724e8ecdee6266cf99",
           "length": 23089581,
           "assetID": 749013179,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-80-f87f7e715c7ff8ca2725816301256bad541942426a53931372bc04853291c57a/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-80-f87f7e715c7ff8ca2725816301256bad541942426a53931372bc04853291c57a/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -1171,7 +1171,7 @@
           "sha1": "4f20757628c18ae8fb51477b4d12166d7d7e7742",
           "length": 14757,
           "assetID": 748963622,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-82-0514493569988ab510f563bde2b9fdcc1aa9241de4cd20272dd26495dab62324/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-82-0514493569988ab510f563bde2b9fdcc1aa9241de4cd20272dd26495dab62324/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/0514493569988ab510f563bde2b9fdcc1aa9241de4cd20272dd26495dab62324/Yapwing-0.1.0-private.sha256",
@@ -1179,7 +1179,7 @@
           "sha1": "c1ed40834aad135ee50053078a74ff7c2c27ae5d",
           "length": 92,
           "assetID": 748963684,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-82-0514493569988ab510f563bde2b9fdcc1aa9241de4cd20272dd26495dab62324/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-82-0514493569988ab510f563bde2b9fdcc1aa9241de4cd20272dd26495dab62324/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/0514493569988ab510f563bde2b9fdcc1aa9241de4cd20272dd26495dab62324/Yapwing-0.1.0-private.zip",
@@ -1187,7 +1187,7 @@
           "sha1": "03384be67d056a2de425987f9af583b724336a2f",
           "length": 23094819,
           "assetID": 748963718,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-82-0514493569988ab510f563bde2b9fdcc1aa9241de4cd20272dd26495dab62324/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-82-0514493569988ab510f563bde2b9fdcc1aa9241de4cd20272dd26495dab62324/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -1204,7 +1204,7 @@
           "sha1": "20c0333e0634b2a0ad688dd955be23fbdee7ab6a",
           "length": 15557,
           "assetID": 749000931,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-98-373c1b06353fa2d8e71ac5cf560dc1e0811163d2ea2c11b84c4cf19c6a733c7c/Yapwing-0.1.0-private.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-98-373c1b06353fa2d8e71ac5cf560dc1e0811163d2ea2c11b84c4cf19c6a733c7c/Yapwing-0.1.0-private.manifest.json"
         },
         {
           "path": "downloads/373c1b06353fa2d8e71ac5cf560dc1e0811163d2ea2c11b84c4cf19c6a733c7c/Yapwing-0.1.0-private.sha256",
@@ -1212,7 +1212,7 @@
           "sha1": "46f8edbd119693d38ce51c5d4b8b9bd28770097a",
           "length": 92,
           "assetID": 749000988,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-98-373c1b06353fa2d8e71ac5cf560dc1e0811163d2ea2c11b84c4cf19c6a733c7c/Yapwing-0.1.0-private.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-98-373c1b06353fa2d8e71ac5cf560dc1e0811163d2ea2c11b84c4cf19c6a733c7c/Yapwing-0.1.0-private.sha256"
         },
         {
           "path": "downloads/373c1b06353fa2d8e71ac5cf560dc1e0811163d2ea2c11b84c4cf19c6a733c7c/Yapwing-0.1.0-private.zip",
@@ -1220,7 +1220,7 @@
           "sha1": "c4e6a022ae55a305cc3ed137bbc6eb620a958b39",
           "length": 29274360,
           "assetID": 749001076,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.0-98-373c1b06353fa2d8e71ac5cf560dc1e0811163d2ea2c11b84c4cf19c6a733c7c/Yapwing-0.1.0-private.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.0-98-373c1b06353fa2d8e71ac5cf560dc1e0811163d2ea2c11b84c4cf19c6a733c7c/Yapwing-0.1.0-private.zip"
         }
       ]
     },
@@ -1237,7 +1237,7 @@
           "length": 17709,
           "sha1": "514adf142a6ed5c923e2404e5c99cc6c06a70f61",
           "assetID": 776887118,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.2-369-5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0/Yaptake-0.1.2.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.2-369-5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0/Yaptake-0.1.2.manifest.json"
         },
         {
           "path": "downloads/5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0/Yaptake-0.1.2.sha256",
@@ -1245,7 +1245,7 @@
           "length": 84,
           "sha1": "4500ba1ddd55ccf907c05c8e465f3568bd4cbb9f",
           "assetID": 776887149,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.2-369-5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0/Yaptake-0.1.2.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.2-369-5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0/Yaptake-0.1.2.sha256"
         },
         {
           "path": "downloads/5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0/Yaptake-0.1.2.zip",
@@ -1253,7 +1253,7 @@
           "length": 34667099,
           "sha1": "95ad14cbb413f6631c29efb120317d931ea2c506",
           "assetID": 776887222,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.2-369-5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0/Yaptake-0.1.2.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.2-369-5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0/Yaptake-0.1.2.zip"
         }
       ]
     },
@@ -1270,7 +1270,7 @@
           "length": 17709,
           "sha1": "1c798e0bddbcdf2d8638a042417b1ebb5c094971",
           "assetID": 777368636,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.3-372-57fe5d801d01648f4173b62e5323d4f8c94fb95868bbd4c70351ef9d4383fcad/Yaptake-0.1.3.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.3-372-57fe5d801d01648f4173b62e5323d4f8c94fb95868bbd4c70351ef9d4383fcad/Yaptake-0.1.3.manifest.json"
         },
         {
           "path": "downloads/57fe5d801d01648f4173b62e5323d4f8c94fb95868bbd4c70351ef9d4383fcad/Yaptake-0.1.3.sha256",
@@ -1278,7 +1278,7 @@
           "length": 84,
           "sha1": "b45817633bb7ed93fb7c2568e55f30c4441890b2",
           "assetID": 777368684,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.3-372-57fe5d801d01648f4173b62e5323d4f8c94fb95868bbd4c70351ef9d4383fcad/Yaptake-0.1.3.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.3-372-57fe5d801d01648f4173b62e5323d4f8c94fb95868bbd4c70351ef9d4383fcad/Yaptake-0.1.3.sha256"
         },
         {
           "path": "downloads/57fe5d801d01648f4173b62e5323d4f8c94fb95868bbd4c70351ef9d4383fcad/Yaptake-0.1.3.zip",
@@ -1286,7 +1286,7 @@
           "length": 34891856,
           "sha1": "1c738503655efc395c8f50fd8b6d8f821a54eb09",
           "assetID": 777368747,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.3-372-57fe5d801d01648f4173b62e5323d4f8c94fb95868bbd4c70351ef9d4383fcad/Yaptake-0.1.3.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.3-372-57fe5d801d01648f4173b62e5323d4f8c94fb95868bbd4c70351ef9d4383fcad/Yaptake-0.1.3.zip"
         }
       ]
     },
@@ -1303,7 +1303,7 @@
           "length": 17823,
           "sha1": "1b2f307db33328dda31378cc75c679877d53ba49",
           "assetID": 784805413,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.4-387-79f4a1d2b1d165eefda218ce6000f03f335a48f35e1a9ba8cc27684f491e9d93/Yaptake-0.1.4.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.4-387-79f4a1d2b1d165eefda218ce6000f03f335a48f35e1a9ba8cc27684f491e9d93/Yaptake-0.1.4.manifest.json"
         },
         {
           "path": "downloads/79f4a1d2b1d165eefda218ce6000f03f335a48f35e1a9ba8cc27684f491e9d93/Yaptake-0.1.4.sha256",
@@ -1311,7 +1311,7 @@
           "length": 84,
           "sha1": "be894a32ab22015ffbf1c79134086608668839c0",
           "assetID": 784805444,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.4-387-79f4a1d2b1d165eefda218ce6000f03f335a48f35e1a9ba8cc27684f491e9d93/Yaptake-0.1.4.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.4-387-79f4a1d2b1d165eefda218ce6000f03f335a48f35e1a9ba8cc27684f491e9d93/Yaptake-0.1.4.sha256"
         },
         {
           "path": "downloads/79f4a1d2b1d165eefda218ce6000f03f335a48f35e1a9ba8cc27684f491e9d93/Yaptake-0.1.4.zip",
@@ -1319,7 +1319,7 @@
           "length": 35044398,
           "sha1": "47fb8e73fddfb6625f736bae2460c7c33863c41d",
           "assetID": 784805508,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.4-387-79f4a1d2b1d165eefda218ce6000f03f335a48f35e1a9ba8cc27684f491e9d93/Yaptake-0.1.4.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.4-387-79f4a1d2b1d165eefda218ce6000f03f335a48f35e1a9ba8cc27684f491e9d93/Yaptake-0.1.4.zip"
         }
       ]
     },
@@ -1336,7 +1336,7 @@
           "length": 17714,
           "sha1": "b4476f0ff14c0dd9000a1fdd424abdb81e3c86f5",
           "assetID": 803433677,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.5-398-8c6a2d252421f766668a2ebf1bef4cd37cdd50f6e9e6ec79031ebc2f7361e318/Yaptake-0.1.5.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.5-398-8c6a2d252421f766668a2ebf1bef4cd37cdd50f6e9e6ec79031ebc2f7361e318/Yaptake-0.1.5.manifest.json"
         },
         {
           "path": "downloads/8c6a2d252421f766668a2ebf1bef4cd37cdd50f6e9e6ec79031ebc2f7361e318/Yaptake-0.1.5.sha256",
@@ -1344,7 +1344,7 @@
           "length": 84,
           "sha1": "4eef1aff73ee0dafdefe1dbe55b4d0beebc99e34",
           "assetID": 803433751,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.5-398-8c6a2d252421f766668a2ebf1bef4cd37cdd50f6e9e6ec79031ebc2f7361e318/Yaptake-0.1.5.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.5-398-8c6a2d252421f766668a2ebf1bef4cd37cdd50f6e9e6ec79031ebc2f7361e318/Yaptake-0.1.5.sha256"
         },
         {
           "path": "downloads/8c6a2d252421f766668a2ebf1bef4cd37cdd50f6e9e6ec79031ebc2f7361e318/Yaptake-0.1.5.zip",
@@ -1352,7 +1352,7 @@
           "length": 34364862,
           "sha1": "cc5bda2cd812fc3e4dd2e4b652f7894f1ef3bdaa",
           "assetID": 803433869,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.5-398-8c6a2d252421f766668a2ebf1bef4cd37cdd50f6e9e6ec79031ebc2f7361e318/Yaptake-0.1.5.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.5-398-8c6a2d252421f766668a2ebf1bef4cd37cdd50f6e9e6ec79031ebc2f7361e318/Yaptake-0.1.5.zip"
         }
       ]
     },
@@ -1369,7 +1369,7 @@
           "length": 17714,
           "sha1": "6166c14369d98cd2f62de33a0f5ed6389b5ee9f1",
           "assetID": 804192591,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.6-400-1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.6-400-1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.manifest.json"
         },
         {
           "path": "downloads/1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.sha256",
@@ -1377,7 +1377,7 @@
           "length": 84,
           "sha1": "2a4b61e004898b16b21a2246da5194cac71cf331",
           "assetID": 804192642,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.6-400-1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.6-400-1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.sha256"
         },
         {
           "path": "downloads/1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.zip",
@@ -1385,7 +1385,7 @@
           "length": 34371639,
           "sha1": "0231caaf2900e0b62d6d53e75c925ee393cb8889",
           "assetID": 804192738,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.6-400-1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.6-400-1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.zip"
         }
       ]
     },
@@ -1402,7 +1402,7 @@
           "length": 17714,
           "sha1": "c4d552b03f726b613264e5d631b89482bd3c460e",
           "assetID": 805363299,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.manifest.json"
         },
         {
           "path": "downloads/6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.sha256",
@@ -1410,7 +1410,7 @@
           "length": 84,
           "sha1": "2675da3df12a9797c10c1b2569fdc13819ca225b",
           "assetID": 805363323,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.sha256"
         },
         {
           "path": "downloads/6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.zip",
@@ -1418,7 +1418,7 @@
           "length": 34445926,
           "sha1": "9fb357899e00764faac5df9454366bcad912f1ea",
           "assetID": 805363354,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.zip"
         }
       ]
     },
@@ -1435,7 +1435,7 @@
           "length": 17714,
           "sha1": "9a4e36d9aa6b6eefefad094e7147156c4a33061d",
           "assetID": 815184400,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.8-411-91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.manifest.json"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.8-411-91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.manifest.json"
         },
         {
           "path": "downloads/91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.sha256",
@@ -1443,7 +1443,7 @@
           "length": 84,
           "sha1": "3203c3f1f7d7e4ad42002a023cac8b11d40bacf6",
           "assetID": 815184448,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.8-411-91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.sha256"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.8-411-91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.sha256"
         },
         {
           "path": "downloads/91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.zip",
@@ -1451,7 +1451,7 @@
           "length": 34457237,
           "sha1": "10556b163cfa2f27bd0f64c9c077ff3f02969624",
           "assetID": 815184504,
-          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.8-411-91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.zip"
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.8-411-91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.zip"
         }
       ]
     }
