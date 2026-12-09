@@ -11,7 +11,7 @@ concurrency:
 jobs:
   deliver:
     if: >-
-      github.repository == 'hraness/homebrew-tap' &&
+      github.repository == 'vaportown/homebrew-tap' &&
       github.repository_id == '1382935233' &&
       github.ref == 'refs/heads/main' &&
       github.event.repository.default_branch == 'main' &&
