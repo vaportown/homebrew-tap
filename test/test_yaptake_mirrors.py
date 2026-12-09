@@ -170,7 +170,7 @@ class MirrorsTests(unittest.TestCase):
 
     def test_scope_preflight_requires_one_exact_public_tap_without_admin_scope(self):
         client = m.GitHub('synthetic-token')
-        good = {'total_count': 1, 'repositories': [{'id': 1382935233, 'full_name': m.REPO, 'private': False, 'owner': {'id': 307125679, 'login': 'hraness'}}]}
+        good = {'total_count': 1, 'repositories': [{'id': 1382935233, 'full_name': m.REPO, 'private': False, 'owner': {'id': 307125679, 'login': 'vaportown'}}]}
         with mock.patch.object(client, 'api', return_value=good) as api: client.preflight()
         api.assert_called_once_with('GET', '/installation/repositories')
         for access in ({**good, 'total_count': 2}, {**good, 'repositories': [{**good['repositories'][0], 'private': True}]}, {**good, 'repositories': [{**good['repositories'][0], 'id': 1}]}):

@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   mirror:
-    if: github.repository == 'hraness/homebrew-tap' && github.repository_id == '1382935233' && github.ref == 'refs/heads/main'
+    if: github.repository == 'vaportown/homebrew-tap' && github.repository_id == '1382935233' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -40,7 +40,7 @@ jobs:
         with:
           app-id: ${{ vars.RELEASE_TAGGER_APP_ID }}
           private-key: ${{ secrets.RELEASE_TAGGER_PRIVATE_KEY }}
-          owner: hraness
+          owner: ${{ github.repository_owner }}
           repositories: homebrew-tap
           permission-contents: ${{ inputs.preflight == true && 'read' || 'write' }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
