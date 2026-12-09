@@ -170,11 +170,21 @@ class MirrorsTests(unittest.TestCase):
 
     def test_scope_preflight_requires_one_exact_public_tap_without_admin_scope(self):
         client = m.GitHub('synthetic-token')
-        good = {'total_count': 1, 'repositories': [{'id': 1382935233, 'full_name': m.REPO, 'private': False, 'owner': {'id': 307125679, 'login': 'hraness'}}]}
+        good = {'total_count': 1, 'repositories': [{'id': 1382935233, 'full_name': m.REPO, 'private': False, 'owner': {'id': 307125679, 'login': 'vaportown'}}]}
         with mock.patch.object(client, 'api', return_value=good) as api: client.preflight()
         api.assert_called_once_with('GET', '/installation/repositories')
-        for access in ({**good, 'total_count': 2}, {**good, 'repositories': [{**good['repositories'][0], 'private': True}]}, {**good, 'repositories': [{**good['repositories'][0], 'id': 1}]}):
+        for access in ({**good, 'total_count': 2}, {**good, 'repositories': [{**good['repositories'][0], 'private': True}]}, {**good, 'repositories': [{**good['repositories'][0], 'id': 1}]},
+                       {**good, 'repositories': [{**good['repositories'][0], 'full_name': 'hraness/homebrew-tap'}]},
+                       {**good, 'repositories': [{**good['repositories'][0], 'owner': {'id': 307125679, 'login': 'hraness'}}]}):
             with mock.patch.object(client, 'api', return_value=access), self.assertRaisesRegex(ValueError, 'select only'): client.preflight()
+
+    def test_catalog_under_the_renamed_org_s_old_name_is_refused(self):
+        _, _, _, record = fixture()
+        catalog, _ = m.merge_catalog(m.empty_catalog(), record)
+        self.assertEqual(catalog['repository'], 'vaportown/homebrew-tap')
+        stale = json.loads(json.dumps(catalog).replace('vaportown/homebrew-tap', 'hraness/homebrew-tap'))
+        for value in ({**catalog, 'repository': 'hraness/homebrew-tap'}, stale):
+            with self.subTest(value=value['repository']), self.assertRaises(ValueError): m.validate_catalog(value)
 
     def test_draft_recovery_uses_exact_tag_listing_and_id_not_latest_or_tag_lookup(self):
         _, _, _, record = fixture()

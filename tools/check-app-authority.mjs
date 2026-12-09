@@ -7,7 +7,7 @@ export const identities = Object.freeze({
   distribution: { id: 5762098, slug: "hraness-distribution", installation: 182021237 },
   mirror: { id: 5164973, slug: "hraness-release-tagger", installation: 167254589 },
 });
-const OWNER = { id: 307125679, login: "hraness" };
+const OWNER = { id: 307125679, login: "vaportown" };
 
 export function validateApp(app, expected) {
   need(app?.id === expected.id && app.slug === expected.slug && app.owner?.id === OWNER.id && app.owner.login === OWNER.login && app.owner.type === "Organization", "GitHub App authority does not match the approved Hraness identity");
@@ -18,7 +18,7 @@ export function validateInstallation(installation, expected) {
 export function validateScope(access) {
   need(access?.total_count === 1 && Array.isArray(access.repositories) && access.repositories.length === 1, "App token must select exactly one repository");
   const repo = access.repositories[0];
-  need(repo.id === 1382935233 && repo.full_name === "hraness/homebrew-tap" && repo.private === false && repo.owner?.id === OWNER.id && repo.owner.login === OWNER.login, "App token must select only the exact public Hraness tap");
+  need(repo.id === 1382935233 && repo.full_name === "vaportown/homebrew-tap" && repo.private === false && repo.owner?.id === OWNER.id && repo.owner.login === OWNER.login, "App token must select only the exact public Hraness tap");
 }
 
 async function read(path, token) {
@@ -31,7 +31,7 @@ async function read(path, token) {
 
 export async function main(kind = process.argv[2], env = process.env) {
   const expected = identities[kind]; need(expected, "Select the distribution or mirror authority");
-  need(env.GITHUB_REPOSITORY_ID === "1382935233" && env.GITHUB_REPOSITORY === "hraness/homebrew-tap" && env.GITHUB_REF === "refs/heads/main", "Publishing requires the exact tap and protected main ref");
+  need(env.GITHUB_REPOSITORY_ID === "1382935233" && env.GITHUB_REPOSITORY === "vaportown/homebrew-tap" && env.GITHUB_REF === "refs/heads/main", "Publishing requires the exact tap and protected main ref");
   need(env.APP_ID === String(expected.id) && env.APP_SLUG === expected.slug && env.INSTALLATION_ID === String(expected.installation), "Token action resolved an unexpected App or installation");
   need(env.APP_PRIVATE_KEY && env.GH_TOKEN, "The approved App credentials and scoped installation token are required");
   const now = Math.floor(Date.now() / 1000);

@@ -14,7 +14,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 
-REPO = 'hraness/homebrew-tap'
+REPO = 'vaportown/homebrew-tap'
 PREFIX = '/repos/' + REPO
 BRANCH = 'yaptake-downloads'
 CATALOG = 'yaptake-downloads.json'
@@ -231,7 +231,7 @@ class GitHub:
 
     def preflight(self):
         access = self.api('GET', '/installation/repositories')
-        need(access.get('total_count') == 1 and len(access.get('repositories', [])) == 1 and access['repositories'][0].get('id') == 1382935233 and access['repositories'][0].get('full_name') == REPO and access['repositories'][0].get('private') is False and access['repositories'][0].get('owner', {}).get('id') == 307125679 and access['repositories'][0].get('owner', {}).get('login') == 'hraness', 'App installation token must select only the existing public tap')
+        need(access.get('total_count') == 1 and len(access.get('repositories', [])) == 1 and access['repositories'][0].get('id') == 1382935233 and access['repositories'][0].get('full_name') == REPO and access['repositories'][0].get('private') is False and access['repositories'][0].get('owner', {}).get('id') == 307125679 and access['repositories'][0].get('owner', {}).get('login') == 'vaportown', 'App installation token must select only the existing public tap')
 
     def read_catalog(self):
         try:

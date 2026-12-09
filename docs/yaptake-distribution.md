@@ -66,7 +66,7 @@ SHA-256 from `https://yaptake.com/downloads.json`. With workflow dispatch access
 to the tap, run:
 
 ```sh
-gh workflow run mirror-yaptake.yml --repo hraness/homebrew-tap --ref main -f staged-sha256="$sha256"
+gh workflow run mirror-yaptake.yml --repo vaportown/homebrew-tap --ref main -f staged-sha256="$sha256"
 ```
 
 The same selection is available locally as
