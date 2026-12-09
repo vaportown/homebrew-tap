@@ -111,7 +111,6 @@ jobs:
           node --check tools/vapor-casks.mjs
           node --check tools/vapor-formula.mjs
           node --check tools/vapor-trail-formula.mjs
-          node --check tools/presence-formula.mjs
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
@@ -123,7 +122,6 @@ jobs:
           node tools/vapor-casks.mjs --check
           node tools/vapor-formula.mjs --check
           node tools/vapor-trail-formula.mjs --check
-          node tools/presence-formula.mjs --check
           bash -n tools/check-yaptake-install
           bash -n tools/check-app-cask
       - name: Formula matches the generator output
@@ -174,7 +172,6 @@ jobs:
             brew trust --formula hraness/tap/vhalla
             brew trust --formula hraness/tap/vapor
             brew trust --formula hraness/tap/vapor-trail
-            brew trust --formula hraness/tap/presence
           fi
       - name: brew style
         run: brew style hraness/tap
@@ -183,7 +180,6 @@ jobs:
           brew audit --strict --formula hraness/tap/vhalla
           brew audit --strict --formula hraness/tap/vapor
           brew audit --strict --formula hraness/tap/vapor-trail
-          brew audit --strict --formula hraness/tap/presence
       - name: Install, test and uninstall vapor formula
         if: "(runner.os == 'macOS' || runner.arch == 'X64') && contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor')"
         run: |
@@ -202,15 +198,6 @@ jobs:
           grep -Fq "vapor-trail " <<< "$version_out"
           brew uninstall hraness/tap/vapor-trail
           test ! -d "$(brew --cellar)/vapor-trail"
-      - name: Install, test and uninstall presence formula
-        if: runner.os == 'macOS' && contains(fromJSON(needs.changes.outputs.formula_audit), 'presence')
-        run: |
-          brew install hraness/tap/presence
-          brew test hraness/tap/presence
-          version_out="$(presence --version)"
-          grep -Fq "presence " <<< "$version_out"
-          brew uninstall hraness/tap/presence
-          test ! -d "$(brew --cellar)/presence"
       - name: Confirm retired formula metadata
         run: |
           brew info --json=v2 hraness/tap/vhalla | ruby -rjson -e '

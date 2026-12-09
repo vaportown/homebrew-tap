@@ -2,8 +2,8 @@
 
 This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
 [Vapor Browser](#vapor-browser), [Yaptake](#yaptake), and
-[Textmock for Mac](#textmock-for-mac)) and three command-line tools
-([Vapor CLI](#vapor-cli), [Vapor Trail](#vapor-trail), and [presence](#presence)).
+[Textmock for Mac](#textmock-for-mac)) and two command-line tools
+([Vapor CLI](#vapor-cli) and [Vapor Trail](#vapor-trail)).
 You need [Homebrew](https://brew.sh).
 
 If an app is already in your Applications folder from its website,
@@ -61,17 +61,6 @@ and renders GitHub README scorecards (`trail badge --markdown`):
 ```sh
 brew install vaportown/tap/vapor-trail
 trail --version
-```
-
-## presence
-
-Install [presence](https://github.com/hraness/presence), a tiny command-line
-tool that tells whether someone is using this Mac: away, idle, typing, watching
-video or on a call. It needs macOS 13 or later and no permissions.
-
-```sh
-brew install hraness/tap/presence
-presence
 ```
 
 ## Yaptake
