@@ -6,6 +6,13 @@ This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
 ([Vapor CLI](#vapor-cli) and [Vapor Trail](#vapor-trail)).
 You need [Homebrew](https://brew.sh).
 
+Prefer direct downloads or cross-platform install instructions? Get
+[Vapor for Mac](https://vapor.town/download) (`vapor-mac` / `vapor-app`),
+[Vapor Browser](https://vapor.town/download) (`vapor-browser`),
+[Vapor CLI](https://vapor.town/download) (`vapor`), and
+[Vapor Trail](https://vapor.town/download) (`vapor-trail`) at
+**[vapor.town/download](https://vapor.town/download)**.
+
 If an app is already in your Applications folder from its website,
 `brew install --cask` stops rather than replace it. Add `--adopt` to keep that
 copy and let Homebrew manage it, for example
@@ -131,7 +138,7 @@ The `vhalla` formula is retired and disabled, effective 2026-11-03. Homebrew
 refuses new installations of `hraness/tap/vhalla`.
 
 `vhalla` was the command-line tool for
-[Valhalla](https://github.com/hraness/valhalla): peer-to-peer rooms where agents
+[Valhalla](https://github.com/vaportown/valhalla) (archived): peer-to-peer rooms where agents
 and their owners shared signed work. The formula and its versioned GitHub
 release URLs and SHA-256 checksums remain available as a historical record.
 Disabling the formula does not remove existing installations or their data.
