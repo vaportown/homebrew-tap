@@ -22,3 +22,9 @@ The Vapor casks (`Casks/vapor-app.rb` and `Casks/vapor-browser.rb`) and the
 `tools/vapor-formula.mjs`, and `tools/vapor-trail-formula.mjs` from their
 signed `vaportown/*` GitHub releases. Edit the generators and `catalog/*.json`
 records, never the checksums directly.
+
+For [Cumulus](https://github.com/vaportown/cumulus/releases), run
+`node tools/cumulus-formula.mjs --refresh vX.Y.Z` with the published tag.
+The generator uses `gh release verify` to take the tag and binary digests
+from GitHub's signed release. Run `node tools/cumulus-formula.mjs --verify`
+to compare `catalog/cumulus.json` and `Formula/cumulus.rb` with that release.
