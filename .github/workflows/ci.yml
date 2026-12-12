@@ -237,9 +237,12 @@ jobs:
         if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus')
         run: |
           tap="$(brew --repository)/Library/Taps/vaportown/homebrew-tap"
-          test ! -e "$tap"
-          mkdir -p "$(dirname "$tap")"
-          ln -s "$GITHUB_WORKSPACE" "$tap"
+          # setup-homebrew links the Linux checkout. macOS needs the link here.
+          if [ ! -e "$tap" ]; then
+            mkdir -p "$(dirname "$tap")"
+            ln -s "$GITHUB_WORKSPACE" "$tap"
+          fi
+          test "$tap" -ef "$GITHUB_WORKSPACE"
           if brew command trust >/dev/null 2>&1; then
             brew trust --formula vaportown/tap/cumulus
           fi
