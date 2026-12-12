@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { admitRelease, renderFormula } from "../tools/cumulus-formula.mjs";
+
+const targets = ["aarch64-apple-darwin", "x86_64-unknown-linux-musl", "aarch64-unknown-linux-musl"];
+
+function example(tag = "v0.2.0") {
+  const release = { tagName: tag, isDraft: false, isPrerelease: false, isImmutable: true };
+  const statement = {
+    predicate: { repository: "vaportown/cumulus", tag },
+    subject: [
+      { uri: `pkg:github/vaportown/cumulus@${tag}`, digest: { sha1: "c".repeat(40) } },
+      ...targets.map((target, i) => ({
+        name: `cumulus-${target}`, digest: { sha256: String(i + 1).repeat(64) },
+      })),
+    ],
+  };
+  return [tag, release, statement];
+}
+
+test("Cumulus installs the signed macOS and static Linux assets", () => {
+  const record = admitRelease(null, ...example());
+  const ruby = renderFormula(record);
+  assert.equal(record.tagObject, "c".repeat(40));
+  assert.match(ruby, /class Cumulus < Formula/);
+  for (const [i, target] of targets.entries()) {
+    const url = `https://github.com/vaportown/cumulus/releases/download/v0.2.0/cumulus-${target}`;
+    assert(ruby.includes(`url "${url}"`));
+    assert(ruby.includes(`sha256 "${String(i + 1).repeat(64)}"`));
+  }
+  assert.match(ruby, /cumulus demo/);
+  record.targets[targets[0]].url = "https://example.com/cumulus";
+  assert.throws(() => renderFormula(record));
+});
+
+test("Cumulus refuses a mutable release, wrong identity, or missing or ambiguous signed asset", () => {
+  for (const change of [
+    ([, r]) => { r.isDraft = true; },
+    ([, r]) => { r.isPrerelease = true; },
+    ([, r]) => { r.isImmutable = false; },
+    ([, r]) => { r.tagName = "v1.0.0"; },
+    ([, , s]) => { s.predicate.repository = "other/cumulus"; },
+    ([, , s]) => { s.predicate.tag = "v1.0.0"; },
+    ([, , s]) => { s.subject[0].uri = "pkg:github/other/cumulus@v0.2.0"; },
+    ([, , s]) => { s.subject[1].digest.sha256 = "bad"; },
+    ([, , s]) => { s.subject.push(s.subject[2]); },
+    ([, , s]) => { s.subject.pop(); },
+  ]) {
+    const input = example();
+    change(input);
+    assert.throws(() => admitRelease(null, ...input));
+  }
+  assert.throws(() => admitRelease(null, ...example("v0.2.0-rc.1")));
+});
+
+test("Cumulus accepts a repeat or forward update and rejects rollbacks and digest drift", () => {
+  const record = admitRelease(null, ...example());
+  assert.deepEqual(admitRelease(record, ...example()), record);
+  assert.equal(admitRelease(record, ...example("v0.10.0")).version, "0.10.0");
+  assert.throws(() => admitRelease(record, ...example("v0.1.9")), /rollback/);
+  const mutated = example();
+  mutated[2].subject[2].digest.sha256 = "e".repeat(64);
+  assert.throws(() => admitRelease(record, ...mutated), /cannot change/);
+});

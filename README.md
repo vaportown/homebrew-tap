@@ -2,8 +2,8 @@
 
 This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
 [Vapor Browser](#vapor-browser), [Yaptake](#yaptake), and
-[Textmock for Mac](#textmock-for-mac)) and two command-line tools
-([Vapor CLI](#vapor-cli) and [Vapor Trail](#vapor-trail)).
+[Textmock for Mac](#textmock-for-mac)) and three command-line tools
+([Vapor CLI](#vapor-cli), [Vapor Trail](#vapor-trail), and [Cumulus](#cumulus)).
 You need [Homebrew](https://brew.sh).
 
 Prefer direct downloads or cross-platform install instructions? Get
@@ -69,6 +69,20 @@ and renders GitHub README scorecards (`trail badge --markdown`):
 brew install vaportown/tap/vapor-trail
 trail --version
 ```
+
+## Cumulus
+
+Find passages to review when a source file changes.
+[Cumulus](https://vapor.town/cumulus) runs on Apple silicon Macs and Linux
+(`x86_64` and `arm64`). Try the demo in any directory.
+
+```sh
+brew install vaportown/tap/cumulus
+cumulus demo
+```
+
+The demo removes Linux from a sample release and points to the two passages
+that mention it in `README.md` and `install.md`.
 
 ## Yaptake
 

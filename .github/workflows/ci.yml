@@ -111,6 +111,7 @@ jobs:
           node --check tools/vapor-casks.mjs
           node --check tools/vapor-formula.mjs
           node --check tools/vapor-trail-formula.mjs
+          node --check tools/cumulus-formula.mjs
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
@@ -122,8 +123,14 @@ jobs:
           node tools/vapor-casks.mjs --check
           node tools/vapor-formula.mjs --check
           node tools/vapor-trail-formula.mjs --check
+          node tools/cumulus-formula.mjs --check
           bash -n tools/check-yaptake-install
           bash -n tools/check-app-cask
+      - name: Match the Cumulus formula to the signed release
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/cumulus-formula.mjs --verify
       - name: Formula matches the generator output
         # Fetches release sidecars, so only run it when the formula side changed.
         if: needs.changes.outputs.formula == 'true'
@@ -226,6 +233,27 @@ jobs:
           test "$status" -ne 0
           grep -Fq 'hraness/tap/vhalla has been disabled because it is deprecated upstream!' <<< "$output"
           test ! -d "$(brew --cellar)/vhalla"
+      - name: Install, test, and uninstall Cumulus by its public tap name
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus')
+        run: |
+          tap="$(brew --repository)/Library/Taps/vaportown/homebrew-tap"
+          # setup-homebrew links the Linux checkout. macOS needs the link here.
+          if [ ! -e "$tap" ]; then
+            mkdir -p "$(dirname "$tap")"
+            ln -s "$GITHUB_WORKSPACE" "$tap"
+          fi
+          test "$tap" -ef "$GITHUB_WORKSPACE"
+          if brew command trust >/dev/null 2>&1; then
+            brew trust --formula vaportown/tap/cumulus
+          fi
+          brew audit --strict --formula vaportown/tap/cumulus
+          test ! -d "$(brew --cellar)/cumulus"
+          brew install vaportown/tap/cumulus
+          brew test vaportown/tap/cumulus
+          test "$(cumulus --version)" = "$(jq -r .version catalog/cumulus.json)"
+          cumulus demo --json | jq -e '.[0].status == "review" and (.[0].occurrences | length == 2)'
+          brew uninstall vaportown/tap/cumulus
+          test ! -d "$(brew --cellar)/cumulus"
 
   cask:
     name: Yaptake cask
