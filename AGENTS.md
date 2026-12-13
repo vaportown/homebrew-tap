@@ -33,7 +33,7 @@ from GitHub's signed release. Run `node tools/cumulus-formula.mjs --verify`
 to compare `catalog/cumulus.json` and `Formula/cumulus.rb` with that release.
 
 <!-- claim[review.check] -->
-Use Cumulus 0.7 or later from the tap root. CI runs the edit cases and
+Use Cumulus 0.8 or later from the tap root. CI runs the edit cases and
 requires supporting evidence for each claim in [the registry](cumulus.json).
 
 <!-- watch[review.check] -->
@@ -41,6 +41,16 @@ requires supporting evidence for each claim in [the registry](cumulus.json).
 cumulus test
 cumulus check --require-reviews --selectors
 cumulus explain trail.sharing
+```
+
+<!-- watch[review.check] -->
+For a Cumulus release notice, run this lookup before changing the formula.
+It lists the installation, demo, release, and CI claims offline. Omit
+`--summary` for the passages. Verify the release separately.
+
+<!-- watch[review.check] -->
+```sh
+cumulus references https://github.com/vaportown/cumulus/releases --summary
 ```
 
 <!-- watch[trail.sharing] -->

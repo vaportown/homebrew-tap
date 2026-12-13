@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At fd90a0a the example drops Linux in memory. The signed macOS 0.7.1 binary returned review for cli.platforms with README.md and install.md in text and JSON. The temporary directory stayed empty.",
-    "fingerprint": "6a5019ea0922bab99b39cf1b157cac02b3eea8980a6f8a5113dbdf71c7907db0"
+    "evidence": "The signed Apple silicon 0.8.0 binary returned review for cli.platforms. Text and JSON showed the README and install.md passages. The working directory remained empty. The release URL lookup includes the demo.",
+    "fingerprint": "117f2ae0ac7c40344956abbd73bd7444546f03ee772cf1f806d0f4ba435d0e61"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Verified the three 0.7.1 digests against files from signed tag 7ad97a9. The generated formula selects arm64 on macOS and arm64 or x86_64 musl on Linux. It installs a single cumulus executable. The public tap step in CI uses the same name.",
-    "fingerprint": "98611de886bc3ebda4aeb5486965cdb3b10da7a5f5b402044da8092fa3ff4df2"
+    "evidence": "Matched the three catalog URLs and SHA-256 values to the downloaded files under signed tag object 1a30691. The generator renders a single cumulus binary for Apple silicon and the two musl targets. The tap test installs by that name and runs the demo in a separate folder.",
+    "fingerprint": "125796a09eb0c5a94f6bf3b7ae95bbda56d1f87245f89a9334bd5c95aeffa091"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Refresh and verify both matched tag 7ad97a9, the release assets, catalog, and formula for 0.7.1. Generator tests at ebc4772 reject altered digests, wrong repositories, mutable releases, tag mismatches, and duplicate or missing assets.",
-    "fingerprint": "d69e6e4d64463ea2272b188705aa28ee828bd4c8ff1b979e8f250808f6c01079"
+    "evidence": "Regenerated the 0.8.0 catalog and formula and verified them against the signed release and tag 1a30691. The generator and workflow compare the tag, source repository, and asset digests. The generator tests reject mismatches. The offline release lookup finds the three packaging claims and review.check.",
+    "fingerprint": "a7eca8d7d32b8e03557fd6ee31dadf8228b66d632c932dead75555ddfea7b2cb"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The workflow pins vaportown/cumulus b884d19 for v0.7.0. Actionlint and the edit suite passed. In a disposable copy, changing a passage and deleting a review each made check --require-reviews --selectors exit 1.",
-    "fingerprint": "05319c5d3995d0754aaa577aeba480eebb95e2bcf4bcce10c7077b0299ac8556"
+    "evidence": "Action 1449786 installed Cumulus 0.8.0 from release commit 4f82099. Its bytes matched the signed binary. The local installation check ran all 70 cases. The release lookup returned installation, demo, release, and CI results. Changed prose and a missing review each stop the full check.",
+    "fingerprint": "e2d61a1552dabd43a764b8d93ea7fcdd6caca39c5a8f301851ccca4ab1c9be5a"
   },
   "trail.install": {
     "assessment": "supported",

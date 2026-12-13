@@ -435,10 +435,31 @@
       "after": "personal account",
       "expect": ["trail.sharing"]
     },
+    "ci.notice": {
+      "path": ".github/workflows/ci.yml",
+      "before": "cumulus/releases --summary --json |",
+      "after": "cumulus/releases --exact --json |",
+      "expect": ["review.check"],
+      "expectBroken": ["review.check"]
+    },
+    "copy.notice": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus/releases --summary",
+      "after": "cumulus/releases --graph",
+      "expect": ["review.check"]
+    },
+    "copy.notice-meaning": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "CI claims offline",
+      "after": "CI claims through the network",
+      "expect": ["review.check"]
+    },
     "copy.minimum": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "Use Cumulus 0.7",
+      "before": "Use Cumulus 0.8",
       "after": "Use Cumulus 0.6",
       "expect": ["review.check"]
     },
