@@ -101,7 +101,9 @@ class Cumulus < Formula
         "statement":"Supports Linux","review":"Read targets","sources":[{"path":"targets"}]
       }}}
     JSON
-    (testpath/"guide.md").write("<!-- claim[platform] -->\\nSupports Linux.")
+    guide = testpath/"guide.md"
+    guide_text = "<!-- claim[platform] -->\\nSupports Linux."
+    guide.write(guide_text)
     targets = testpath/"targets"
     targets.write("Linux")
     (testpath/"cumulus.tests.json").write <<~JSON
@@ -111,7 +113,15 @@ class Cumulus < Formula
     JSON
     result = JSON.parse(shell_output("#{bin}/cumulus test --json")).fetch(0)
     assert_equal ["platform"], result.fetch("affected")
+
+    edit = { before: "Linux", after: "macOS" }.to_json
+    { "targets" => "source", "guide.md" => "document" }.each do |path, kind|
+      probe = JSON.parse(pipe_output("#{bin}/cumulus probe #{path} --stdin --json", edit, 0))
+      assert_equal ["platform"], probe.fetch("affected")
+      assert_equal ["platform"], probe.fetch(kind)
+    end
     assert_equal "Linux", targets.read
+    assert_equal guide_text, guide.read
 
     batch = JSON.parse(shell_output("#{bin}/cumulus prepare"))
     batch.fetch("decisions").fetch("platform").merge!("assessment" => "supported", "evidence" => "Linux in targets")

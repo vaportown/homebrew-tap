@@ -148,12 +148,40 @@
       "expect": ["cumulus.demo"],
       "expectBroken": ["cumulus.demo"]
     },
+    "cumulus.probe-stdin": {
+      "path": "Formula/cumulus.rb",
+      "before": "probe #{path} --stdin --json",
+      "after": "probe #{path} --json",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
+    "cumulus.probe-role": {
+      "path": "Formula/cumulus.rb",
+      "before": "\"guide.md\" => \"document\"",
+      "after": "\"guide.md\" => \"source\"",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
+    "cumulus.probe-write": {
+      "path": "Formula/cumulus.rb",
+      "before": "assert_equal guide_text, guide.read",
+      "after": "assert_equal guide_text, guide_text",
+      "expect": ["cumulus.install"],
+      "expectBroken": ["cumulus.install"]
+    },
     "cumulus.unrelated-test": {
       "path": "Formula/cumulus.rb",
       "before": "inputs changed",
       "after": "decision changed",
       "expect": [],
       "expectBroken": []
+    },
+    "cumulus.brew-test": {
+      "path": ".github/workflows/ci.yml",
+      "before": "brew test vaportown/tap/cumulus",
+      "after": "brew info vaportown/tap/cumulus",
+      "expect": ["cumulus.install"],
+      "expectBroken": ["cumulus.install"]
     },
     "cumulus.release-immutable": {
       "path": "tools/cumulus-formula.mjs",

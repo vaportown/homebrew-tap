@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The verified 0.9.1 release reported cli.platforms with status review for README.md and install.md in both output formats. The working directory stayed empty.",
-    "fingerprint": "3e5b365e79f56056fdfc92769c9a146958381825349d17d147fa663cdd93cd37"
+    "evidence": "The Mac binary from the signed 0.10.0 release reported cli.platforms for README.md and install.md with status review. Text and JSON agreed on both passages. The working directory stayed empty.",
+    "fingerprint": "4f02091931cd3f37bf269939516b95c7796d599e87b3c9d07252cf52c1b99b2e"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The three formula branches and catalog match the Apple silicon and musl binaries in the signed GitHub release attestation for 0.9.1. The install test invokes the demo outside a project.",
-    "fingerprint": "48531cab3491315b7ef8e53bbf85754d7e0a821d5ec3247d0091e7c04c7f2f93"
+    "evidence": "All three formula branches match the 0.10.0 release URLs and signed digests. CI installs and tests the tap by name. The Ruby test block ran against the Mac release in a temporary directory. Both probes flagged platform, distinguished source from document, and preserved the files.",
+    "fingerprint": "7f3dcaa708c0619cf2bdf4ad449276d4a8b0b557518c8fe485ef39ce0d4f6475"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Refreshing v0.9.1 and running --verify matched the attested tag object 67942b6, source 98a0b97, and three asset checksums. The generator tests rejected wrong repositories, tags, and digests.",
-    "fingerprint": "82b43aeee1b5221d6f95dffd26fa29baa2fc1c3db7a900f70e5953d554c4fca3"
+    "evidence": "Refreshing v0.10.0 and running --verify matched tag object 00a2c55 and all three asset digests. The action manifest tied that tag to source 3b6c5ce. The generator rejected mismatched repositories, tags, and checksums.",
+    "fingerprint": "2e84c248e5eff5ec75a75d97c80eaf5cf74c2c67163ed85794b1529445ccf20c"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Action 8cf92c4 installs Cumulus 0.9.1 at 98a0b97. I matched the bytes and replayed all 78 cases. The three release queries found 11, 8, and 8 passages. The registry lookup found the same IDs before reading the documents. A changed passage and a deleted review each stopped the check.",
-    "fingerprint": "f61be0ffb8d7e76a277d815491a05030625a23763973f668419a03f2add83714"
+    "evidence": "Action 8d79f03 pins Cumulus 0.10.0 at 3b6c5ce. Its Mac binary matched the release. Versions 0.9.0 and 0.10.0 passed 82 cases. Release queries found 11, 8, and 8 passages. Registry lookups returned the same IDs without locations. A changed passage or missing review failed the required check.",
+    "fingerprint": "80228f3dbdd0a952e9c513875045a87c876ea9a1c0ecaa85d8fc6c7bd147d9a1"
   },
   "trail.install": {
     "assessment": "supported",

@@ -4,8 +4,8 @@
 class Cumulus < Formula
   desc "Find documentation to review when its sources change"
   homepage "https://vapor.town/cumulus"
-  url "https://github.com/vaportown/cumulus/releases/download/v0.9.1/cumulus-aarch64-apple-darwin"
-  sha256 "3dcf973506c53df623a0393bc8f3990a0c0f246237dc33431b93249472632e05"
+  url "https://github.com/vaportown/cumulus/releases/download/v0.10.0/cumulus-aarch64-apple-darwin"
+  sha256 "79754108bc24c1b674c94ca2ddafb2f796827dcf09c16dc657e4a47d6dd2953d"
   license "MIT"
 
   on_macos do
@@ -14,12 +14,12 @@ class Cumulus < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/cumulus/releases/download/v0.9.1/cumulus-x86_64-unknown-linux-musl"
-      sha256 "7802c8317afd6fef2376fd61e5c7e34aed509d6d3f681825666834104b046280"
+      url "https://github.com/vaportown/cumulus/releases/download/v0.10.0/cumulus-x86_64-unknown-linux-musl"
+      sha256 "174071ed295d672942e9177b05fbf57573fadf498739e5089cc80e80ae0c715b"
     end
     on_arm do
-      url "https://github.com/vaportown/cumulus/releases/download/v0.9.1/cumulus-aarch64-unknown-linux-musl"
-      sha256 "322af9e8ab5d5e092a1831a493443b60e367bfe2860aeea7e68ad4149760ddb6"
+      url "https://github.com/vaportown/cumulus/releases/download/v0.10.0/cumulus-aarch64-unknown-linux-musl"
+      sha256 "ce33671b400ac84bd6febcc51f92b6e2d64d6eb28721aa929c2cd8b8bba0b933"
     end
   end
 
@@ -38,7 +38,9 @@ class Cumulus < Formula
         "statement":"Supports Linux","review":"Read targets","sources":[{"path":"targets"}]
       }}}
     JSON
-    (testpath/"guide.md").write("<!-- claim[platform] -->\nSupports Linux.")
+    guide = testpath/"guide.md"
+    guide_text = "<!-- claim[platform] -->\nSupports Linux."
+    guide.write(guide_text)
     targets = testpath/"targets"
     targets.write("Linux")
     (testpath/"cumulus.tests.json").write <<~JSON
@@ -48,7 +50,15 @@ class Cumulus < Formula
     JSON
     result = JSON.parse(shell_output("#{bin}/cumulus test --json")).fetch(0)
     assert_equal ["platform"], result.fetch("affected")
+
+    edit = { before: "Linux", after: "macOS" }.to_json
+    { "targets" => "source", "guide.md" => "document" }.each do |path, kind|
+      probe = JSON.parse(pipe_output("#{bin}/cumulus probe #{path} --stdin --json", edit, 0))
+      assert_equal ["platform"], probe.fetch("affected")
+      assert_equal ["platform"], probe.fetch(kind)
+    end
     assert_equal "Linux", targets.read
+    assert_equal guide_text, guide.read
 
     batch = JSON.parse(shell_output("#{bin}/cumulus prepare"))
     batch.fetch("decisions").fetch("platform").merge!("assessment" => "supported", "evidence" => "Linux in targets")
