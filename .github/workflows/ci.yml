@@ -100,7 +100,7 @@ jobs:
           fetch-depth: 0
           filter: blob:none
       - name: Install Cumulus
-        uses: vaportown/cumulus@8d79f033cac2d668f0d510e9403ac8cd9b51111c # v0.10.0
+        uses: vaportown/cumulus@40122fe3e96c9fa50ef808e1566023b2bf5873df # v0.10.1
       - name: Check the formula instructions and their evidence
         run: |
           cumulus test
