@@ -2,20 +2,20 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Cumulus 0e9e938 src/lib.rs removes Linux from the sample in memory. In an empty directory the macOS v0.7.0 binary returned review for cli.platforms with README.md and install.md in text and JSON and left the directory empty.",
-    "fingerprint": "35e25dbe54698d9822c72538cab44ac25000983e2cc1bbb39c831c7b1c3e0c89"
+    "evidence": "At fd90a0a the example drops Linux in memory. The signed macOS 0.7.1 binary returned review for cli.platforms with README.md and install.md in text and JSON. The temporary directory stayed empty.",
+    "fingerprint": "6a5019ea0922bab99b39cf1b157cac02b3eea8980a6f8a5113dbdf71c7907db0"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At tap bef8bfe the three URLs, digests, and tag object match the v0.7.0 manifest at vaportown/cumulus b884d19 and the SHA-256 of each downloaded asset. The formula chooses Apple silicon and both Linux musl builds, installs one cumulus binary, and matches the generator. CI exercises the public tap name.",
-    "fingerprint": "73842292b8ad8f91f944df3af60c4b8eba52ba09888a1792fb9e2746c64117e1"
+    "evidence": "Verified the three 0.7.1 digests against files from signed tag 7ad97a9. The generated formula selects arm64 on macOS and arm64 or x86_64 musl on Linux. It installs a single cumulus executable. The public tap step in CI uses the same name.",
+    "fingerprint": "98611de886bc3ebda4aeb5486965cdb3b10da7a5f5b402044da8092fa3ff4df2"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At bef8bfe the refresh and verify branches call gh release verify and admitRelease. The generator tests reject mutable releases, wrong repositories, tag mismatches, missing or duplicate assets, and digest changes. The v0.7.0 catalog matches the b884d19 manifest and the rendered formula.",
-    "fingerprint": "dcd3c1726bf5ac0399a10ef4f63568944ff96296cf3fc6a8391d120a12975054"
+    "evidence": "Refresh and verify both matched tag 7ad97a9, the release assets, catalog, and formula for 0.7.1. Generator tests at ebc4772 reject altered digests, wrong repositories, mutable releases, tag mismatches, and duplicate or missing assets.",
+    "fingerprint": "d69e6e4d64463ea2272b188705aa28ee828bd4c8ff1b979e8f250808f6c01079"
   },
   "review.check": {
     "assessment": "supported",
