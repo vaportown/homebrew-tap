@@ -34,6 +34,17 @@ test("Cumulus installs the signed macOS and static Linux assets", () => {
   assert.throws(() => renderFormula(record));
 });
 
+test("The formula probes the installed CLI with source and guide edits in memory", () => {
+  const ruby = renderFormula(admitRelease(null, ...example("v0.10.0")));
+  assert(ruby.includes('edit = { before: "Linux", after: "macOS" }.to_json'));
+  assert(ruby.includes('"targets" => "source", "guide.md" => "document"'));
+  assert(ruby.includes('pipe_output("#{bin}/cumulus probe #{path} --stdin --json", edit, 0)'));
+  assert(ruby.includes('assert_equal ["platform"], probe.fetch("affected")'));
+  assert(ruby.includes('assert_equal ["platform"], probe.fetch(kind)'));
+  assert(ruby.includes('assert_equal "Linux", targets.read'));
+  assert(ruby.includes('assert_equal guide_text, guide.read'));
+});
+
 test("Cumulus refuses a mutable release, wrong identity, or missing or ambiguous signed asset", () => {
   for (const change of [
     ([, r]) => { r.isDraft = true; },
