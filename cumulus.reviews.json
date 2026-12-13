@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The signed 0.9.0 Mac binary reported cli.platforms with status review, README.md and install.md in both text and JSON. The temporary directory stayed empty. The releases page reached this claim offline.",
-    "fingerprint": "b625d76c6646b53dfe01949ad13aadc0462220999d328388d5fb212d7d7c9d0b"
+    "evidence": "The verified 0.9.1 release reported cli.platforms with status review for README.md and install.md in both output formats. The working directory stayed empty.",
+    "fingerprint": "3e5b365e79f56056fdfc92769c9a146958381825349d17d147fa663cdd93cd37"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Compared the catalog URLs and digests for Apple silicon and both musl targets with GitHub's signed v0.9.0 tag af7522f. The formula selects one target, installs cumulus, and the public tap test runs its demo outside a project.",
-    "fingerprint": "99b6fb673b1a5d79de314f286fbc630c1d972fef9731f2687c595e1f8e198076"
+    "evidence": "The three formula branches and catalog match the Apple silicon and musl binaries in the signed GitHub release attestation for 0.9.1. The install test invokes the demo outside a project.",
+    "fingerprint": "48531cab3491315b7ef8e53bbf85754d7e0a821d5ec3247d0091e7c04c7f2f93"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The generator refreshed the 0.9.0 catalog and formula from signed tag object af7522f. Running --verify matched GitHub. The tests rejected the wrong repository, tag, and checksum. The CI trigger covers this formula.",
-    "fingerprint": "da1fdcb48189a323dee791eb42b9721894ca0b4e44e4abff65e1ed1a9e03cdc2"
+    "evidence": "Refreshing v0.9.1 and running --verify matched the attested tag object 67942b6, source 98a0b97, and three asset checksums. The generator tests rejected wrong repositories, tags, and digests.",
+    "fingerprint": "82b43aeee1b5221d6f95dffd26fa29baa2fc1c3db7a900f70e5953d554c4fca3"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Action 82e37f0 installs Cumulus 0.9.0 at 086a13f. Verified the installed bytes, all 78 cases, and each release query. The three pages located 11, 8, and 8 passages. The registry alone returned the same claims with null locations. A tag path missed. A changed instruction and a missing review each stopped the check.",
-    "fingerprint": "eba4d26390b13aa8e9c49544c5bed84c1700337d83bcab5a583e1fe8882d397d"
+    "evidence": "Action 8cf92c4 installs Cumulus 0.9.1 at 98a0b97. I matched the bytes and replayed all 78 cases. The three release queries found 11, 8, and 8 passages. The registry lookup found the same IDs before reading the documents. A changed passage and a deleted review each stopped the check.",
+    "fingerprint": "f61be0ffb8d7e76a277d815491a05030625a23763973f668419a03f2add83714"
   },
   "trail.install": {
     "assessment": "supported",
