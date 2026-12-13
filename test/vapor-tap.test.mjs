@@ -35,6 +35,7 @@ test("vapor-formula validates multi-platform archives and refuses rollbacks or d
   });
   const ruby = renderVaporFormula(record);
   assert.match(ruby, /class Vapor < Formula/);
+  assert.match(ruby, /^  license "FSL-1\.1-MIT"$/m);
   assert.match(ruby, /%w\[vapor vapord\]/);
   assert.throws(
     () =>

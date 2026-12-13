@@ -70,7 +70,7 @@ class Vapor < Formula
   homepage "https://vapor.town/harness"
   url "${mac.url}"
   sha256 "${mac.sha256}"
-  license "MIT"
+  license "FSL-1.1-MIT"
 
   on_macos do
     depends_on arch: :arm64

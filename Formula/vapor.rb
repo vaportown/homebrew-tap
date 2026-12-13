@@ -7,7 +7,7 @@ class Vapor < Formula
   homepage "https://vapor.town/harness"
   url "https://github.com/vaportown/vapor/releases/download/v0.7.7/vapor-v0.7.7-aarch64-apple-darwin.tar.gz"
   sha256 "60f383ca0f4b57710d53aac253cdfaa72f8a8564de6bfb5f8ae3aa88254cebe9"
-  license "MIT"
+  license "FSL-1.1-MIT"
 
   on_macos do
     depends_on arch: :arm64

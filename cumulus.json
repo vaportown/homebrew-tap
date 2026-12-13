@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "documents": ["README.md", "AGENTS.md"],
+  "claims": {
+    "cumulus.install": {
+      "maxAgeDays": 365,
+      "statement": "The tap installs one Cumulus binary on Apple silicon Macs and Linux x86_64 and arm64, with musl for both Linux builds.",
+      "sources": [
+        {"path": "catalog/cumulus.json", "pointer": "/schemaVersion", "equals": 1},
+        {"path": "catalog/cumulus.json", "pointer": "/product", "equals": "cumulus"},
+        {"path": "catalog/cumulus.json", "pointer": "/version"},
+        {"path": "catalog/cumulus.json", "pointer": "/targets"},
+        {"path": "Formula/cumulus.rb", "range": {"start": "class Cumulus < Formula", "end": "test do"}},
+        {"path": ".github/workflows/ci.yml", "line": "brew install vaportown/tap/cumulus"}
+      ],
+      "targets": [
+        {"path": "README.md", "quote": "You need [Homebrew]", "context": "line"}
+      ],
+      "terms": ["brew install vaportown/tap/cumulus", "both musl builds"],
+      "review": "Match each target, URL, and checksum with the release. Compare the Homebrew architecture branches and installed name. Check the public tap install step and run the demo outside a project."
+    },
+    "cumulus.demo": {
+      "maxAgeDays": 365,
+      "statement": "The sample removes Linux in memory and flags two passages for cli.platforms without a local project.",
+      "sources": [
+        {"path": "catalog/cumulus.json", "pointer": "/version"},
+        {"path": "Formula/cumulus.rb", "line": "assert_match \"cli.platforms\", shell_output(\"#{bin}/cumulus demo\")"},
+        {"path": ".github/workflows/ci.yml", "line": "cumulus demo --json | jq -e '.[0].status == \"review\" and (.[0].occurrences | length == 2)'"}
+      ],
+      "terms": ["cumulus demo", "cli.platforms"],
+      "review": "Run the pinned binary in an empty directory. Compare the text and JSON results, including status, claim ID, both paths, and the absence of writes."
+    },
+    "cumulus.release": {
+      "maxAgeDays": 365,
+      "statement": "The refresh and verification commands bind the formula to an immutable signed Cumulus release, its tag object, and each binary digest.",
+      "sources": [
+        {"path": "catalog/cumulus.json", "pointer": "/version"},
+        {"path": "catalog/cumulus.json", "pointer": "/tagObject"},
+        {"path": "catalog/cumulus.json", "pointer": "/targets"},
+        {"path": "tools/cumulus-formula.mjs", "range": {"start": "const repo = \"vaportown/cumulus\";", "end": "return record;"}},
+        {"path": "tools/cumulus-formula.mjs", "range": {"start": "export function admitRelease(previous, tag, release, statement) {", "end": "return next;"}},
+        {"path": "tools/cumulus-formula.mjs", "line": "assert.equal(release.isImmutable, true);"},
+        {"path": "tools/cumulus-formula.mjs", "range": {"start": "function github(...args) {", "end": "assert.equal(await readFile(formula, \"utf8\"), renderFormula(current));"}},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Match the Cumulus formula to the signed release", "end": "run: node tools/cumulus-formula.mjs --verify"}}
+      ],
+      "terms": ["gh release verify", "cumulus-formula.mjs"],
+      "review": "Compare the release statement with the catalog and the rendered formula. Test a mismatched repository, tag, and digest. Check the refresh arguments, verification call, and CI trigger."
+    },
+    "vapor.install": {
+      "maxAgeDays": 365,
+      "statement": "On Apple silicon Macs and Linux x86_64 GNU and arm64 musl, the Vapor formula installs vapor and vapord only. The complete release includes the versioned Trail companion and plugin host.",
+      "sources": [
+        {"path": "catalog/vapor.json", "pointer": "/schemaVersion", "equals": 1},
+        {"path": "catalog/vapor.json", "pointer": "/product", "equals": "vapor"},
+        {"path": "catalog/vapor.json", "pointer": "/version"},
+        {"path": "catalog/vapor.json", "pointer": "/targets"},
+        {"path": "Formula/vapor.rb", "range": {"start": "class Vapor < Formula", "end": "test do"}},
+        {"path": "Formula/vapor.rb", "line": "assert_match \"vapor #{version}\", shell_output(\"#{bin}/vapor --version\")"}
+      ],
+      "terms": ["plugin host", "vapor --version"],
+      "review": "Check the active archive URLs and installed files for each platform. Compare them with the pinned release installer and the sibling paths the CLI and daemon resolve. Test companion lookup in a temporary home."
+    },
+    "vapor.license": {
+      "maxAgeDays": 365,
+      "statement": "The Vapor CLI license is FSL-1.1-MIT, with MIT as the future license.",
+      "sources": [
+        {"path": "catalog/vapor.json", "pointer": "/version"},
+        {"path": "tools/vapor-formula.mjs", "line": "license \"FSL-1.1-MIT\""},
+        {"path": "Formula/vapor.rb", "line": "license \"FSL-1.1-MIT\""}
+      ],
+      "terms": ["FSL-1.1-MIT"],
+      "review": "Read LICENSE and the workspace license at the catalog release. Compare the identifier with the formula generator, rendered formula, and Homebrew license list."
+    },
+    "trail.install": {
+      "maxAgeDays": 365,
+      "statement": "The standalone Trail formula installs trail for Apple silicon Macs and Linux x86_64 GNU and arm64 musl. It measures session costs, forecasts quota, and prints Markdown scorecards.",
+      "sources": [
+        {"path": "catalog/vapor-trail.json", "pointer": "/schemaVersion", "equals": 1},
+        {"path": "catalog/vapor-trail.json", "pointer": "/product", "equals": "vapor-trail"},
+        {"path": "catalog/vapor-trail.json", "pointer": "/version"},
+        {"path": "catalog/vapor-trail.json", "pointer": "/targets"},
+        {"path": "Formula/vapor-trail.rb", "range": {"start": "class VaporTrail < Formula", "end": "test do"}},
+        {"path": "Formula/vapor-trail.rb", "line": "assert_match \"vapor-trail #{version}\", shell_output(\"#{bin}/trail --version\")"}
+      ],
+      "terms": ["trail --version", "trail forecast", "trail badge"],
+      "review": "Match the three catalog assets to the platform branches and installed command. Check the provider list, forecast help, and badge output against the pinned Trail release with a disposable database."
+    },
+    "trail.sharing": {
+      "maxAgeDays": 365,
+      "statement": "Standalone Trail and the complete Vapor release use the same default index. A revision 5 cursor prevents an older revision 4 parser from syncing that source. A separate database isolates the test.",
+      "sources": [
+        {"path": "catalog/vapor.json", "pointer": "/version"},
+        {"path": "catalog/vapor-trail.json", "pointer": "/version"},
+        {"path": "Formula/vapor.rb", "range": {"start": "def install", "end": "test do"}},
+        {"path": "Formula/vapor-trail.rb", "range": {"start": "def install", "end": "test do"}},
+        {"path": "Formula/vapor-trail.rb", "line": "assert_match \"monthly_api_usd\", shell_output(\"#{bin}/trail --db #{testpath}/trail.sqlite3 baseline\")"}
+      ],
+      "terms": ["parser revision", "--db", "shared index"],
+      "review": "Check both version pins, the first host with the new companion, parser revisions, and default paths. In a temporary home, compare sequential syncs on one synthetic source, a second source, and a separate database. Verify the global option order."
+    },
+    "review.check": {
+      "maxAgeDays": 365,
+      "statement": "The tap runs Cumulus edit cases and requires current supporting reviews in CI.",
+      "sources": [
+        {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Install Cumulus", "end": "cumulus check --require-reviews --selectors"}},
+        {"path": ".github/workflows/ci.yml", "line": "cumulus test"}
+      ],
+      "terms": ["--require-reviews", "cumulus record"],
+      "review": "Check the pinned action release and command help. Run the cases and review check. In a copy, change a passage and remove a review separately. Both checks for evidence should fail."
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "cases": {
+    "cumulus.pin": {
+      "path": "catalog/cumulus.json",
+      "before": "\"version\": \"",
+      "after": "\"version\": \"1",
+      "expect": ["cumulus.demo", "cumulus.install", "cumulus.release"],
+      "expectBroken": []
+    },
+    "cumulus.arm": {
+      "path": "catalog/cumulus.json",
+      "before": "\"aarch64-unknown-linux-musl\":",
+      "after": "\"riscv64gc-unknown-linux-musl\":",
+      "expect": ["cumulus.install", "cumulus.release"],
+      "expectBroken": []
+    },
+    "cumulus.mac": {
+      "path": "Formula/cumulus.rb",
+      "before": "depends_on arch: :arm64",
+      "after": "depends_on arch: :x86_64",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
+    "cumulus.linux": {
+      "path": "Formula/cumulus.rb",
+      "before": "on_intel do",
+      "after": "on_arm do",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
+    "vapor.pin": {
+      "path": "catalog/vapor.json",
+      "before": "\"version\": \"",
+      "after": "\"version\": \"1",
+      "expect": ["trail.sharing", "vapor.install", "vapor.license"],
+      "expectBroken": []
+    },
+    "vapor.arm": {
+      "path": "catalog/vapor.json",
+      "before": "\"aarch64-unknown-linux-musl\":",
+      "after": "\"riscv64gc-unknown-linux-musl\":",
+      "expect": ["vapor.install"],
+      "expectBroken": []
+    },
+    "vapor.mac": {
+      "path": "Formula/vapor.rb",
+      "before": "depends_on arch: :arm64",
+      "after": "depends_on arch: :x86_64",
+      "expect": ["vapor.install"],
+      "expectBroken": []
+    },
+    "vapor.linux": {
+      "path": "Formula/vapor.rb",
+      "before": "on_intel do",
+      "after": "on_arm do",
+      "expect": ["vapor.install"],
+      "expectBroken": []
+    },
+    "trail.pin": {
+      "path": "catalog/vapor-trail.json",
+      "before": "\"version\": \"",
+      "after": "\"version\": \"1",
+      "expect": ["trail.install", "trail.sharing"],
+      "expectBroken": []
+    },
+    "trail.arm": {
+      "path": "catalog/vapor-trail.json",
+      "before": "\"aarch64-unknown-linux-musl\":",
+      "after": "\"riscv64gc-unknown-linux-musl\":",
+      "expect": ["trail.install"],
+      "expectBroken": []
+    },
+    "trail.mac": {
+      "path": "Formula/vapor-trail.rb",
+      "before": "depends_on arch: :arm64",
+      "after": "depends_on arch: :x86_64",
+      "expect": ["trail.install"],
+      "expectBroken": []
+    },
+    "trail.linux": {
+      "path": "Formula/vapor-trail.rb",
+      "before": "on_intel do",
+      "after": "on_arm do",
+      "expect": ["trail.install"],
+      "expectBroken": []
+    },
+    "cumulus.identity": {
+      "path": "catalog/cumulus.json",
+      "before": "\"product\": \"cumulus\"",
+      "after": "\"product\": \"vapor\"",
+      "expect": ["cumulus.install"],
+      "expectBroken": ["cumulus.install"]
+    },
+    "cumulus.schema": {
+      "path": "catalog/cumulus.json",
+      "before": "\"schemaVersion\": 1",
+      "after": "\"schemaVersion\": 2",
+      "expect": ["cumulus.install"],
+      "expectBroken": ["cumulus.install"]
+    },
+    "cumulus.tag": {
+      "path": "catalog/cumulus.json",
+      "before": "\"tagObject\": \"",
+      "after": "\"tagObject\": \"0",
+      "expect": ["cumulus.release"],
+      "expectBroken": []
+    },
+    "cumulus.digest": {
+      "path": "catalog/cumulus.json",
+      "before": "\"x86_64-unknown-linux-musl\": {\n      \"sha256\": \"",
+      "after": "\"x86_64-unknown-linux-musl\": {\n      \"sha256\": \"a",
+      "expect": ["cumulus.install", "cumulus.release"],
+      "expectBroken": []
+    },
+    "cumulus.url": {
+      "path": "catalog/cumulus.json",
+      "before": "cumulus-aarch64-apple-darwin",
+      "after": "cumulus-x86_64-apple-darwin",
+      "expect": ["cumulus.install", "cumulus.release"],
+      "expectBroken": []
+    },
+    "cumulus.unknown-field": {
+      "path": "catalog/cumulus.json",
+      "before": "\"targets\": {",
+      "after": "\"notes\": \"extra metadata\", \"targets\": {",
+      "expect": [],
+      "expectBroken": []
+    },
+    "cumulus.format": {
+      "path": "catalog/cumulus.json",
+      "before": "\"targets\": {",
+      "after": "\"targets\":\n  {",
+      "expect": [],
+      "expectBroken": []
+    },
+    "cumulus.binary": {
+      "path": "Formula/cumulus.rb",
+      "before": "bin.install binaries.first => \"cumulus\"",
+      "after": "bin.install binaries.first => \"cloud\"",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
+    "cumulus.demo-assertion": {
+      "path": "Formula/cumulus.rb",
+      "before": "assert_match \"cli.platforms\"",
+      "after": "assert_match \"cli.version\"",
+      "expect": ["cumulus.demo"],
+      "expectBroken": ["cumulus.demo"]
+    },
+    "cumulus.unrelated-test": {
+      "path": "Formula/cumulus.rb",
+      "before": "inputs changed",
+      "after": "decision changed",
+      "expect": [],
+      "expectBroken": []
+    },
+    "cumulus.release-immutable": {
+      "path": "tools/cumulus-formula.mjs",
+      "before": "release.isImmutable, true",
+      "after": "release.isImmutable, false",
+      "expect": ["cumulus.release"],
+      "expectBroken": ["cumulus.release"]
+    },
+    "cumulus.release-verify": {
+      "path": "tools/cumulus-formula.mjs",
+      "before": "github(\"verify\", ref",
+      "after": "github(\"view\", ref",
+      "expect": ["cumulus.release"],
+      "expectBroken": []
+    },
+    "cumulus.release-tag": {
+      "path": "tools/cumulus-formula.mjs",
+      "before": "statement.predicate.tag, tag",
+      "after": "statement.predicate.tag, \"latest\"",
+      "expect": ["cumulus.release"],
+      "expectBroken": []
+    },
+    "cumulus.release-checksum": {
+      "path": "tools/cumulus-formula.mjs",
+      "before": "files[0].digest.sha256",
+      "after": "files[0].digest.sha1",
+      "expect": ["cumulus.release"],
+      "expectBroken": []
+    },
+    "cumulus.release-render-control": {
+      "path": "tools/cumulus-formula.mjs",
+      "before": "Find documentation to review",
+      "after": "Identify passages to review",
+      "expect": [],
+      "expectBroken": []
+    },
+    "vapor.helper": {
+      "path": "Formula/vapor.rb",
+      "before": "%w[vapor vapord]",
+      "after": "%w[vapor vapord vapor-plugin-host]",
+      "expect": ["trail.sharing", "vapor.install"],
+      "expectBroken": []
+    },
+    "vapor.license": {
+      "path": "Formula/vapor.rb",
+      "before": "license \"FSL-1.1-MIT\"",
+      "after": "license \"MIT\"",
+      "expect": ["vapor.install", "vapor.license"],
+      "expectBroken": ["vapor.license"]
+    },
+    "vapor.license-generator": {
+      "path": "tools/vapor-formula.mjs",
+      "before": "license \"FSL-1.1-MIT\"",
+      "after": "license \"MIT\"",
+      "expect": ["vapor.license"],
+      "expectBroken": ["vapor.license"]
+    },
+    "vapor.command": {
+      "path": "Formula/vapor.rb",
+      "before": "#{bin}/vapor --version",
+      "after": "#{bin}/vapor version",
+      "expect": ["vapor.install"],
+      "expectBroken": ["vapor.install"]
+    },
+    "trail.binary": {
+      "path": "Formula/vapor-trail.rb",
+      "before": "bin.install binary => \"trail\"",
+      "after": "bin.install binary => \"vapor-trail\"",
+      "expect": ["trail.install", "trail.sharing"],
+      "expectBroken": []
+    },
+    "trail.database": {
+      "path": "Formula/vapor-trail.rb",
+      "before": "trail --db #{testpath}/trail.sqlite3 baseline",
+      "after": "trail baseline",
+      "expect": ["trail.sharing"],
+      "expectBroken": ["trail.sharing"]
+    },
+    "trail.command": {
+      "path": "Formula/vapor-trail.rb",
+      "before": "#{bin}/trail --version",
+      "after": "#{bin}/trail version",
+      "expect": ["trail.install"],
+      "expectBroken": ["trail.install"]
+    },
+    "trail.format": {
+      "path": "catalog/vapor-trail.json",
+      "before": "\"version\": ",
+      "after": "\"version\":\n   ",
+      "expect": [],
+      "expectBroken": []
+    },
+    "vapor.formula-header": {
+      "path": "Formula/vapor.rb",
+      "before": "# Binary distribution",
+      "after": "# Package",
+      "expect": [],
+      "expectBroken": []
+    },
+    "ci.setup-pin": {
+      "path": ".github/workflows/ci.yml",
+      "before": "uses: vaportown/cumulus@",
+      "after": "uses: example/cumulus@",
+      "expect": ["review.check"],
+      "expectBroken": []
+    },
+    "ci.cases": {
+      "path": ".github/workflows/ci.yml",
+      "before": "          cumulus test\n",
+      "after": "",
+      "expect": ["review.check"],
+      "expectBroken": ["review.check"]
+    },
+    "ci.reviews": {
+      "path": ".github/workflows/ci.yml",
+      "before": "cumulus check --require-reviews --selectors",
+      "after": "cumulus check",
+      "expect": ["review.check"],
+      "expectBroken": ["review.check"]
+    },
+    "ci.tap": {
+      "path": ".github/workflows/ci.yml",
+      "before": "brew install vaportown/tap/cumulus",
+      "after": "brew install cumulus",
+      "expect": ["cumulus.install"],
+      "expectBroken": ["cumulus.install"]
+    },
+    "ci.demo": {
+      "path": ".github/workflows/ci.yml",
+      "before": "cumulus demo --json",
+      "after": "cumulus demo",
+      "expect": ["cumulus.demo"],
+      "expectBroken": ["cumulus.demo"]
+    },
+    "ci.signed": {
+      "path": ".github/workflows/ci.yml",
+      "before": "run: node tools/cumulus-formula.mjs --verify",
+      "after": "run: node tools/cumulus-formula.mjs --check",
+      "expect": ["cumulus.release"],
+      "expectBroken": ["cumulus.release"]
+    },
+    "ci.other-step": {
+      "path": ".github/workflows/ci.yml",
+      "before": "- name: Ruby syntax",
+      "after": "- name: Check Ruby syntax",
+      "expect": [],
+      "expectBroken": []
+    },
+    "copy.requirement": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "You need [Homebrew](https://brew.sh).",
+      "after": "You need [Homebrew](https://brew.sh) and Node.",
+      "expect": ["cumulus.install"]
+    },
+    "copy.target": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "both musl builds",
+      "after": "both GNU builds",
+      "expect": ["cumulus.install"]
+    },
+    "copy.install": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "brew install vaportown/tap/cumulus",
+      "after": "brew install cumulus",
+      "expect": ["cumulus.demo", "cumulus.install"]
+    },
+    "copy.demo-command": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "cumulus demo\n",
+      "after": "cumulus init\n",
+      "expect": ["cumulus.demo", "cumulus.install"]
+    },
+    "copy.demo-result": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "two passages, one",
+      "after": "three passages, one",
+      "expect": ["cumulus.demo"]
+    },
+    "copy.release": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "--refresh vX.Y.Z",
+      "after": "--refresh latest",
+      "expect": ["cumulus.release"]
+    },
+    "copy.signed": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "GitHub's signed release",
+      "after": "the latest release",
+      "expect": ["cumulus.release"]
+    },
+    "copy.vapor": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "or the plugin host",
+      "after": "or the browser",
+      "expect": ["vapor.install"]
+    },
+    "copy.vapor-command": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "\nvapor --version\n",
+      "after": "\nvapor --help\n",
+      "expect": ["vapor.install"]
+    },
+    "copy.license": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "the future license",
+      "after": "the current license",
+      "expect": ["vapor.license"]
+    },
+    "copy.trail": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "standalone `trail` command",
+      "after": "standalone `vapor-trail` command",
+      "expect": ["trail.install"]
+    },
+    "copy.trail-command": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "\ntrail --version\n",
+      "after": "\ntrail version\n",
+      "expect": ["trail.install"]
+    },
+    "copy.badge": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "trail badge --markdown",
+      "after": "trail badge --html",
+      "expect": ["trail.install", "trail.sharing"]
+    },
+    "copy.forecast": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "trail forecast --account ACCOUNT",
+      "after": "trail forecast",
+      "expect": ["trail.install", "trail.sharing"]
+    },
+    "copy.host": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "0.7.8 or later",
+      "after": "0.7.7 or later",
+      "expect": ["trail.sharing"]
+    },
+    "copy.sharing": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "cannot sync that",
+      "after": "can sync that",
+      "expect": ["trail.sharing"]
+    },
+    "copy.db-order": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "`--db` before each",
+      "after": "`--db` after each",
+      "expect": ["trail.sharing"]
+    },
+    "copy.db-example": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "trail --db \"$trial/trial.sqlite3\" baseline",
+      "after": "trail baseline",
+      "expect": ["trail.sharing"]
+    },
+    "copy.isolation": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "temporary home",
+      "after": "personal account",
+      "expect": ["trail.sharing"]
+    },
+    "copy.minimum": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "Use Cumulus 0.7",
+      "after": "Use Cumulus 0.6",
+      "expect": ["review.check"]
+    },
+    "copy.ci": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus check --require-reviews --selectors",
+      "after": "cumulus check",
+      "expect": ["review.check"]
+    },
+    "copy.evidence": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "cumulus record ID supported",
+      "after": "cumulus accept ID",
+      "expect": ["review.check"]
+    },
+    "copy.adjacent": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "## Cumulus",
+      "after": "## Installing Cumulus",
+      "expect": []
+    },
+    "copy.agents-heading": {
+      "kind": "document",
+      "path": "AGENTS.md",
+      "before": "## Review installation instructions",
+      "after": "## Review tap instructions",
+      "expect": []
+    }
+  }
+}
