@@ -1,0 +1,50 @@
+{
+  "cumulus.demo": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Cumulus 0e9e938 src/lib.rs removes Linux from the sample in memory. In an empty directory the macOS v0.7.0 binary returned review for cli.platforms with README.md and install.md in text and JSON and left the directory empty.",
+    "fingerprint": "35e25dbe54698d9822c72538cab44ac25000983e2cc1bbb39c831c7b1c3e0c89"
+  },
+  "cumulus.install": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At tap bef8bfe the three URLs, digests, and tag object match the v0.7.0 manifest at vaportown/cumulus b884d19 and the SHA-256 of each downloaded asset. The formula chooses Apple silicon and both Linux musl builds, installs one cumulus binary, and matches the generator. CI exercises the public tap name.",
+    "fingerprint": "73842292b8ad8f91f944df3af60c4b8eba52ba09888a1792fb9e2746c64117e1"
+  },
+  "cumulus.release": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At bef8bfe the refresh and verify branches call gh release verify and admitRelease. The generator tests reject mutable releases, wrong repositories, tag mismatches, missing or duplicate assets, and digest changes. The v0.7.0 catalog matches the b884d19 manifest and the rendered formula.",
+    "fingerprint": "dcd3c1726bf5ac0399a10ef4f63568944ff96296cf3fc6a8391d120a12975054"
+  },
+  "review.check": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "The workflow pins vaportown/cumulus b884d19 for v0.7.0. Actionlint and the edit suite passed. In a disposable copy, changing a passage and deleting a review each made check --require-reviews --selectors exit 1.",
+    "fingerprint": "05319c5d3995d0754aaa577aeba480eebb95e2bcf4bcce10c7077b0299ac8556"
+  },
+  "trail.install": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "The catalog and generated formula at bef8bfe agree on Apple silicon, Linux x86_64 GNU, and Linux arm64 musl. Trail 0.2.1 at 156150b lists three providers in src/index.rs. Its CLI reported 0.2.1, accepted forecast --account with a synthetic name, and emitted a Markdown badge using a temporary database.",
+    "fingerprint": "d2d36eb07bc163ab5ecdab8a04c43cb75c0f281fa476e5bcf832529368ad7004"
+  },
+  "trail.sharing": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Trail 0.2.1 at 156150b uses revision 4. The 2026-12-09 UTC commits for Trail 0.3.0 (80d6cd7) and Vapor 0.7.8 (074e055) show revision 5 and its companion. On synthetic inputs, 0.1.3 and 0.2.1 refused the source after 0.6.7 indexed it, even with --rebuild. Both accepted a second source. A separate --db preserved revision 4. The 0.2.1 baseline example created only the trial database.",
+    "fingerprint": "6e1ae799cd26123bf9a659d785d1b14f361f296b6681f2862194a7b00eae1554"
+  },
+  "vapor.install": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "At bef8bfe the three target branches install only vapor and vapord. Vapor 0.7.7 at 2976ead requires vapor-trail-0.1.3.pyz beside the CLI and vapor-plugin-host beside the daemon. Its installer checks both. In a temporary 0.7.25 layout both version checks passed with only the pair, but vapor trail required its sibling even with standalone trail on PATH.",
+    "fingerprint": "c8cf43f245fc5ba8e97e5cc45437c23e6b20e9562fcaecbf57a52fdacf7dcba3"
+  },
+  "vapor.license": {
+    "assessment": "supported",
+    "date": "2026-12-13",
+    "evidence": "Vapor 0.7.7 at 2976ead names FSL-1.1-MIT in Cargo.toml and LICENSE. Homebrew lists that identifier. The generator regression failed on MIT and passed after regeneration. Only the license line changed in Formula/vapor.rb.",
+    "fingerprint": "3b7752695c4c40154d2fd94414c8574fc14f8a290445e995b9a2494403e4e488"
+  }
+}

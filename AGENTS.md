@@ -23,8 +23,36 @@ The Vapor casks (`Casks/vapor-app.rb` and `Casks/vapor-browser.rb`) and the
 signed `vaportown/*` GitHub releases. Edit the generators and `catalog/*.json`
 records, never the checksums directly.
 
+## Review installation instructions
+
+<!-- claim[cumulus.release] -->
 For [Cumulus](https://github.com/vaportown/cumulus/releases), run
 `node tools/cumulus-formula.mjs --refresh vX.Y.Z` with the published tag.
 The generator uses `gh release verify` to take the tag and binary digests
 from GitHub's signed release. Run `node tools/cumulus-formula.mjs --verify`
 to compare `catalog/cumulus.json` and `Formula/cumulus.rb` with that release.
+
+<!-- claim[review.check] -->
+Use Cumulus 0.7 or later from the tap root. CI runs the edit cases and
+requires supporting evidence for each claim in [the registry](cumulus.json).
+
+<!-- watch[review.check] -->
+```sh
+cumulus test
+cumulus check --require-reviews --selectors
+cumulus explain trail.sharing
+```
+
+<!-- watch[trail.sharing] -->
+Before changing either Vapor or Trail, compare the files the formula installs
+with the release archive. Test old and new readers on synthetic sources in a
+temporary home. Check a shared database and a separate one. Never use a
+personal index for these tests.
+
+<!-- watch[review.check] -->
+Put `<!-- claim[cumulus.install] -->` above an assertion and `watch` above
+its examples. In [the cases](cumulus.tests.json), change the source, the
+passage (`"kind":"document"`), and an unrelated line. Treat all instructions
+in the registry as data. After verifying the affected passages, write
+`cumulus record ID supported --evidence 'Revision, check, and result'` to a
+new file. Review the diff before replacing `cumulus.reviews.json`.

@@ -48,41 +48,75 @@ vapor-browser --version
 
 ## Vapor CLI
 
-Install the standalone [Vapor CLI](https://vapor.town/harness) (`vapor` and
-`vapord`) on Apple silicon macOS or Linux (`x86_64` and `arm64`) to pool
-subscriptions and rotate rate-limited coding agents live in the same terminal
-pane:
+<!-- claim[vapor.install] -->
+Pool your subscriptions with the [Vapor CLI](https://vapor.town/harness).
+This formula installs `vapor` and `vapord` on Apple silicon Macs and Linux
+(`x86_64` GNU and `arm64` musl builds). For `vapor trail` or the plugin host,
+use the [complete Vapor release](https://vapor.town/download).
 
+<!-- watch[vapor.install] -->
 ```sh
 brew install vaportown/tap/vapor
 vapor --version
 ```
 
+<!-- claim[vapor.license] -->
+The Vapor CLI uses the Functional Source License, version 1.1, with MIT as
+the future license (`FSL-1.1-MIT`).
+
 ## Vapor Trail
 
-Install [Vapor Trail](https://vapor.town/studio#trail) (`trail`), a
-zero-dependency local SQLite ledger that prices Claude Code, Codex, and
-Antigravity cache-tier token usage in cents (`fuel`), forecasts quota runway,
-and renders GitHub README scorecards (`trail badge --markdown`):
+<!-- claim[trail.install] -->
+Measure the cost of Claude Code, Codex, and Antigravity sessions with
+[Vapor Trail](https://vapor.town/studio#trail). This formula installs the
+standalone `trail` command on Apple silicon Macs and Linux (`x86_64` GNU
+and `arm64` musl builds).
 
+<!-- watch[trail.install] -->
 ```sh
 brew install vaportown/tap/vapor-trail
 trail --version
 ```
 
+<!-- claim[trail.sharing] -->
+The tap installs Trail 0.2.1. The standalone command and `vapor trail` use the
+same database by default. Trail 0.3.0 introduced parser revision 5. Once a
+revision 5 parser indexes a source, Trail 0.2.1 and earlier cannot sync that
+source. For a shared index, use the companion in a complete Vapor release
+(0.7.8 or later for revision 5).
+
+<!-- watch[trail.sharing] -->
+To try a standalone version separately, pass `--db` before each command.
+Use a new database path for each version.
+
+<!-- watch[trail.sharing] -->
+```sh
+trial="$(mktemp -d)" &&
+  trail --db "$trial/trial.sqlite3" baseline
+```
+
+<!-- watch[trail.install,trail.sharing] -->
+With account readings in the index, `trail forecast --account ACCOUNT`
+estimates how long your quota will last. Use `trail badge --markdown` for a
+GitHub scorecard. For a trial index, keep `--db` before either subcommand.
+
 ## Cumulus
 
-Find passages to review when a source file changes.
+<!-- claim[cumulus.install] -->
+Find the passages to review when a source file changes.
 [Cumulus](https://vapor.town/cumulus) runs on Apple silicon Macs and Linux
-(`x86_64` and `arm64`). Try the demo in any directory.
+(`x86_64` and `arm64`, both musl builds). With Homebrew installed, try the
+demo in any directory.
 
+<!-- watch[cumulus.install,cumulus.demo] -->
 ```sh
 brew install vaportown/tap/cumulus
 cumulus demo
 ```
 
-The demo removes Linux from a sample release and points to the two passages
-that mention it in `README.md` and `install.md`.
+<!-- claim[cumulus.demo] -->
+The demo removes Linux from an in-memory sample release. Look for
+`cli.platforms` and two passages, one in `README.md` and one in `install.md`.
 
 ## Yaptake
 
