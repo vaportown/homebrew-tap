@@ -8,7 +8,7 @@
       "sources": [
         {"path": "catalog/cumulus.json", "pointer": "/schemaVersion", "equals": 1},
         {"path": "catalog/cumulus.json", "pointer": "/product", "equals": "cumulus"},
-        {"path": "catalog/cumulus.json", "pointer": "/version"},
+        {"path": "catalog/cumulus.json", "pointer": "/version", "url": "https://github.com/vaportown/cumulus/releases"},
         {"path": "catalog/cumulus.json", "pointer": "/targets"},
         {"path": "Formula/cumulus.rb", "range": {"start": "class Cumulus < Formula", "end": "test do"}},
         {"path": ".github/workflows/ci.yml", "line": "brew install vaportown/tap/cumulus"}
@@ -23,7 +23,7 @@
       "maxAgeDays": 365,
       "statement": "The sample removes Linux in memory and flags two passages for cli.platforms without a local project.",
       "sources": [
-        {"path": "catalog/cumulus.json", "pointer": "/version"},
+        {"path": "catalog/cumulus.json", "pointer": "/version", "url": "https://github.com/vaportown/cumulus/releases"},
         {"path": "Formula/cumulus.rb", "line": "assert_match \"cli.platforms\", shell_output(\"#{bin}/cumulus demo\")"},
         {"path": ".github/workflows/ci.yml", "line": "cumulus demo --json | jq -e '.[0].status == \"review\" and (.[0].occurrences | length == 2)'"}
       ],
@@ -34,7 +34,7 @@
       "maxAgeDays": 365,
       "statement": "The refresh and verification commands bind the formula to an immutable signed Cumulus release, its tag object, and each binary digest.",
       "sources": [
-        {"path": "catalog/cumulus.json", "pointer": "/version"},
+        {"path": "catalog/cumulus.json", "pointer": "/version", "url": "https://github.com/vaportown/cumulus/releases"},
         {"path": "catalog/cumulus.json", "pointer": "/tagObject"},
         {"path": "catalog/cumulus.json", "pointer": "/targets"},
         {"path": "tools/cumulus-formula.mjs", "range": {"start": "const repo = \"vaportown/cumulus\";", "end": "return record;"}},
@@ -103,7 +103,8 @@
       "statement": "The tap runs Cumulus edit cases and requires current supporting reviews in CI.",
       "sources": [
         {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Install Cumulus", "end": "cumulus check --require-reviews --selectors"}},
-        {"path": ".github/workflows/ci.yml", "line": "cumulus test"}
+        {"path": ".github/workflows/ci.yml", "line": "cumulus test"},
+        {"path": ".github/workflows/ci.yml", "line": "cumulus references https://github.com/vaportown/cumulus/releases --summary --json |", "url": "https://github.com/vaportown/cumulus/releases"}
       ],
       "terms": ["--require-reviews", "cumulus record"],
       "review": "Check the pinned action release and command help. Run the cases and review check. In a copy, change a passage and remove a review separately. Both checks for evidence should fail."
