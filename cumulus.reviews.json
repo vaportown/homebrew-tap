@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The Mac binary from the signed 0.10.0 release reported cli.platforms for README.md and install.md with status review. Text and JSON agreed on both passages. The working directory stayed empty.",
-    "fingerprint": "4f02091931cd3f37bf269939516b95c7796d599e87b3c9d07252cf52c1b99b2e"
+    "evidence": "In an empty directory, Cumulus 0.10.1 reported cli.platforms for README.md and install.md with status review. The text and JSON results agreed on both passages. The directory stayed empty.",
+    "fingerprint": "6c196b663f24d014dcf838a9553927442a645d0e8bd7819997f2cfac3fb4fe48"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "All three formula branches match the 0.10.0 release URLs and signed digests. CI installs and tests the tap by name. The Ruby test block ran against the Mac release in a temporary directory. Both probes flagged platform, distinguished source from document, and preserved the files.",
-    "fingerprint": "7f3dcaa708c0619cf2bdf4ad449276d4a8b0b557518c8fe485ef39ce0d4f6475"
+    "evidence": "All three formula URLs and digests match the signed 0.10.1 release. The Ruby install method preserved each binary and rejected empty or ambiguous input. CI installs and tests the tap by name. On macOS, both probes flagged platform, distinguished a source edit from a document edit, and left the files unchanged.",
+    "fingerprint": "e54c069440dbf2b65534e4b5d29f3608867325136f698580c3edc14ca9106250"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Refreshing v0.10.0 and running --verify matched tag object 00a2c55 and all three asset digests. The action manifest tied that tag to source 3b6c5ce. The generator rejected mismatched repositories, tags, and checksums.",
-    "fingerprint": "2e84c248e5eff5ec75a75d97c80eaf5cf74c2c67163ed85794b1529445ccf20c"
+    "evidence": "The signed GitHub release attestation identifies tag object 5d151ad and the three formula digests for v0.10.1. The action manifest ties that tag to 3c78e85. Refresh and verification agreed. The generator rejected 20 mutations, including a different repository, tag, and checksum.",
+    "fingerprint": "9c7e4ace43c97ccdd92af2bd89e10d3122fbe0e560a2d9ec530b22fbcecb27c7"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Action 8d79f03 pins Cumulus 0.10.0 at 3b6c5ce. Its Mac binary matched the release. Versions 0.9.0 and 0.10.0 passed 82 cases. Release queries found 11, 8, and 8 passages. Registry lookups returned the same IDs without locations. A changed passage or missing review failed the required check.",
-    "fingerprint": "80228f3dbdd0a952e9c513875045a87c876ea9a1c0ecaa85d8fc6c7bd147d9a1"
+    "evidence": "Action 40122fe pins Cumulus 0.10.1 at 3c78e85. Its Mac binary matched the release. Versions 0.9.0 and 0.10.1 passed 82 cases. Cumulus, Vapor, and Trail release queries found 11, 8, and 8 passages, respectively. Registry queries returned the same IDs with unscanned locations. Each of eight missing reviews failed the required check.",
+    "fingerprint": "d2c05605fe4a5daa7710a6ed1c7eff6e37be998a8d6120f19e0acb55a35416bf"
   },
   "trail.install": {
     "assessment": "supported",
