@@ -106,7 +106,7 @@ jobs:
           cumulus test
           cumulus check --require-reviews --selectors
           cumulus references https://github.com/vaportown/cumulus/releases --summary --json |
-            jq -e 'map(.id) | contains(["cumulus.demo", "cumulus.install", "cumulus.release", "review.check"])'
+            jq -e 'map(.id) as $ids | (["cumulus.demo", "cumulus.install", "cumulus.release", "review.check"] - $ids) == []'
       - name: Install Ruby for formula syntax checks
         run: |
           sudo apt-get update
