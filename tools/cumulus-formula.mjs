@@ -104,6 +104,15 @@ class Cumulus < Formula
     (testpath/"guide.md").write("<!-- claim[platform] -->\\nSupports Linux.")
     targets = testpath/"targets"
     targets.write("Linux")
+    (testpath/"cumulus.tests.json").write <<~JSON
+      {"version":1,"cases":{"replace-linux":{
+        "path":"targets","before":"Linux","after":"macOS","expect":["platform"]
+      }}}
+    JSON
+    result = JSON.parse(shell_output("#{bin}/cumulus test --json")).fetch(0)
+    assert_equal ["platform"], result.fetch("affected")
+    assert_equal "Linux", targets.read
+
     batch = JSON.parse(shell_output("#{bin}/cumulus prepare"))
     batch.fetch("decisions").fetch("platform").merge!("assessment" => "supported", "evidence" => "Linux in targets")
     command = "#{bin}/cumulus record-batch"
