@@ -95,6 +95,23 @@ class Cumulus < Formula
   test do
     assert_equal version.to_s, shell_output("#{bin}/cumulus --version").strip
     assert_match "cli.platforms", shell_output("#{bin}/cumulus demo")
+
+    (testpath/"cumulus.json").write <<~JSON
+      {"version":1,"documents":["guide.md"],"claims":{"platform":{
+        "statement":"Supports Linux","review":"Read targets","sources":[{"path":"targets"}]
+      }}}
+    JSON
+    (testpath/"guide.md").write("<!-- claim[platform] -->\\nSupports Linux.")
+    targets = testpath/"targets"
+    targets.write("Linux")
+    batch = JSON.parse(shell_output("#{bin}/cumulus prepare"))
+    batch.fetch("decisions").fetch("platform").merge!("assessment" => "supported", "evidence" => "Linux in targets")
+    command = "#{bin}/cumulus record-batch"
+    assert_equal "supported", JSON.parse(pipe_output(command, batch.to_json, 0)).dig("platform", "assessment")
+
+    targets.write("macOS")
+    assert_empty pipe_output("#{command} 2>error.txt", batch.to_json, 2)
+    assert_match "inputs changed", (testpath/"error.txt").read
   end
 end
 `;
