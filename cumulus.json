@@ -52,7 +52,7 @@
       "sources": [
         {"path": "catalog/vapor.json", "pointer": "/schemaVersion", "equals": 1},
         {"path": "catalog/vapor.json", "pointer": "/product", "equals": "vapor"},
-        {"path": "catalog/vapor.json", "pointer": "/version"},
+        {"path": "catalog/vapor.json", "pointer": "/version", "url": "https://github.com/vaportown/vapor/releases"},
         {"path": "catalog/vapor.json", "pointer": "/targets"},
         {"path": "Formula/vapor.rb", "range": {"start": "class Vapor < Formula", "end": "test do"}},
         {"path": "Formula/vapor.rb", "line": "assert_match \"vapor #{version}\", shell_output(\"#{bin}/vapor --version\")"}
@@ -64,7 +64,7 @@
       "maxAgeDays": 365,
       "statement": "The Vapor CLI license is FSL-1.1-MIT, with MIT as the future license.",
       "sources": [
-        {"path": "catalog/vapor.json", "pointer": "/version"},
+        {"path": "catalog/vapor.json", "pointer": "/version", "url": "https://github.com/vaportown/vapor/releases"},
         {"path": "tools/vapor-formula.mjs", "line": "license \"FSL-1.1-MIT\""},
         {"path": "Formula/vapor.rb", "line": "license \"FSL-1.1-MIT\""}
       ],
@@ -77,7 +77,7 @@
       "sources": [
         {"path": "catalog/vapor-trail.json", "pointer": "/schemaVersion", "equals": 1},
         {"path": "catalog/vapor-trail.json", "pointer": "/product", "equals": "vapor-trail"},
-        {"path": "catalog/vapor-trail.json", "pointer": "/version"},
+        {"path": "catalog/vapor-trail.json", "pointer": "/version", "url": "https://github.com/vaportown/vapor-trail/releases"},
         {"path": "catalog/vapor-trail.json", "pointer": "/targets"},
         {"path": "Formula/vapor-trail.rb", "range": {"start": "class VaporTrail < Formula", "end": "test do"}},
         {"path": "Formula/vapor-trail.rb", "line": "assert_match \"vapor-trail #{version}\", shell_output(\"#{bin}/trail --version\")"}
@@ -89,8 +89,8 @@
       "maxAgeDays": 365,
       "statement": "Standalone Trail and the complete Vapor release use the same default index. A revision 5 cursor prevents an older revision 4 parser from syncing that source. A separate database isolates the test.",
       "sources": [
-        {"path": "catalog/vapor.json", "pointer": "/version"},
-        {"path": "catalog/vapor-trail.json", "pointer": "/version"},
+        {"path": "catalog/vapor.json", "pointer": "/version", "url": "https://github.com/vaportown/vapor/releases"},
+        {"path": "catalog/vapor-trail.json", "pointer": "/version", "url": "https://github.com/vaportown/vapor-trail/releases"},
         {"path": "Formula/vapor.rb", "range": {"start": "def install", "end": "test do"}},
         {"path": "Formula/vapor-trail.rb", "range": {"start": "def install", "end": "test do"}},
         {"path": "Formula/vapor-trail.rb", "line": "assert_match \"monthly_api_usd\", shell_output(\"#{bin}/trail --db #{testpath}/trail.sqlite3 baseline\")"}
@@ -104,10 +104,11 @@
       "sources": [
         {"path": ".github/workflows/ci.yml", "range": {"start": "- name: Install Cumulus", "end": "cumulus check --require-reviews --selectors"}},
         {"path": ".github/workflows/ci.yml", "line": "cumulus test"},
-        {"path": ".github/workflows/ci.yml", "line": "cumulus references https://github.com/vaportown/cumulus/releases --summary --json |", "url": "https://github.com/vaportown/cumulus/releases"}
+        {"path": ".github/workflows/ci.yml", "line": "cumulus references https://github.com/vaportown/cumulus/releases --summary --json |", "url": "https://github.com/vaportown/cumulus/releases"},
+        {"path": ".github/workflows/ci.yml", "range": {"start": "cumulus references https://github.com/vaportown/cumulus/releases --summary --json |", "end": "jq -e 'map(select(.occurrenceCount > 0) | .id) as $ids | ([\"trail.install\", \"trail.sharing\"] - $ids) == []'"}}
       ],
       "terms": ["--require-reviews", "cumulus record"],
-      "review": "Check the pinned action release and command help. Run the cases and review check. In a copy, change a passage and remove a review separately. Both checks for evidence should fail."
+      "review": "Check the pinned action release and command help. Run the cases and review check. In a copy, change a passage and remove a review separately. Both checks for evidence should fail. Check that each releases page finds its installation passages and that Vapor and Trail both reach trail.sharing. Repeat with only cumulus.json and expect unscanned locations."
     }
   }
 }
