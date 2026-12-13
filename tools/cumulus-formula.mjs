@@ -109,7 +109,7 @@ class Cumulus < Formula
     command = "#{bin}/cumulus record-batch"
     assert_equal "supported", JSON.parse(pipe_output(command, batch.to_json, 0)).dig("platform", "assessment")
 
-    targets.write("macOS")
+    File.write(targets, "macOS")
     assert_empty pipe_output("#{command} 2>error.txt", batch.to_json, 2)
     assert_match "inputs changed", (testpath/"error.txt").read
   end
