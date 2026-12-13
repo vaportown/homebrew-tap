@@ -2,49 +2,49 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The signed Apple silicon 0.8.0 binary returned review for cli.platforms. Text and JSON showed the README and install.md passages. The working directory remained empty. The release URL lookup includes the demo.",
-    "fingerprint": "117f2ae0ac7c40344956abbd73bd7444546f03ee772cf1f806d0f4ba435d0e61"
+    "evidence": "The signed 0.9.0 Mac binary reported cli.platforms with status review, README.md and install.md in both text and JSON. The temporary directory stayed empty. The releases page reached this claim offline.",
+    "fingerprint": "b625d76c6646b53dfe01949ad13aadc0462220999d328388d5fb212d7d7c9d0b"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Matched the three catalog URLs and SHA-256 values to the downloaded files under signed tag object 1a30691. The generator renders a single cumulus binary for Apple silicon and the two musl targets. The tap test installs by that name and runs the demo in a separate folder.",
-    "fingerprint": "125796a09eb0c5a94f6bf3b7ae95bbda56d1f87245f89a9334bd5c95aeffa091"
+    "evidence": "Compared the catalog URLs and digests for Apple silicon and both musl targets with GitHub's signed v0.9.0 tag af7522f. The formula selects one target, installs cumulus, and the public tap test runs its demo outside a project.",
+    "fingerprint": "99b6fb673b1a5d79de314f286fbc630c1d972fef9731f2687c595e1f8e198076"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Regenerated the 0.8.0 catalog and formula and verified them against the signed release and tag 1a30691. The generator and workflow compare the tag, source repository, and asset digests. The generator tests reject mismatches. The offline release lookup finds the three packaging claims and review.check.",
-    "fingerprint": "a7eca8d7d32b8e03557fd6ee31dadf8228b66d632c932dead75555ddfea7b2cb"
+    "evidence": "The generator refreshed the 0.9.0 catalog and formula from signed tag object af7522f. Running --verify matched GitHub. The tests rejected the wrong repository, tag, and checksum. The CI trigger covers this formula.",
+    "fingerprint": "da1fdcb48189a323dee791eb42b9721894ca0b4e44e4abff65e1ed1a9e03cdc2"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Action 1449786 installed Cumulus 0.8.0 from release commit 4f82099. Its bytes matched the signed binary. The local installation check ran all 70 cases. The release lookup returned installation, demo, release, and CI results. Changed prose and a missing review each stop the full check.",
-    "fingerprint": "e2d61a1552dabd43a764b8d93ea7fcdd6caca39c5a8f301851ccca4ab1c9be5a"
+    "evidence": "Action 82e37f0 installs Cumulus 0.9.0 at 086a13f. Verified the installed bytes, all 78 cases, and each release query. The three pages located 11, 8, and 8 passages. The registry alone returned the same claims with null locations. A tag path missed. A changed instruction and a missing review each stopped the check.",
+    "fingerprint": "eba4d26390b13aa8e9c49544c5bed84c1700337d83bcab5a583e1fe8882d397d"
   },
   "trail.install": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "The catalog and generated formula at bef8bfe agree on Apple silicon, Linux x86_64 GNU, and Linux arm64 musl. Trail 0.2.1 at 156150b lists three providers in src/index.rs. Its CLI reported 0.2.1, accepted forecast --account with a synthetic name, and emitted a Markdown badge using a temporary database.",
-    "fingerprint": "d2d36eb07bc163ab5ecdab8a04c43cb75c0f281fa476e5bcf832529368ad7004"
+    "evidence": "Compared the three platform branches with the catalog and generated formula at ac13fe3. Trail 0.2.1 at 156150b supports three providers. Its executable reported that version, accepted forecast --account, and emitted a Markdown badge in a disposable home. The Trail releases page reached the install section.",
+    "fingerprint": "0e7452a4b098e3e8abc4a78ff64b90d86dfc1eba67124a512d77f3ef956f72a3"
   },
   "trail.sharing": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Trail 0.2.1 at 156150b uses revision 4. The 2026-12-09 UTC commits for Trail 0.3.0 (80d6cd7) and Vapor 0.7.8 (074e055) show revision 5 and its companion. On synthetic inputs, 0.1.3 and 0.2.1 refused the source after 0.6.7 indexed it, even with --rebuild. Both accepted a second source. A separate --db preserved revision 4. The 0.2.1 baseline example created only the trial database.",
-    "fingerprint": "6e1ae799cd26123bf9a659d785d1b14f361f296b6681f2862194a7b00eae1554"
+    "evidence": "Matched Vapor 0.7.27's bundled Trail to the signed 0.6.7 bytes. Revision 5 began with Trail 0.3.0 and Vapor 0.7.8. On synthetic sources the 0.1.3 and 0.2.1 readers refused the revision 5 cursor, even with --rebuild. Both accepted another source. A separate --db kept the revision 4 cursor. Both releases pages reached the sharing passages.",
+    "fingerprint": "f60e4c8eb78d6e8e743cbcc074be9b92eb238a7774d35f570db4c96babd54d7b"
   },
   "vapor.install": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "At bef8bfe the three target branches install only vapor and vapord. Vapor 0.7.7 at 2976ead requires vapor-trail-0.1.3.pyz beside the CLI and vapor-plugin-host beside the daemon. Its installer checks both. In a temporary 0.7.25 layout both version checks passed with only the pair, but vapor trail required its sibling even with standalone trail on PATH.",
-    "fingerprint": "c8cf43f245fc5ba8e97e5cc45437c23e6b20e9562fcaecbf57a52fdacf7dcba3"
+    "evidence": "The three platform branches at ac13fe3 install vapor and vapord only. At 2976ead the installer also checks the Trail and plugin host siblings. On a Mac with 0.7.27 (9cbb130), a two-file copy and a pair of symlinks each failed to find Trail. The complete archive reported 0.6.7. Linking the companion beside the CLI also worked. The Vapor release lookup found this advice.",
+    "fingerprint": "dff7bf863c60bae88a1403876283ebbe1f363a34580b07fff6b9a17ba5172459"
   },
   "vapor.license": {
     "assessment": "supported",
     "date": "2026-12-13",
-    "evidence": "Vapor 0.7.7 at 2976ead names FSL-1.1-MIT in Cargo.toml and LICENSE. Homebrew lists that identifier. The generator regression failed on MIT and passed after regeneration. Only the license line changed in Formula/vapor.rb.",
-    "fingerprint": "3b7752695c4c40154d2fd94414c8574fc14f8a290445e995b9a2494403e4e488"
+    "evidence": "Read LICENSE and Cargo.toml at the catalog commit 2976ead. Both identify FSL-1.1-MIT. The generator and formula match the Homebrew identifier. The Vapor releases page found this passage. The formula, generator, and catalog are unchanged from ac13fe3.",
+    "fingerprint": "a83c4c451a44411322ba2206f43e0d5a3a0f9f6fd2fbcc4138baef1f3fc325f9"
   }
 }

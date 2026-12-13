@@ -100,13 +100,17 @@ jobs:
           fetch-depth: 0
           filter: blob:none
       - name: Install Cumulus
-        uses: vaportown/cumulus@14497866c5d0068bc41d15733b242696a66fa0c6 # v0.8.0
+        uses: vaportown/cumulus@82e37f0fac4b3bce1fa1c36a1c11e6b2d81fcfb5 # v0.9.0
       - name: Check the formula instructions and their evidence
         run: |
           cumulus test
           cumulus check --require-reviews --selectors
           cumulus references https://github.com/vaportown/cumulus/releases --summary --json |
-            jq -e 'map(.id) as $ids | (["cumulus.demo", "cumulus.install", "cumulus.release", "review.check"] - $ids) == []'
+            jq -e 'map(select(.occurrenceCount > 0) | .id) as $ids | (["cumulus.demo", "cumulus.install", "cumulus.release", "review.check"] - $ids) == []'
+          cumulus references https://github.com/vaportown/vapor/releases --summary --json |
+            jq -e 'map(select(.occurrenceCount > 0) | .id) as $ids | (["trail.sharing", "vapor.install", "vapor.license"] - $ids) == []'
+          cumulus references https://github.com/vaportown/vapor-trail/releases --summary --json |
+            jq -e 'map(select(.occurrenceCount > 0) | .id) as $ids | (["trail.install", "trail.sharing"] - $ids) == []'
       - name: Install Ruby for formula syntax checks
         run: |
           sudo apt-get update

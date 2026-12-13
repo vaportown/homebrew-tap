@@ -33,7 +33,7 @@ from GitHub's signed release. Run `node tools/cumulus-formula.mjs --verify`
 to compare `catalog/cumulus.json` and `Formula/cumulus.rb` with that release.
 
 <!-- claim[review.check] -->
-Use Cumulus 0.8 or later from the tap root. CI runs the edit cases and
+Use Cumulus 0.9 or later from the tap root. CI runs the edit cases and
 requires supporting evidence for each claim in [the registry](cumulus.json).
 
 <!-- watch[review.check] -->
@@ -44,13 +44,17 @@ cumulus explain trail.sharing
 ```
 
 <!-- watch[review.check] -->
-For a Cumulus release notice, run this lookup before changing the formula.
-It lists the installation, demo, release, and CI claims offline. Omit
-`--summary` for the passages. Verify the release separately.
+For a GitHub release notice, use the project’s releases page below. A tag
+URL has a different path. The Cumulus lookup lists the installation, demo,
+release, and CI claims offline. Both Vapor and Trail reach `trail.sharing`.
+Omit `--summary` to read the passages. If only `cumulus.json` is available,
+use `--registry-only` in its place. Verify the signed release separately.
 
 <!-- watch[review.check] -->
 ```sh
 cumulus references https://github.com/vaportown/cumulus/releases --summary
+cumulus references https://github.com/vaportown/vapor/releases --summary
+cumulus references https://github.com/vaportown/vapor-trail/releases --summary
 ```
 
 <!-- watch[trail.sharing] -->

@@ -452,14 +452,14 @@
     "copy.notice-meaning": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "CI claims offline",
-      "after": "CI claims through the network",
+      "before": "release, and CI claims offline",
+      "after": "release, and CI claims through the network",
       "expect": ["review.check"]
     },
     "copy.minimum": {
       "kind": "document",
       "path": "AGENTS.md",
-      "before": "Use Cumulus 0.8",
+      "before": "Use Cumulus 0.9",
       "after": "Use Cumulus 0.6",
       "expect": ["review.check"]
     },
@@ -489,6 +489,58 @@
       "path": "AGENTS.md",
       "before": "## Review installation instructions",
       "after": "## Review tap instructions",
+      "expect": []
+    },
+    "ci.channel-vapor": {
+      "path": ".github/workflows/ci.yml",
+      "before": "vapor/releases --summary",
+      "after": "vapor/releases/latest --summary",
+      "expect": ["review.check"]
+    },
+    "copy.channel-vapor": {
+      "path": "AGENTS.md",
+      "before": "vapor/releases --summary",
+      "after": "vapor/releases/latest --summary",
+      "expect": ["review.check"],
+      "kind": "document"
+    },
+    "ci.channel-vapor-trail": {
+      "path": ".github/workflows/ci.yml",
+      "before": "vapor-trail/releases --summary",
+      "after": "vapor-trail/releases/latest --summary",
+      "expect": ["review.check"]
+    },
+    "copy.channel-vapor-trail": {
+      "path": "AGENTS.md",
+      "before": "vapor-trail/releases --summary",
+      "after": "vapor-trail/releases/latest --summary",
+      "expect": ["review.check"],
+      "kind": "document"
+    },
+    "ci.channel-id": {
+      "path": ".github/workflows/ci.yml",
+      "before": "\"trail.sharing\", \"vapor.install\"",
+      "after": "\"trail\", \"vapor.install\"",
+      "expect": ["review.check"]
+    },
+    "ci.shared": {
+      "path": ".github/workflows/ci.yml",
+      "before": "\"trail.install\", \"trail.sharing\"",
+      "after": "\"trail.install\"",
+      "expect": ["review.check"],
+      "expectBroken": ["review.check"]
+    },
+    "copy.plan": {
+      "path": "AGENTS.md",
+      "before": "use `--registry-only`",
+      "after": "use `--exact`",
+      "expect": ["review.check"],
+      "kind": "document"
+    },
+    "ci.channel-next": {
+      "path": ".github/workflows/ci.yml",
+      "before": "- name: Install Ruby for formula syntax checks",
+      "after": "- name: Install Ruby for the checks",
       "expect": []
     }
   }
