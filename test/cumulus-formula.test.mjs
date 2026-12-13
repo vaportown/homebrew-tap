@@ -29,6 +29,7 @@ test("Cumulus installs the signed macOS and static Linux assets", () => {
     assert(ruby.includes(`sha256 "${String(i + 1).repeat(64)}"`));
   }
   assert.match(ruby, /cumulus demo/);
+  assert.match(ruby, /cumulus test --json/);
   record.targets[targets[0]].url = "https://example.com/cumulus";
   assert.throws(() => renderFormula(record));
 });
