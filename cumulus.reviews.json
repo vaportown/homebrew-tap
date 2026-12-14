@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "In an empty directory, the 0.12.0 demo marked cli.platforms for review after an in-memory change to platforms.json. Text and JSON agreed on README.md line 2 and install.md line 4. The directory stayed empty.",
-    "fingerprint": "98dc933b84cdc23cb3350ecf96fa069ca4a2a8351e7c02b66a70e2f43768eacb"
+    "evidence": "In an empty directory, the 0.13.0 demo reported cli.platforms for review after removing Linux from platforms.json in memory. Text and JSON agreed on README.md line 2 and install.md line 4. The directory stayed empty.",
+    "fingerprint": "4532fe94ad54ad4dbbeb2f4bb6324a96fbe732d80539a694be4cbc28e0a079f0"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The three formula digests and URLs match the signed 0.12.0 assets. A mock destination mapped each target to cumulus and rejected missing or ambiguous inputs. The Apple silicon binary passed the formula test with Homebrew’s Pathname extension. Probes distinguished source, passage, supported, and preview edits without writing. A stale platform review withheld the eligible build passage. File.write restored targets and the same passage returned. Homebrew rejected a second Pathname#write. Four other altered formulas failed the test.",
-    "fingerprint": "4cdd0b4de5cb2f55307ce71782cdc7c74244e15df6cc030530e08759811a1294"
+    "evidence": "The three simulated host branches selected the signed 0.13.0 binaries by URL and digest. A mock destination mapped each binary to cumulus and rejected missing and ambiguous inputs. The Apple silicon binary passed the formula test with Homebrew’s Pathname extension. Source, passage, supported, and preview probes left the files unchanged. A stale platform review withheld the build passage until the source was restored. All five altered formula tests failed.",
+    "fingerprint": "4f432645ca0c4ca4b426860e18e90c66cbdf015e306269ee97dc61b8d8acdd33"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The signed v0.12.0 release identifies 0d07c15. The generator reproduced the catalog and formula from 0.11.1 and accepted a repeat. Verification matched the release, each URL, and the three binary digests. The generator refused a rollback and 16 changes to release identity, status, or assets.",
-    "fingerprint": "9df26962ff482968a99cd3ee0b343792aa10893e720a5ef3d2759268b87547f7"
+    "evidence": "The signed v0.13.0 release identifies c702c1a. Refresh from 0.12.0 and verification reproduced the catalog, formula, and all three asset digests. The generator accepted a repeat and rejected the signed 0.12.0 rollback and 16 changes to release identity, status, or assets. The CI audit filter selected cumulus.",
+    "fingerprint": "aa4e8500ff7035ed5e07d733233fe1e7dd4017027f3ae8caebc78d89077af5f8"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Action d980473 installed Cumulus 0.12.0 from 0d07c15. The Apple silicon executable matched the signed release. Versions 0.9.0 and 0.12.0 passed 89 cases. Release lookups found 11 Cumulus, eight Vapor, and eight Trail passages. Registry-only results had the same IDs with unscanned locations. Eight missing reviews and four passage changes failed the required checks. Each missing review withheld an unrelated passage from strict export.",
-    "fingerprint": "c55c18fa10db93fda24d6f18a180f47b1caebb7d2b48fa42b4deec79b5d817ec"
+    "evidence": "Action 5433546 pins the signed 0.13.0 release at c702c1a. The Apple silicon executable matched the release digest. Cumulus 0.9.0 and 0.13.0 each passed 89 cases. Release lookups found 11 Cumulus, eight Vapor, and eight Trail passages. Registry-only results had the same IDs with unscanned locations. Removing each review in turn and changing four passages separately failed the required checks. Each missing review withheld an unrelated passage from strict export.",
+    "fingerprint": "a9c02b081fd65f4c5f207b09b55263aadaab738c585d1c5a3884d1a861e1da38"
   },
   "trail.install": {
     "assessment": "supported",
