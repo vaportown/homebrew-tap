@@ -56,6 +56,32 @@ test("The installed CLI distinguishes a supported build from its preview flag", 
   assert(ruby.includes('assert_equal builds_text, builds.read'));
 });
 
+test("A stale platform review withholds the separate build passage until the source is restored", () => {
+  const ruby = renderFormula(admitRelease(null, ...example("v0.12.0")));
+  assert.equal(ruby.match(/targets\.write\(/g)?.length, 1, "Homebrew Pathname#write refuses to overwrite a file");
+  const steps = [
+    '"path":"builds.json","pointer":"/0/os","equals":"Linux"',
+    'File.write(targets, "macOS")',
+    '(testpath/"cumulus.reviews.json").write(reviews)',
+    'assert_equal "ok", current.fetch("status")',
+    'chunks = "#{bin}/cumulus chunks build --require-reviews --jsonl"',
+    'assert_empty shell_output("#{chunks} 2>withheld.txt", 1)',
+    'assert_match "passages withheld", (testpath/"withheld.txt").read',
+    'File.write(targets, "Linux")',
+    'passage = JSON.parse(shell_output(chunks))',
+    'assert_equal current, passage',
+    'assert_equal "build", passage.fetch("claim")',
+    'assert_equal "The build names an OS.", passage.fetch("text")',
+    'assert_equal "supported", passage.fetch("assessment")',
+  ];
+  let offset = 0;
+  for (const step of steps) {
+    const found = ruby.indexOf(step, offset);
+    assert.notEqual(found, -1, step);
+    offset = found + step.length;
+  }
+});
+
 test("Cumulus refuses a mutable release, wrong identity, or missing or ambiguous signed asset", () => {
   for (const change of [
     ([, r]) => { r.isDraft = true; },

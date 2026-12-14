@@ -4,7 +4,7 @@
   "claims": {
     "cumulus.install": {
       "maxAgeDays": 365,
-      "statement": "The tap installs one Cumulus binary on Apple silicon Macs and Linux x86_64 and arm64, with musl for both Linux builds. The installed CLI can trace a source or passage edit without changing either file.",
+      "statement": "The tap installs one Cumulus binary on Apple silicon Macs and Linux x86_64 and arm64, with musl for both Linux builds. The installed CLI can trace a source or passage edit without changing either file. With --require-reviews, a stale review withholds even a passage from a different claim.",
       "sources": [
         {"path": "catalog/cumulus.json", "pointer": "/schemaVersion", "equals": 1},
         {"path": "catalog/cumulus.json", "pointer": "/product", "equals": "cumulus"},
@@ -13,6 +13,9 @@
         {"path": "Formula/cumulus.rb", "range": {"start": "class Cumulus < Formula", "end": "test do"}},
         {"path": "Formula/cumulus.rb", "line": "{\"path\":\"builds.json\",\"pointer\":\"\",\"each\":\"/supported\",\"equals\":[true]}"},
         {"path": "Formula/cumulus.rb", "range": {"start": "edit = { before: \"Linux\", after: \"macOS\" }.to_json", "end": "assert_equal guide_text, guide.read"}},
+        {"path": "Formula/cumulus.rb", "line": "\"sources\":[{\"path\":\"builds.json\",\"pointer\":\"/0/os\",\"equals\":\"Linux\"}]"},
+        {"path": "Formula/cumulus.rb", "range": {"start": "batch = JSON.parse(shell_output(\"#{bin}/cumulus prepare\"))", "end": "File.write(targets, \"macOS\")"}},
+        {"path": "Formula/cumulus.rb", "range": {"start": "(testpath/\"cumulus.reviews.json\").write(reviews)", "end": "assert_equal \"supported\", passage.fetch(\"assessment\")"}},
         {"path": ".github/workflows/ci.yml", "line": "brew install vaportown/tap/cumulus"},
         {"path": ".github/workflows/ci.yml", "line": "brew test vaportown/tap/cumulus"}
       ],
@@ -20,7 +23,7 @@
         {"path": "README.md", "quote": "You need [Homebrew]", "context": "line"}
       ],
       "terms": ["brew install vaportown/tap/cumulus", "both musl builds"],
-      "review": "Match each target, URL, and checksum with the release. Compare the Homebrew architecture branches and installed name. Check the public tap install and test steps. Run the demo outside a project. Replay the formula probes with the release binary. Check that the text edits flag platform in the source and the guide separately. Setting supported to false should break platform. Changing preview should exit 1 without affecting any claim. Verify that all three files are unchanged."
+      "review": "Match each target, URL, and checksum with the release. Compare the Homebrew architecture branches and installed name. Check the public tap install and test steps. Run the demo outside a project. Replay the formula probes with the release binary. Check that the text edits flag platform in the source and the guide separately. Setting supported to false should break platform. Changing preview should exit 1 without affecting any claim. Verify that all three files are unchanged. Change targets after reviewing both claims. Confirm that chunks can read build, that --require-reviews withholds it, and that restoring targets returns the same passage."
     },
     "cumulus.demo": {
       "maxAgeDays": 365,

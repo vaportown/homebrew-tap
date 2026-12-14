@@ -102,10 +102,19 @@ class Cumulus < Formula
           {"path":"targets"},
           {"path":"builds.json","pointer":"","each":"/supported","equals":[true]}
         ]
+      },"build":{
+        "statement":"The build names an OS","review":"Read the build list",
+        "sources":[{"path":"builds.json","pointer":"/0/os","equals":"Linux"}]
       }}}
     JSON
     guide = testpath/"guide.md"
-    guide_text = "<!-- claim[platform] -->\\nSupports Linux."
+    guide_text = <<~MARKDOWN
+      <!-- claim[platform] -->
+      Supports Linux.
+
+      <!-- claim[build] -->
+      The build names an OS.
+    MARKDOWN
     guide.write(guide_text)
     targets = testpath/"targets"
     targets.write("Linux")
@@ -138,12 +147,28 @@ class Cumulus < Formula
 
     batch = JSON.parse(shell_output("#{bin}/cumulus prepare"))
     batch.fetch("decisions").fetch("platform").merge!("assessment" => "supported", "evidence" => "Linux in targets")
+    batch.fetch("decisions").fetch("build").merge!("assessment" => "supported", "evidence" => "OS in builds.json")
     command = "#{bin}/cumulus record-batch"
-    assert_equal "supported", JSON.parse(pipe_output(command, batch.to_json, 0)).dig("platform", "assessment")
+    reviews = pipe_output(command, batch.to_json, 0)
+    assert_equal "supported", JSON.parse(reviews).dig("platform", "assessment")
 
     File.write(targets, "macOS")
     assert_empty pipe_output("#{command} 2>error.txt", batch.to_json, 2)
     assert_match "inputs changed", (testpath/"error.txt").read
+
+    # An unrelated stale review must withhold even the requested passage.
+    (testpath/"cumulus.reviews.json").write(reviews)
+    current = JSON.parse(shell_output("#{bin}/cumulus chunks build --jsonl"))
+    assert_equal "ok", current.fetch("status")
+    chunks = "#{bin}/cumulus chunks build --require-reviews --jsonl"
+    assert_empty shell_output("#{chunks} 2>withheld.txt", 1)
+    assert_match "passages withheld", (testpath/"withheld.txt").read
+    File.write(targets, "Linux")
+    passage = JSON.parse(shell_output(chunks))
+    assert_equal current, passage
+    assert_equal "build", passage.fetch("claim")
+    assert_equal "The build names an OS.", passage.fetch("text")
+    assert_equal "supported", passage.fetch("assessment")
   end
 end
 `;
