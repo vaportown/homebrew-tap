@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "In an empty directory, the 0.14.0 demo reported cli.platforms for review after removing Linux from platforms.json in memory. Text and JSON agreed on README.md line 2 and install.md line 4. The directory stayed empty.",
-    "fingerprint": "25eda9eaf239f826d3353eee1f68a770e85debed1236cf0ddf6a02515d55fee0"
+    "evidence": "In an empty directory, Cumulus 0.15.0 removed Linux from the sample in memory. Text and JSON both reported cli.platforms for review at README.md line 2 and install.md line 4. The directory stayed empty.",
+    "fingerprint": "025747d5ef0ea2bec1bb96b35e9b87ecd644b7a4d53621aefb3582d46406bb20"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Three simulated host branches selected the signed 0.14.0 URLs and digests. The Apple silicon binary passed the formula test with Homebrew’s Pathname methods in an isolated prefix. Upgrading from 0.13.0 and rolling back preserved the demo output. The probes left the files unchanged. A stale review withheld the other passage until repair. All five altered tests failed.",
-    "fingerprint": "45257dd51f14f453f7f0b273b020cadb4c66b68dc7f40b608e512751393e0124"
+    "evidence": "Three simulated hosts selected the signed 0.15.0 files and digests. The Apple silicon binary passed the formula test with Homebrew’s Pathname methods in an isolated prefix. Upgrading from 0.14.0 and rolling back preserved the demo output. The probes left all three inputs intact. A stale review withheld the other passage until repair. All five altered tests failed.",
+    "fingerprint": "6b776417918769cb09ce098f46015680cb4b6deb9e57035443736613420c7010"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The signed v0.14.0 release identifies f9291e11. Refresh from 0.13.0 and verification reproduced the catalog, formula, and selected digests. A repeat matched. A signed downgrade and 21 edits to release metadata and subjects failed. The CI audit selects cumulus.",
-    "fingerprint": "98c4d68c71cb9d99e1f07eeb24bd840b881b1b1967bed2694b05e9b3c9f030cb"
+    "evidence": "GitHub verified the immutable v0.15.0 tag at 615b4107. Refresh from 0.14.0 and verification reproduced the catalog, formula, and three selected digests. The generator accepted identical inputs again. It rejected a signed downgrade and 21 edits to metadata and subjects. The CI audit selects cumulus.",
+    "fingerprint": "65542cd49c39963b8fc53ecf10e96fbcafa045ec425c1a8894d7ec46cc7f1ef4"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Action e8c89aa4 pins the signed 0.14.0 binaries at f9291e11. Cumulus 0.9.0 and 0.14.0 each passed 89 edit cases. Both found 11 Cumulus, eight Vapor, and eight Trail passages. Each registry returned the same IDs without locations. Removing each decision and editing four passages separately failed the review checks. In 0.14.0 each missing decision also withheld an unrelated passage from strict export.",
-    "fingerprint": "13fb347e476076e0080bfa5bc0239d02f87e6df95113751a985d82ac9ad36a70"
+    "evidence": "Action 43c55711 installed the signed Cumulus 0.15.0 binary from 615b4107. Versions 0.9.0 and 0.15.0 passed all 89 cases. Both found 11 Cumulus, eight Vapor, and eight Trail passages. With only the registry, both listed the same IDs without locations. Removing any of eight decisions or changing one of four passages failed the review check. In 0.15.0, each missing decision also withheld an unrelated passage from strict export.",
+    "fingerprint": "04c1f272098fd35969c040201e125dd510196baae9c5eaa992654ace47f943aa"
   },
   "trail.install": {
     "assessment": "supported",
