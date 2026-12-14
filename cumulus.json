@@ -11,6 +11,7 @@
         {"path": "catalog/cumulus.json", "pointer": "/version", "url": "https://github.com/vaportown/cumulus/releases"},
         {"path": "catalog/cumulus.json", "pointer": "/targets"},
         {"path": "Formula/cumulus.rb", "range": {"start": "class Cumulus < Formula", "end": "test do"}},
+        {"path": "Formula/cumulus.rb", "line": "{\"path\":\"builds.json\",\"pointer\":\"\",\"each\":\"/supported\",\"equals\":[true]}"},
         {"path": "Formula/cumulus.rb", "range": {"start": "edit = { before: \"Linux\", after: \"macOS\" }.to_json", "end": "assert_equal guide_text, guide.read"}},
         {"path": ".github/workflows/ci.yml", "line": "brew install vaportown/tap/cumulus"},
         {"path": ".github/workflows/ci.yml", "line": "brew test vaportown/tap/cumulus"}
@@ -19,7 +20,7 @@
         {"path": "README.md", "quote": "You need [Homebrew]", "context": "line"}
       ],
       "terms": ["brew install vaportown/tap/cumulus", "both musl builds"],
-      "review": "Match each target, URL, and checksum with the release. Compare the Homebrew architecture branches and installed name. Check the public tap install and test steps. Run the demo outside a project. Replay both probes with the release binary. Verify that they distinguish the source from the passage, flag platform, and leave both files unchanged."
+      "review": "Match each target, URL, and checksum with the release. Compare the Homebrew architecture branches and installed name. Check the public tap install and test steps. Run the demo outside a project. Replay the formula probes with the release binary. Check that the text edits flag platform in the source and the guide separately. Setting supported to false should break platform. Changing preview should exit 1 without affecting any claim. Verify that all three files are unchanged."
     },
     "cumulus.demo": {
       "maxAgeDays": 365,

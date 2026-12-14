@@ -45,6 +45,17 @@ test("The formula probes the installed CLI with source and guide edits in memory
   assert(ruby.includes('assert_equal guide_text, guide.read'));
 });
 
+test("The installed CLI distinguishes a supported build from its preview flag", () => {
+  const ruby = renderFormula(admitRelease(null, ...example("v0.11.0")));
+  assert(ruby.includes('{"path":"builds.json","pointer":"","each":"/supported","equals":[true]}'));
+  assert(ruby.includes('probe builds.json --value false --json'));
+  assert(ruby.includes('shell_output("#{field} --pointer /0/supported")'));
+  assert(ruby.includes('assert_equal ["platform"], changed.fetch("broken")'));
+  assert(ruby.includes('shell_output("#{field} --pointer /0/preview", 1)'));
+  assert(ruby.includes('assert_empty control.fetch("affected")'));
+  assert(ruby.includes('assert_equal builds_text, builds.read'));
+});
+
 test("Cumulus refuses a mutable release, wrong identity, or missing or ambiguous signed asset", () => {
   for (const change of [
     ([, r]) => { r.isDraft = true; },

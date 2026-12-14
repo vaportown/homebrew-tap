@@ -1,27 +1,27 @@
 {
   "cumulus.demo": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "In an empty directory, Cumulus 0.10.1 reported cli.platforms for README.md and install.md with status review. The text and JSON results agreed on both passages. The directory stayed empty.",
-    "fingerprint": "6c196b663f24d014dcf838a9553927442a645d0e8bd7819997f2cfac3fb4fe48"
+    "date": "2026-12-14",
+    "evidence": "In an empty directory, Cumulus 0.11.1 flagged cli.platforms for review after an in-memory change to platforms.json. Text and JSON agreed on README.md line 2 and install.md line 4. The directory stayed empty.",
+    "fingerprint": "1ec381aed95702885105efd847bb8ca296cff07353beffa9c99a87bbcb6aea73"
   },
   "cumulus.install": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "All three formula URLs and digests match the signed 0.10.1 release. The Ruby install method preserved each binary and rejected empty or ambiguous input. CI installs and tests the tap by name. On macOS, both probes flagged platform, distinguished a source edit from a document edit, and left the files unchanged.",
-    "fingerprint": "e54c069440dbf2b65534e4b5d29f3608867325136f698580c3edc14ca9106250"
+    "date": "2026-12-14",
+    "evidence": "The signed 0.11.1 assets match the three formula URLs and digests. A mock destination mapped all three file names to cumulus and rejected empty or ambiguous inputs. The Apple silicon formula block passed after a simulated upgrade from 0.10.1. Source and guide probes flagged platform separately. Across 42 field edits, changes to supported broke platform, preview edits exited 1, and no files changed. CI installs and tests vaportown/tap/cumulus.",
+    "fingerprint": "0f9f5318d781307a7211bb5683c5fdeff0e6c913df2d073bd1d2b7a077980e32"
   },
   "cumulus.release": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "The signed GitHub release attestation identifies tag object 5d151ad and the three formula digests for v0.10.1. The action manifest ties that tag to 3c78e85. Refresh and verification agreed. The generator rejected 20 mutations, including a different repository, tag, and checksum.",
-    "fingerprint": "9c7e4ace43c97ccdd92af2bd89e10d3122fbe0e560a2d9ec530b22fbcecb27c7"
+    "date": "2026-12-14",
+    "evidence": "The signed v0.11.1 statement identifies c6749e2. The catalog, rendered formula, and action manifest agree on all three binary digests. The generator reproduced the formula from 0.10.1 and 0.11.0, accepted the same release, and rejected a rollback and 16 changes to release identity, status, or signed assets.",
+    "fingerprint": "ffb72f19be0d37aa20a4653df912a573dedf5db9e5a8b555dd92f867859fcae0"
   },
   "review.check": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Action 40122fe pins Cumulus 0.10.1 at 3c78e85. Its Mac binary matched the release. Versions 0.9.0 and 0.10.1 passed 82 cases. Cumulus, Vapor, and Trail release queries found 11, 8, and 8 passages, respectively. Registry queries returned the same IDs with unscanned locations. Each of eight missing reviews failed the required check.",
-    "fingerprint": "d2c05605fe4a5daa7710a6ed1c7eff6e37be998a8d6120f19e0acb55a35416bf"
+    "date": "2026-12-14",
+    "evidence": "Action 321bd72 pins Cumulus 0.11.1 at c6749e2. Its Apple silicon binary matched the release. Versions 0.9.0 and 0.11.1 passed all 85 cases. Release queries found 11 Cumulus, eight Vapor, and eight Trail passages. Registry-only queries returned the same IDs with unscanned locations. Each of eight missing reviews and four passage edits failed the required check with the expected IDs.",
+    "fingerprint": "65840942682a596eeb6eb5c637ef6bbb515632bb8b9df8333d93eaf17dd42474"
   },
   "trail.install": {
     "assessment": "supported",
