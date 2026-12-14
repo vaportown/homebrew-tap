@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "product": "cumulus",
-  "version": "0.11.1",
-  "tagObject": "c6749e29b9fc4a807e7b35c53edb9b33d9964bd5",
+  "version": "0.12.0",
+  "tagObject": "0d07c15fe68af3699b46d33dd4812a391d045bff",
   "targets": {
     "aarch64-apple-darwin": {
-      "sha256": "c844e8415aba9275a54d50581bde962171fb7231b72efc1053d67bf5c1914fca",
-      "url": "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-aarch64-apple-darwin"
+      "sha256": "3471488912460fc4fc72383543649cbe650115bccba50f9bb29159b2030ea131",
+      "url": "https://github.com/vaportown/cumulus/releases/download/v0.12.0/cumulus-aarch64-apple-darwin"
     },
     "x86_64-unknown-linux-musl": {
-      "sha256": "8f408882f24b5efe742550f3192da7e3cd8e0e3f71172ff577b22a87f339b6c2",
-      "url": "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-x86_64-unknown-linux-musl"
+      "sha256": "b2775ee549074be71373480440a8a898633ac26521fd9c5fb87517ad59eefa09",
+      "url": "https://github.com/vaportown/cumulus/releases/download/v0.12.0/cumulus-x86_64-unknown-linux-musl"
     },
     "aarch64-unknown-linux-musl": {
-      "sha256": "328816f4812bb22bba9b5a52fcaa3248b5650db55c168d5f22b316348be72e60",
-      "url": "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-aarch64-unknown-linux-musl"
+      "sha256": "9533b4f861aad79b3f63e2141f00405e21805eea6220d3934775b120bc606a27",
+      "url": "https://github.com/vaportown/cumulus/releases/download/v0.12.0/cumulus-aarch64-unknown-linux-musl"
     }
   }
 }

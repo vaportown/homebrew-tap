@@ -4,8 +4,8 @@
 class Cumulus < Formula
   desc "Find documentation to review when its sources change"
   homepage "https://vapor.town/cumulus"
-  url "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-aarch64-apple-darwin"
-  sha256 "c844e8415aba9275a54d50581bde962171fb7231b72efc1053d67bf5c1914fca"
+  url "https://github.com/vaportown/cumulus/releases/download/v0.12.0/cumulus-aarch64-apple-darwin"
+  sha256 "3471488912460fc4fc72383543649cbe650115bccba50f9bb29159b2030ea131"
   license "MIT"
 
   on_macos do
@@ -14,12 +14,12 @@ class Cumulus < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-x86_64-unknown-linux-musl"
-      sha256 "8f408882f24b5efe742550f3192da7e3cd8e0e3f71172ff577b22a87f339b6c2"
+      url "https://github.com/vaportown/cumulus/releases/download/v0.12.0/cumulus-x86_64-unknown-linux-musl"
+      sha256 "b2775ee549074be71373480440a8a898633ac26521fd9c5fb87517ad59eefa09"
     end
     on_arm do
-      url "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-aarch64-unknown-linux-musl"
-      sha256 "328816f4812bb22bba9b5a52fcaa3248b5650db55c168d5f22b316348be72e60"
+      url "https://github.com/vaportown/cumulus/releases/download/v0.12.0/cumulus-aarch64-unknown-linux-musl"
+      sha256 "9533b4f861aad79b3f63e2141f00405e21805eea6220d3934775b120bc606a27"
     end
   end
 
@@ -39,10 +39,19 @@ class Cumulus < Formula
           {"path":"targets"},
           {"path":"builds.json","pointer":"","each":"/supported","equals":[true]}
         ]
+      },"build":{
+        "statement":"The build names an OS","review":"Read the build list",
+        "sources":[{"path":"builds.json","pointer":"/0/os","equals":"Linux"}]
       }}}
     JSON
     guide = testpath/"guide.md"
-    guide_text = "<!-- claim[platform] -->\nSupports Linux."
+    guide_text = <<~MARKDOWN
+      <!-- claim[platform] -->
+      Supports Linux.
+
+      <!-- claim[build] -->
+      The build names an OS.
+    MARKDOWN
     guide.write(guide_text)
     targets = testpath/"targets"
     targets.write("Linux")
@@ -75,11 +84,27 @@ class Cumulus < Formula
 
     batch = JSON.parse(shell_output("#{bin}/cumulus prepare"))
     batch.fetch("decisions").fetch("platform").merge!("assessment" => "supported", "evidence" => "Linux in targets")
+    batch.fetch("decisions").fetch("build").merge!("assessment" => "supported", "evidence" => "OS in builds.json")
     command = "#{bin}/cumulus record-batch"
-    assert_equal "supported", JSON.parse(pipe_output(command, batch.to_json, 0)).dig("platform", "assessment")
+    reviews = pipe_output(command, batch.to_json, 0)
+    assert_equal "supported", JSON.parse(reviews).dig("platform", "assessment")
 
     File.write(targets, "macOS")
     assert_empty pipe_output("#{command} 2>error.txt", batch.to_json, 2)
     assert_match "inputs changed", (testpath/"error.txt").read
+
+    # An unrelated stale review must withhold even the requested passage.
+    (testpath/"cumulus.reviews.json").write(reviews)
+    current = JSON.parse(shell_output("#{bin}/cumulus chunks build --jsonl"))
+    assert_equal "ok", current.fetch("status")
+    chunks = "#{bin}/cumulus chunks build --require-reviews --jsonl"
+    assert_empty shell_output("#{chunks} 2>withheld.txt", 1)
+    assert_match "passages withheld", (testpath/"withheld.txt").read
+    File.write(targets, "Linux")
+    passage = JSON.parse(shell_output(chunks))
+    assert_equal current, passage
+    assert_equal "build", passage.fetch("claim")
+    assert_equal "The build names an OS.", passage.fetch("text")
+    assert_equal "supported", passage.fetch("assessment")
   end
 end

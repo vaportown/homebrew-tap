@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "In an empty directory, Cumulus 0.11.1 flagged cli.platforms for review after an in-memory change to platforms.json. Text and JSON agreed on README.md line 2 and install.md line 4. The directory stayed empty.",
-    "fingerprint": "1ec381aed95702885105efd847bb8ca296cff07353beffa9c99a87bbcb6aea73"
+    "evidence": "In an empty directory, the 0.12.0 demo marked cli.platforms for review after an in-memory change to platforms.json. Text and JSON agreed on README.md line 2 and install.md line 4. The directory stayed empty.",
+    "fingerprint": "98dc933b84cdc23cb3350ecf96fa069ca4a2a8351e7c02b66a70e2f43768eacb"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The signed 0.11.1 assets match the three formula URLs and digests. A mock destination mapped all three file names to cumulus and rejected empty or ambiguous inputs. The Apple silicon formula block passed after a simulated upgrade from 0.10.1. Source and guide probes flagged platform separately. Across 42 field edits, changes to supported broke platform, preview edits exited 1, and no files changed. CI installs and tests vaportown/tap/cumulus.",
-    "fingerprint": "0f9f5318d781307a7211bb5683c5fdeff0e6c913df2d073bd1d2b7a077980e32"
+    "evidence": "The three formula digests and URLs match the signed 0.12.0 assets. A mock destination mapped each target to cumulus and rejected missing or ambiguous inputs. The Apple silicon binary passed the formula test with Homebrew’s Pathname extension. Probes distinguished source, passage, supported, and preview edits without writing. A stale platform review withheld the eligible build passage. File.write restored targets and the same passage returned. Homebrew rejected a second Pathname#write. Four other altered formulas failed the test.",
+    "fingerprint": "4cdd0b4de5cb2f55307ce71782cdc7c74244e15df6cc030530e08759811a1294"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The signed v0.11.1 statement identifies c6749e2. The catalog, rendered formula, and action manifest agree on all three binary digests. The generator reproduced the formula from 0.10.1 and 0.11.0, accepted the same release, and rejected a rollback and 16 changes to release identity, status, or signed assets.",
-    "fingerprint": "ffb72f19be0d37aa20a4653df912a573dedf5db9e5a8b555dd92f867859fcae0"
+    "evidence": "The signed v0.12.0 release identifies 0d07c15. The generator reproduced the catalog and formula from 0.11.1 and accepted a repeat. Verification matched the release, each URL, and the three binary digests. The generator refused a rollback and 16 changes to release identity, status, or assets.",
+    "fingerprint": "9df26962ff482968a99cd3ee0b343792aa10893e720a5ef3d2759268b87547f7"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Action 321bd72 pins Cumulus 0.11.1 at c6749e2. Its Apple silicon binary matched the release. Versions 0.9.0 and 0.11.1 passed all 85 cases. Release queries found 11 Cumulus, eight Vapor, and eight Trail passages. Registry-only queries returned the same IDs with unscanned locations. Each of eight missing reviews and four passage edits failed the required check with the expected IDs.",
-    "fingerprint": "65840942682a596eeb6eb5c637ef6bbb515632bb8b9df8333d93eaf17dd42474"
+    "evidence": "Action d980473 installed Cumulus 0.12.0 from 0d07c15. The Apple silicon executable matched the signed release. Versions 0.9.0 and 0.12.0 passed 89 cases. Release lookups found 11 Cumulus, eight Vapor, and eight Trail passages. Registry-only results had the same IDs with unscanned locations. Eight missing reviews and four passage changes failed the required checks. Each missing review withheld an unrelated passage from strict export.",
+    "fingerprint": "c55c18fa10db93fda24d6f18a180f47b1caebb7d2b48fa42b4deec79b5d817ec"
   },
   "trail.install": {
     "assessment": "supported",

@@ -190,6 +190,34 @@
       "expect": ["cumulus.install"],
       "expectBroken": ["cumulus.install"]
     },
+    "cumulus.build-source": {
+      "path": "Formula/cumulus.rb",
+      "before": "\"pointer\":\"/0/os\"",
+      "after": "\"pointer\":\"/0/preview\"",
+      "expect": ["cumulus.install"],
+      "expectBroken": ["cumulus.install"]
+    },
+    "cumulus.stale-platform": {
+      "path": "Formula/cumulus.rb",
+      "before": "File.write(targets, \"macOS\")",
+      "after": "File.write(targets, \"Linux\")",
+      "expect": ["cumulus.install"],
+      "expectBroken": ["cumulus.install"]
+    },
+    "cumulus.require-reviews": {
+      "path": "Formula/cumulus.rb",
+      "before": "chunks build --require-reviews --jsonl",
+      "after": "chunks build --jsonl",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
+    "cumulus.restored-passage": {
+      "path": "Formula/cumulus.rb",
+      "before": "assert_equal current, passage",
+      "after": "assert_equal current, current",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
     "cumulus.unrelated-test": {
       "path": "Formula/cumulus.rb",
       "before": "inputs changed",
