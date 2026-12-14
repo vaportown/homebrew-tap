@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "In an empty directory, the 0.13.0 demo reported cli.platforms for review after removing Linux from platforms.json in memory. Text and JSON agreed on README.md line 2 and install.md line 4. The directory stayed empty.",
-    "fingerprint": "4532fe94ad54ad4dbbeb2f4bb6324a96fbe732d80539a694be4cbc28e0a079f0"
+    "evidence": "In an empty directory, the 0.14.0 demo reported cli.platforms for review after removing Linux from platforms.json in memory. Text and JSON agreed on README.md line 2 and install.md line 4. The directory stayed empty.",
+    "fingerprint": "25eda9eaf239f826d3353eee1f68a770e85debed1236cf0ddf6a02515d55fee0"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The three simulated host branches selected the signed 0.13.0 binaries by URL and digest. A mock destination mapped each binary to cumulus and rejected missing and ambiguous inputs. The Apple silicon binary passed the formula test with Homebrew’s Pathname extension. Source, passage, supported, and preview probes left the files unchanged. A stale platform review withheld the build passage until the source was restored. All five altered formula tests failed.",
-    "fingerprint": "4f432645ca0c4ca4b426860e18e90c66cbdf015e306269ee97dc61b8d8acdd33"
+    "evidence": "Three simulated host branches selected the signed 0.14.0 URLs and digests. The Apple silicon binary passed the formula test with Homebrew’s Pathname methods in an isolated prefix. Upgrading from 0.13.0 and rolling back preserved the demo output. The probes left the files unchanged. A stale review withheld the other passage until repair. All five altered tests failed.",
+    "fingerprint": "45257dd51f14f453f7f0b273b020cadb4c66b68dc7f40b608e512751393e0124"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "The signed v0.13.0 release identifies c702c1a. Refresh from 0.12.0 and verification reproduced the catalog, formula, and all three asset digests. The generator accepted a repeat and rejected the signed 0.12.0 rollback and 16 changes to release identity, status, or assets. The CI audit filter selected cumulus.",
-    "fingerprint": "aa4e8500ff7035ed5e07d733233fe1e7dd4017027f3ae8caebc78d89077af5f8"
+    "evidence": "The signed v0.14.0 release identifies f9291e11. Refresh from 0.13.0 and verification reproduced the catalog, formula, and selected digests. A repeat matched. A signed downgrade and 21 edits to release metadata and subjects failed. The CI audit selects cumulus.",
+    "fingerprint": "98c4d68c71cb9d99e1f07eeb24bd840b881b1b1967bed2694b05e9b3c9f030cb"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-14",
-    "evidence": "Action 5433546 pins the signed 0.13.0 release at c702c1a. The Apple silicon executable matched the release digest. Cumulus 0.9.0 and 0.13.0 each passed 89 cases. Release lookups found 11 Cumulus, eight Vapor, and eight Trail passages. Registry-only results had the same IDs with unscanned locations. Removing each review in turn and changing four passages separately failed the required checks. Each missing review withheld an unrelated passage from strict export.",
-    "fingerprint": "a9c02b081fd65f4c5f207b09b55263aadaab738c585d1c5a3884d1a861e1da38"
+    "evidence": "Action e8c89aa4 pins the signed 0.14.0 binaries at f9291e11. Cumulus 0.9.0 and 0.14.0 each passed 89 edit cases. Both found 11 Cumulus, eight Vapor, and eight Trail passages. Each registry returned the same IDs without locations. Removing each decision and editing four passages separately failed the review checks. In 0.14.0 each missing decision also withheld an unrelated passage from strict export.",
+    "fingerprint": "13fb347e476076e0080bfa5bc0239d02f87e6df95113751a985d82ac9ad36a70"
   },
   "trail.install": {
     "assessment": "supported",
