@@ -162,6 +162,27 @@
       "expect": ["cumulus.install"],
       "expectBroken": []
     },
+    "cumulus.probe-each": {
+      "path": "Formula/cumulus.rb",
+      "before": "\"each\":\"/supported\"",
+      "after": "\"each\":\"/preview\"",
+      "expect": ["cumulus.install"],
+      "expectBroken": ["cumulus.install"]
+    },
+    "cumulus.probe-field": {
+      "path": "Formula/cumulus.rb",
+      "before": "--pointer /0/supported",
+      "after": "--pointer /0/preview",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
+    "cumulus.probe-neighbor": {
+      "path": "Formula/cumulus.rb",
+      "before": "--pointer /0/preview",
+      "after": "--pointer /0/supported",
+      "expect": ["cumulus.install"],
+      "expectBroken": []
+    },
     "cumulus.probe-write": {
       "path": "Formula/cumulus.rb",
       "before": "assert_equal guide_text, guide.read",

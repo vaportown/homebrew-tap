@@ -4,8 +4,8 @@
 class Cumulus < Formula
   desc "Find documentation to review when its sources change"
   homepage "https://vapor.town/cumulus"
-  url "https://github.com/vaportown/cumulus/releases/download/v0.10.1/cumulus-aarch64-apple-darwin"
-  sha256 "8cf7bc1bdde3d849f45ee0c595bf098fa458ef4905d3f850d2cd83b22782bf9c"
+  url "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-aarch64-apple-darwin"
+  sha256 "c844e8415aba9275a54d50581bde962171fb7231b72efc1053d67bf5c1914fca"
   license "MIT"
 
   on_macos do
@@ -14,12 +14,12 @@ class Cumulus < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/cumulus/releases/download/v0.10.1/cumulus-x86_64-unknown-linux-musl"
-      sha256 "0a2ffb3236c46e5082a7fe37d253c336e3f2b5d6d047825378b7ea9eb1ab3c87"
+      url "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-x86_64-unknown-linux-musl"
+      sha256 "8f408882f24b5efe742550f3192da7e3cd8e0e3f71172ff577b22a87f339b6c2"
     end
     on_arm do
-      url "https://github.com/vaportown/cumulus/releases/download/v0.10.1/cumulus-aarch64-unknown-linux-musl"
-      sha256 "d17e87cba03767b1395279aae31e3ecb181366246d7333793327f2f85351c7dd"
+      url "https://github.com/vaportown/cumulus/releases/download/v0.11.1/cumulus-aarch64-unknown-linux-musl"
+      sha256 "328816f4812bb22bba9b5a52fcaa3248b5650db55c168d5f22b316348be72e60"
     end
   end
 
@@ -35,7 +35,10 @@ class Cumulus < Formula
 
     (testpath/"cumulus.json").write <<~JSON
       {"version":1,"documents":["guide.md"],"claims":{"platform":{
-        "statement":"Supports Linux","review":"Read targets","sources":[{"path":"targets"}]
+        "statement":"Supports Linux","review":"Read targets","sources":[
+          {"path":"targets"},
+          {"path":"builds.json","pointer":"","each":"/supported","equals":[true]}
+        ]
       }}}
     JSON
     guide = testpath/"guide.md"
@@ -43,6 +46,9 @@ class Cumulus < Formula
     guide.write(guide_text)
     targets = testpath/"targets"
     targets.write("Linux")
+    builds = testpath/"builds.json"
+    builds_text = [{ os: "Linux", supported: true, preview: true }].to_json
+    builds.write(builds_text)
     (testpath/"cumulus.tests.json").write <<~JSON
       {"version":1,"cases":{"replace-linux":{
         "path":"targets","before":"Linux","after":"macOS","expect":["platform"]
@@ -57,6 +63,13 @@ class Cumulus < Formula
       assert_equal ["platform"], probe.fetch("affected")
       assert_equal ["platform"], probe.fetch(kind)
     end
+
+    field = "#{bin}/cumulus probe builds.json --value false --json"
+    changed = JSON.parse(shell_output("#{field} --pointer /0/supported"))
+    assert_equal ["platform"], changed.fetch("broken")
+    control = JSON.parse(shell_output("#{field} --pointer /0/preview", 1))
+    assert_empty control.fetch("affected")
+    assert_equal builds_text, builds.read
     assert_equal "Linux", targets.read
     assert_equal guide_text, guide.read
 

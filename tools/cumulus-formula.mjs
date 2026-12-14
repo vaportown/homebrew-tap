@@ -98,7 +98,10 @@ class Cumulus < Formula
 
     (testpath/"cumulus.json").write <<~JSON
       {"version":1,"documents":["guide.md"],"claims":{"platform":{
-        "statement":"Supports Linux","review":"Read targets","sources":[{"path":"targets"}]
+        "statement":"Supports Linux","review":"Read targets","sources":[
+          {"path":"targets"},
+          {"path":"builds.json","pointer":"","each":"/supported","equals":[true]}
+        ]
       }}}
     JSON
     guide = testpath/"guide.md"
@@ -106,6 +109,9 @@ class Cumulus < Formula
     guide.write(guide_text)
     targets = testpath/"targets"
     targets.write("Linux")
+    builds = testpath/"builds.json"
+    builds_text = [{ os: "Linux", supported: true, preview: true }].to_json
+    builds.write(builds_text)
     (testpath/"cumulus.tests.json").write <<~JSON
       {"version":1,"cases":{"replace-linux":{
         "path":"targets","before":"Linux","after":"macOS","expect":["platform"]
@@ -120,6 +126,13 @@ class Cumulus < Formula
       assert_equal ["platform"], probe.fetch("affected")
       assert_equal ["platform"], probe.fetch(kind)
     end
+
+    field = "#{bin}/cumulus probe builds.json --value false --json"
+    changed = JSON.parse(shell_output("#{field} --pointer /0/supported"))
+    assert_equal ["platform"], changed.fetch("broken")
+    control = JSON.parse(shell_output("#{field} --pointer /0/preview", 1))
+    assert_empty control.fetch("affected")
+    assert_equal builds_text, builds.read
     assert_equal "Linux", targets.read
     assert_equal guide_text, guide.read
 
