@@ -25,7 +25,7 @@ jobs:
       contents: read
       checks: read
     steps:
-      - uses: vaportown/product-skills/actions/deliver-dependabot@d2bd8f5ef57d471e86c4b5b0e738442d5bedaeae # v0.1.134
+      - uses: vaportown/product-skills/actions/deliver-dependabot@a14db19e3c63eea849fc2e859841627a2c2c9d9e # v0.1.164
         with:
           repository-id: '1382935233'
           owner-id: '307125679'
