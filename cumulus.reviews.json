@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "Ran the signed 0.17.1 executable in an empty directory. Both text and JSON matched the fixture, reporting cli.platforms for README.md and install.md. The directory stayed empty.",
-    "fingerprint": "9aa7b2bb6b280328d06b5127a473fb395135f99b7dd9d6a3cf394fde87ae24df"
+    "evidence": "Ran Cumulus 0.18.0 in an empty directory. The text and JSON demo outputs matched the fixture. Both named cli.platforms, README.md, and install.md. No files appeared.",
+    "fingerprint": "c995448fadf953e52bbc9c46ada84f17cf14abd5492c7fe3c48a8c8179b2310c"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "Matched the Apple silicon and both Linux musl URLs and digests to the signed v0.17.1 binaries. The formula installs the selected file as cumulus. The Ruby test block passed with the Apple silicon binary, including source, guide, field, stale evidence, and strict export probes.",
-    "fingerprint": "803cff729f6852d24d2a575dc0d3b6f2211266ca757bf7513e7e679261037089"
+    "evidence": "The Apple silicon and both Linux musl URLs and checksums match release v0.18.0. Ran the formula test block with the verified Apple silicon executable. Source, passage, and supported-field edits flagged platform. The preview edit stayed quiet. Stale support blocked the strict export until the source was restored.",
+    "fingerprint": "96c130eed4f6da39b1c406e12ec23a978d4069b57c3654b0bd4e362e414aca30"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "GitHub verified immutable tag v0.17.1 at 5c31db47 and all signed assets. The generator refreshed and verified the three formula targets. Tests rejected the wrong repository, tag, and changed digest.",
-    "fingerprint": "2215d15eade803f4428cdb36e2ae9b40039860cb7623af5e26b70548b1cd6d29"
+    "evidence": "GitHub verified the immutable release at 082eb958 and the digests of all five assets. The generator refreshed and verified all three formula targets. Tests rejected the wrong identity, a mutable release, an ambiguous asset, and a changed digest.",
+    "fingerprint": "c7b420cfd59d4a7fd988cdf6bfbeb802b8d158c7be3922986093d71f34e4312b"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "Action 446eeca8 selected 0.17.1 at 5c31db47. All 89 edits passed. Release lookups matched with and without documents for Cumulus, Vapor, and Trail. Registry-only output left passages unscanned. Removing a decision or changing a watched instruction failed the strict check.",
-    "fingerprint": "c20083fa6ec695cac8bbbab7f015ca2da3d3984305a5f603ffed0d1918e630a7"
+    "evidence": "Action 51726c90 pins the signed 0.18.0 binary at 082eb958. The CLI passed all 89 edits. The three release lookups agreed with the registry-only plans, which left the passages unscanned. In a copy, a missing decision or a changed instruction stopped the strict check.",
+    "fingerprint": "6a74cf3c101888f215cbd81c71155c1d593e8b586d062c1960175c6c00e52356"
   },
   "trail.install": {
     "assessment": "supported",
