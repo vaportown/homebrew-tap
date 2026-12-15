@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "The signed Apple silicon 0.17.0 binary ran demo in an empty directory. Text and JSON returned cli.platforms for review in README.md and install.md. The directory remained empty.",
-    "fingerprint": "1fa607ce062de9644f99b342aaddc49b6d13ac143dc4e725dc550e57943c172e"
+    "evidence": "Ran the signed 0.17.1 executable in an empty directory. Both text and JSON matched the fixture, reporting cli.platforms for README.md and install.md. The directory stayed empty.",
+    "fingerprint": "9aa7b2bb6b280328d06b5127a473fb395135f99b7dd9d6a3cf394fde87ae24df"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "Compared the three formula URLs and SHA-256 digests with the signed 0.17.0 assets at 5030ff2a. The Apple silicon binary passed the formula test block in a temporary directory. Source and guide probes reached platform separately, supported broke it, preview was quiet, and all three files kept their bytes. A stale batch failed, strict export withheld build, and restoring targets returned the same passage.",
-    "fingerprint": "98db5d5b416fb1dfc08d0ee40ff5d07772e0a8a7c357f4ebbce47429bfe5441e"
+    "evidence": "Matched the Apple silicon and both Linux musl URLs and digests to the signed v0.17.1 binaries. The formula installs the selected file as cumulus. The Ruby test block passed with the Apple silicon binary, including source, guide, field, stale evidence, and strict export probes.",
+    "fingerprint": "803cff729f6852d24d2a575dc0d3b6f2211266ca757bf7513e7e679261037089"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "GitHub verified the immutable v0.17.0 release and tag object 5030ff2a. Refresh and verification matched the signed release, catalog, and formula for all three targets. Generator tests rejected a different repository, mismatched tag, and altered digest. The formula audit triggers verification in CI.",
-    "fingerprint": "d6164dd2f0e361e0495e63398e212cfeb0193965fd3b550bbfe97f22edbbd2b0"
+    "evidence": "GitHub verified immutable tag v0.17.1 at 5c31db47 and all signed assets. The generator refreshed and verified the three formula targets. Tests rejected the wrong repository, tag, and changed digest.",
+    "fingerprint": "2215d15eade803f4428cdb36e2ae9b40039860cb7623af5e26b70548b1cd6d29"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-15",
-    "evidence": "Action c3148316 selected 0.17.0 from 5030ff2a. All 89 cases passed. The three release lookups returned the same claims with and without documents, with unscanned locations in the registry alone. Removing any decision or changing any of four tested passages failed the strict check. Missing decisions withheld unrelated passages.",
-    "fingerprint": "79ed8cc228f3e610201cdb9c16173be561139d01428fe9794f5b6e6cf55c31ca"
+    "evidence": "Action 446eeca8 selected 0.17.1 at 5c31db47. All 89 edits passed. Release lookups matched with and without documents for Cumulus, Vapor, and Trail. Registry-only output left passages unscanned. Removing a decision or changing a watched instruction failed the strict check.",
+    "fingerprint": "c20083fa6ec695cac8bbbab7f015ca2da3d3984305a5f603ffed0d1918e630a7"
   },
   "trail.install": {
     "assessment": "supported",
