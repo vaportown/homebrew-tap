@@ -1,27 +1,27 @@
 {
   "cumulus.demo": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "With an empty directory, Cumulus 0.16.0 ran the Linux edit in memory. Text and JSON identified cli.platforms at README.md line 2 and install.md line 4. The directory stayed empty.",
-    "fingerprint": "72968312ff5d21d638628f96c565118d0421ad2b653d46ea51e775b04bb72c72"
+    "date": "2026-12-15",
+    "evidence": "The signed Apple silicon 0.17.0 binary ran demo in an empty directory. Text and JSON returned cli.platforms for review in README.md and install.md. The directory remained empty.",
+    "fingerprint": "1fa607ce062de9644f99b342aaddc49b6d13ac143dc4e725dc550e57943c172e"
   },
   "cumulus.install": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "Three host fixtures selected the signed Darwin and Linux files and their digests. In a temporary prefix, the Apple silicon binary passed the Homebrew formula test. Installing 0.15.0, upgrading to 0.16.0, and restoring 0.15.0 produced identical demo output. An outdated review blocked strict export until the fixture was restored.",
-    "fingerprint": "f9c2be51479da0503ee2d6f2fefdbb96739984338fa990b25a197fd1b4765878"
+    "date": "2026-12-15",
+    "evidence": "Compared the three formula URLs and SHA-256 digests with the signed 0.17.0 assets at 5030ff2a. The Apple silicon binary passed the formula test block in a temporary directory. Source and guide probes reached platform separately, supported broke it, preview was quiet, and all three files kept their bytes. A stale batch failed, strict export withheld build, and restoring targets returned the same passage.",
+    "fingerprint": "98db5d5b416fb1dfc08d0ee40ff5d07772e0a8a7c357f4ebbce47429bfe5441e"
   },
   "cumulus.release": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "GitHub verified the immutable v0.16.0 release at 695a7616. The signed manifest supplied the three digests in the catalog and formula. Changing any one of the three digests failed verification. The generator tests rejected an ambiguous asset, a mutable release, a downgrade, and a changed digest.",
-    "fingerprint": "73c36ef8c46a5ac516359c236e31d7feca58cd44593163521b5e43e958c65338"
+    "date": "2026-12-15",
+    "evidence": "GitHub verified the immutable v0.17.0 release and tag object 5030ff2a. Refresh and verification matched the signed release, catalog, and formula for all three targets. Generator tests rejected a different repository, mismatched tag, and altered digest. The formula audit triggers verification in CI.",
+    "fingerprint": "d6164dd2f0e361e0495e63398e212cfeb0193965fd3b550bbfe97f22edbbd2b0"
   },
   "review.check": {
     "assessment": "supported",
-    "date": "2026-12-14",
-    "evidence": "Action 7ac3b29c selected the signed 0.16.0 binary built from 695a7616. Versions 0.9.0 and 0.16.0 passed the 89 edit cases and found the same claims with and without the documents. Omitting each of eight decisions or editing each of four watched passages blocked the review check. With a decision missing, 0.16.0 withheld even an unrelated passage from strict export.",
-    "fingerprint": "1bd12533c32202b9a702486a14585e185b2d714e81170e85339663dd50c1a8ac"
+    "date": "2026-12-15",
+    "evidence": "Action c3148316 selected 0.17.0 from 5030ff2a. All 89 cases passed. The three release lookups returned the same claims with and without documents, with unscanned locations in the registry alone. Removing any decision or changing any of four tested passages failed the strict check. Missing decisions withheld unrelated passages.",
+    "fingerprint": "79ed8cc228f3e610201cdb9c16173be561139d01428fe9794f5b6e6cf55c31ca"
   },
   "trail.install": {
     "assessment": "supported",
