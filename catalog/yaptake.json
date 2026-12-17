@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "product": "yaptake",
-  "version": "0.1.8",
-  "build": "411",
-  "url": "https://yaptake.com/downloads/91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.zip",
-  "sha256": "91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6",
-  "length": 34457237,
+  "version": "0.1.9",
+  "build": "422",
+  "url": "https://yaptake.com/downloads/f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8/Yaptake-0.1.9.zip",
+  "sha256": "f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8",
+  "length": 35906500,
   "architecture": "arm64",
   "minimumMacOS": "26.0",
-  "edSignature": "jJFJq4+YI9xmxXZ71hKQ2SSWdmyREx9sQDYiOZUirTWeF2UCzMz351VjZObXTi7qGRvc310PM/7VNu3Py1jiBA=="
+  "edSignature": "EHzR2KfnypldO2LXaoxGfGsrY58X6MjDKYe8Z8+zLPkRIiC+APWxfS5/38aVr8KZpg7QtkIPF2Qe8A0uh7rUBA=="
 }
