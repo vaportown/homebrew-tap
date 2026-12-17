@@ -1454,6 +1454,39 @@
           "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.8-411-91bb1a8aacb607d23a6900f83ce5f776ecb5b0089a974f6fd3186bfd60b965b6/Yaptake-0.1.8.zip"
         }
       ]
+    },
+    {
+      "version": "0.1.9",
+      "build": "422",
+      "sha256": "f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8",
+      "tag": "yaptake-0.1.9-422-f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8",
+      "releaseID": 485698978,
+      "files": [
+        {
+          "path": "downloads/f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8/Yaptake-0.1.9.manifest.json",
+          "sha256": "fc5cc2a4ed3a940d624d0ee5f8de94b16aa9adacc156568af9db681be1c701cb",
+          "length": 17714,
+          "sha1": "9c723ddcee33328c17fa7736ae144d9c301e9f7b",
+          "assetID": 893390372,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.9-422-f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8/Yaptake-0.1.9.manifest.json"
+        },
+        {
+          "path": "downloads/f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8/Yaptake-0.1.9.sha256",
+          "sha256": "1d8f42b63e3f1d63e9eb4416456c7bd15186ebdca58c6604a5b396287162baed",
+          "length": 84,
+          "sha1": "d57b3f82dec20abf6b917e3bb89364160b69f992",
+          "assetID": 893390449,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.9-422-f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8/Yaptake-0.1.9.sha256"
+        },
+        {
+          "path": "downloads/f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8/Yaptake-0.1.9.zip",
+          "sha256": "f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8",
+          "length": 35906500,
+          "sha1": "e1f65c99120980c999b4e9709183b5f585989be3",
+          "assetID": 893390540,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.9-422-f97b36a70b05f82ba82d34f72ca3b03fb21d799d7cd570fb721ef8305f7f29a8/Yaptake-0.1.9.zip"
+        }
+      ]
     }
   ]
 }
