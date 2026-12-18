@@ -36,7 +36,7 @@ class PauseTests(unittest.TestCase):
         if route == 'runs/41':
             return self.run_info.copy()
         if route == self.workflow + '/runs?per_page=1':
-            return {'workflow_runs': [{'id': self.latest}]}
+            return {'workflow_runs': [{'id': self.latest, 'run_attempt': self.run_info['run_attempt']}]}
         if route == self.workflow:
             return {'state': 'active' if self.active else 'disabled_manually'}
         if route == 'runs/41/attempts/1/jobs':
@@ -86,13 +86,47 @@ class PauseTests(unittest.TestCase):
         self.assertTrue(self.active)
 
     def test_disable_readback_recovers_a_lost_response(self):
+        latest = self.api(self.workflow + '/runs?per_page=1')
         with mock.patch.object(m, 'api', side_effect=[{'state': 'active'},
-                               subprocess.CalledProcessError(1, 'gh'), {'state': 'disabled_manually'}]) as request:
-            m.pause(self.workflow)
-            self.assertEqual(request.call_count, 3)
-        with mock.patch.object(m, 'api', return_value={'state': 'active'}):
+                               latest, subprocess.CalledProcessError(1, 'gh'), {'state': 'disabled_manually'}]) as request:
+            m.pause(self.workflow, 41)
+            self.assertEqual(request.call_count, 4)
+        with mock.patch.object(m, 'api', side_effect=[{'state': 'active'}, latest, None, {'state': 'active'}] * 4):
             with self.assertRaisesRegex(RuntimeError, 'verify'):
-                m.pause(self.workflow)
+                m.pause(self.workflow, 41)
+
+    def test_same_id_new_attempt_during_watch_is_not_paused(self):
+        def rerun(*args, **kwargs):
+            self.run_info['run_attempt'] = 2
+        m.subprocess.run.side_effect = rerun
+        with self.assertRaisesRegex(ValueError, 'different run or attempt'):
+            m.finish('mirror', 41)
+        self.assertTrue(self.active)
+
+    def test_pause_recovers_a_transient_ownership_read_timeout(self):
+        reads = []
+        def delayed(route, **kwargs):
+            if route.endswith('runs?per_page=1'):
+                reads.append(route)
+                if len(reads) == 2:
+                    raise subprocess.TimeoutExpired('gh', 25)
+            return self.api(route, **kwargs)
+        m.api.side_effect = delayed
+        m.finish('mirror', 41)
+        self.assertEqual(len(reads), 3)
+        self.assertEqual(self.history, ['watch', 'pause'])
+
+    def test_lost_disable_then_rerun_refuses_second_disable(self):
+        def changed(route, **kwargs):
+            if kwargs.get('disable'):
+                self.history.append('attempt')
+                self.run_info['run_attempt'] = 2
+                raise subprocess.TimeoutExpired('gh', 25)
+            return self.api(route, **kwargs)
+        m.api.side_effect = changed
+        with self.assertRaisesRegex(ValueError, 'different run or attempt'):
+            m.finish('mirror', 41)
+        self.assertEqual(self.history, ['watch', 'attempt'])
 
     def test_zero_jobs_or_unsuccessful_conclusion_is_not_a_delivery(self):
         self.active = False

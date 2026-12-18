@@ -22,7 +22,7 @@ def api(route, *, disable=False):
     return json.loads(result.stdout) if result.stdout else None
 
 
-def pause(workflow):
+def pause(workflow, run_id):
     """Handle a lost response or an eventually consistent disable readback."""
     for delay in (0, 2, 8, 15):
         if delay:
@@ -33,6 +33,9 @@ def pause(workflow):
                 return
             if state != 'active':
                 raise RuntimeError(f'Unexpected state {state} for {workflow}')
+            # Every attempt, including a retry after an ambiguous PUT, must
+            # still belong to the manual run the operator selected.
+            check_latest(workflow, run_id)
             api(workflow + '/disable', disable=True)
         except subprocess.SubprocessError:
             # A 403 may mean the previous disable took effect. Only a fresh
@@ -43,7 +46,7 @@ def pause(workflow):
                 return
         except subprocess.SubprocessError:
             pass
-    raise RuntimeError(f'Could not verify that {workflow} is paused. Check GitHub now.')
+    raise RuntimeError(f'Could not verify the latest attempt and pause for {workflow}. Check GitHub now.')
 
 
 def run_info(kind, run_id):
@@ -58,14 +61,23 @@ def run_info(kind, run_id):
 
 def check_latest(workflow, run_id):
     latest = api(workflow + '/runs?per_page=1')['workflow_runs']
-    if not latest or latest[0]['id'] != run_id:
-        raise ValueError('A different run is current. Inspect the workflow before pausing.')
+    if not latest or latest[0]['id'] != run_id or latest[0].get('run_attempt') != 1:
+        raise ValueError('A different run or attempt is current. Inspect the workflow before pausing.')
 
 
 def finish(kind, run_id):
-    run = run_info(kind, run_id)
     workflow = f'workflows/{WORKFLOWS[kind]}'
-    check_latest(workflow, run_id)
+    for delay in (0, 2, 8):
+        if delay:
+            time.sleep(delay)
+        try:
+            run = run_info(kind, run_id)
+            check_latest(workflow, run_id)
+            break
+        except subprocess.SubprocessError:
+            pass
+    else:
+        raise RuntimeError('Cannot verify the original run. Check the workflow in GitHub now.')
     try:
         # Disabling at dispatch acknowledgement can strand the run with no
         # jobs. Allow job creation while keeping the enable window bounded.
@@ -76,8 +88,7 @@ def finish(kind, run_id):
             except subprocess.TimeoutExpired:
                 pass
     finally:
-        check_latest(workflow, run_id)
-        pause(workflow)
+        pause(workflow, run_id)
     result = run_info(kind, run_id)
     jobs = api(f'runs/{run_id}/attempts/1/jobs')
     if not jobs['total_count']:
@@ -98,7 +109,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.run <= 0:
         parser.error('The GitHub run ID must be positive.')
-    os.environ.setdefault('NotificationTimeoutSeconds', '820')
+    os.environ.setdefault('NotificationTimeoutSeconds', '1250')
     for sig in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, interrupted)
     finish(args.workflow, args.run)
