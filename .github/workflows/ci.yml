@@ -128,10 +128,17 @@ jobs:
         with:
           node-version: '24'
       - name: Public generators and preservation boundaries
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           node --test test/*.test.mjs
           python3 -m unittest discover -s test -p 'test_*.py' -v
-          node tools/yaptake-cask.mjs --check
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            git show "$BASE:catalog/yaptake.json" > "$RUNNER_TEMP/previous-yaptake.json"
+            node tools/yaptake-cask.mjs --check "$RUNNER_TEMP/previous-yaptake.json"
+          else
+            node tools/yaptake-cask.mjs --check
+          fi
           node tools/vapor-casks.mjs --check
           node tools/vapor-formula.mjs --check
           node tools/vapor-trail-formula.mjs --check
@@ -293,7 +300,7 @@ jobs:
       - name: Audit online when this change updates the cask
         if: contains(fromJSON(needs.changes.outputs.audit), 'yaptake')
         run: brew audit --strict --online --cask hraness/tap/yaptake
-      - name: Verify exact bytes, normal installation and data-preserving uninstall
+      - name: Verify the signed app, updater, bundled commands and data-preserving uninstall
         run: tools/check-yaptake-install
 
   app-casks:

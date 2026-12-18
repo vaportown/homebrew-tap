@@ -130,8 +130,12 @@ Yaptake requires an Apple Silicon Mac with macOS 26 or later and
 ```sh
 brew install --cask hraness/tap/yaptake
 yaptake --help
-open -a Yaptake
 ```
+
+The cask keeps the name `yaptake` through the switch to VaporCut. Open
+Yaptake or VaporCut in Applications, depending on the installed version.
+When the cask installs VaporCut, both `vaporcut --help` and `yaptake --help`
+run the same command.
 
 Follow [Make a first cut](https://yaptake.com/docs/first-cut) to import a recording,
 cut it by its words and export a video. To connect a coding agent, follow
@@ -145,7 +149,7 @@ brew update
 brew upgrade --cask --greedy hraness/tap/yaptake
 ```
 
-To remove the app and its command:
+Remove the app and its command links with Homebrew.
 
 ```sh
 brew uninstall --cask hraness/tap/yaptake

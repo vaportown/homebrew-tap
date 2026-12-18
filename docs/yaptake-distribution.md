@@ -1,30 +1,42 @@
-# Maintain Yaptake distribution
+# Maintain the Yaptake cask for VaporCut
 
-Yaptake's website selects the app release. This tap distributes that selection
-through Homebrew and preserves exact copies of archives that Yaptake has already
-published. Publishing an archive here does not select a new version for the app
-or its updater.
+The website selects the active signed app release. The Homebrew cask keeps
+the token `yaptake` and the catalog path `catalog/yaptake.json` when the app
+changes its name to VaporCut. Mirroring a public archive leaves the selected
+release and the updater unchanged.
 
 ## Automatic cask updates
 
-`tools/yaptake-cask.mjs` reads `https://yaptake.com/release.json` and
-`https://yaptake.com/appcast.xml`. They must agree on the archive URL, checksum,
-length, signature, platform, app version and build. The generator refuses version
-or build rollback and refuses a changed archive for an existing version/build.
-It reads the release and feed again to detect a concurrent update.
+`tools/yaptake-cask.mjs` reads `/release.json` and `/appcast.xml` twice at the
+current app’s origin to detect a concurrent update. It checks the archive URL,
+checksum, length, signature, platform, app version, and build. It refuses an
+older version or build and a different archive for the same version and build.
+
+While the cask installs Yaptake, refreshes start at `https://yaptake.com`.
+For the first VaporCut update, that site and `https://vaporcut.com` must
+identify the same release with a newer build. The archive must match
+`https://vaporcut.com/downloads/SHA256/VaporCut-VERSION.zip` exactly.
+Subsequent refreshes use only `https://vaporcut.com`. The generator and CI
+refuse a return to Yaptake even with a higher build number.
 
 Homebrew livecheck reads both version fields from that appcast with its
 [XML strategy](https://docs.brew.sh/Brew-Livecheck#xml-strategy-block). Builds
 can share the same app version while their download hash paths differ, so the
 cask retains the build number when checking for updates.
 
-The daily **Update Yaptake** workflow updates `catalog/yaptake.json` and generates
-`Casks/yaptake.rb`. It opens a pull request and requests protected auto-merge for
+When enabled, the daily **Update Yaptake** workflow updates
+`catalog/yaptake.json` and generates `Casks/yaptake.rb`. It opens a pull
+request and requests protected auto-merge for
 that exact head. Required checks validate the generators, download and verify
-the archive and its Sparkle signature, then exercise normal Homebrew installation,
-the signed command and uninstall on a disposable macOS 26 Apple Silicon runner.
-Synthetic projects and preferences must remain after uninstall. A change runs
-the strict online Homebrew audit only for the casks it updates, so a new release
+the archive and its Sparkle signature, then exercise normal Homebrew installation
+and uninstall on a disposable macOS 26 Apple Silicon runner. Both app names
+use the same Sparkle public key, Developer ID team, and `com.yapwing.app`
+bundle identifier. CI checks the installed app’s feed and verifies the app
+and command signatures. For `VaporCut.app`, it runs both `vaporcut --help`
+and `yaptake --help` through Homebrew’s links to the same signed helper.
+Uninstall must remove those links and preserve both project formats and
+preferences. CI runs the strict online Homebrew audit only for the casks
+the change updates, so a new release
 of another app in this tap cannot block a Yaptake update.
 
 Configure the organization-owned distribution GitHub App once, selecting only
@@ -85,8 +97,8 @@ Yapwing archives keep their exact addresses on `https://yaptake.com`.
 The original feed and inventory paths remain available to installed copies.
 The tap keeps one catalog and one immutable tag namespace across these names.
 
-The **Mirror Yaptake archives** workflow runs every two hours and accepts the
-`yaptake-release-active` repository event. It copies the active public archive
+When enabled, the **Mirror Yaptake archives** workflow runs every two hours
+and accepts the `yaptake-release-active` repository event. It copies the active public archive
 and its checksum and package manifest. The first migration also uses the
 reviewed `catalog/yaptake-history.json` seed, which accounts for every historical
 public download path. The seed contains public content hashes and lengths;
@@ -113,9 +125,9 @@ A release tag includes the full app version, build number and archive SHA-256:
 `yaptake-VERSION-BUILD-SHA256`. It has exactly three assets. Existing Yapwing
 filenames remain unchanged. The `private` suffix on archives finalized before
 2026-11-16 describes their Developer ID signing channel; these files were
-already public downloads and keep their names. Later archives are named
-`Yaptake-VERSION.zip` (with matching `.sha256` and `.manifest.json`), and the
-cask generator accepts both forms.
+already public downloads and keep their names. Later Yaptake archives use
+`Yaptake-VERSION.zip`. VaporCut archives use `VaporCut-VERSION.zip`.
+Each archive has matching `.sha256` and `.manifest.json` files.
 
 The publisher streams one file at a time in 64 KiB chunks. It checks the source
 Content-Length, SHA-256 and, when supplied by the history seed, SHA-1 content
