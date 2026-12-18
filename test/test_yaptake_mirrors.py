@@ -27,6 +27,50 @@ def response(data):
 
 
 class MirrorsTests(unittest.TestCase):
+    def test_vaporcut_and_historical_archives_keep_their_own_origin_and_immutable_identity(self):
+        catalog = m.empty_catalog()
+        for build, stem, origin in [('215', 'Yapwing-0.1.0-private', m.ORIGIN),
+                                    ('225', 'Yaptake-0.1.0-private', m.ORIGIN),
+                                    ('240', 'Yaptake-0.1.0', m.ORIGIN),
+                                    ('460', 'VaporCut-0.1.0', m.VAPORCUT)]:
+            rows, files, package, record = fixture(stem.encode(), build, stem)
+            for row in rows:
+                self.assertEqual(m.source_url(row['path']), origin + row['path'])
+            self.assertEqual(m.validate_package(rows, files.__getitem__), package)
+            catalog, added = m.merge_catalog(catalog, record)
+            self.assertTrue(added)
+            path = next(item['path'] for item in rows if item['path'].endswith('.zip'))
+            active = {'url': origin + path, 'version': package['version'], 'sha256': package['sha256'],
+                      'sourceCommit': package['sourceSHA'], 'sparkle': {'length': len(stem), 'edSignature': 'fixture'}}
+            files['release.json'] = m.encode({'schemaVersion': 1, 'release': active})
+            files['appcast.xml'] = f'''<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel><item>
+                <sparkle:version>{build}</sparkle:version><sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+                <enclosure url="{origin}{path}" length="{len(stem)}" sparkle:edSignature="fixture"/>
+                </item></channel></rss>'''.encode()
+            for history in [None, catalog]:
+                plan = m.current_plan(files.__getitem__, history)
+                self.assertEqual({f['path'] for f in plan}, {f['path'] for f in rows})
+            for other in [m.VAPORCUT if origin == m.ORIGIN else m.ORIGIN, 'https://vaporcut.com.example/', origin + '../']:
+                files['release.json'] = m.encode({'schemaVersion': 1, 'release': {**active, 'url': other + path}})
+                with self.subTest(stem=stem, other=other), self.assertRaisesRegex(ValueError, 'canonical'):
+                    m.current_plan(files.__getitem__, catalog)
+        self.assertEqual(len(catalog['archives']), 4)
+        with self.assertRaises(ValueError):
+            m.source_url('downloads/' + 'f' * 64 + '/VaporCut-0.1.0-private.zip')
+
+    def test_vaporcut_mirror_requires_its_own_draft_marker(self):
+        rows, files, package, record = fixture(b'renamed app', '460', 'VaporCut-0.1.0')
+        draft = {'id': 460, 'tag_name': record['tag'], 'body': m.MARKER, 'draft': True, 'assets': []}
+        client = mock.Mock()
+        client.api.return_value = [draft]
+        with mock.patch.object(m, 'validate_package', return_value=package), self.assertRaisesRegex(ValueError, 'unexpected'):
+            m.mirror(client, rows)
+        client.upload.assert_not_called()
+        client.append.assert_not_called()
+        draft['body'] = m.VAPORCUT_MARKER
+        client.api.side_effect = [[draft], draft]
+        self.assertEqual(m.exact_release(client, record['tag'], m.VAPORCUT_MARKER), draft)
+
     def test_exact_triples_and_native_public_receipts(self):
         rows, data, package, _ = fixture()
         self.assertEqual(m.validate_package(rows, lambda path: data[path]), package)
