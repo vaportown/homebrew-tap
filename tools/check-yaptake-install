@@ -6,10 +6,12 @@ set -euo pipefail
 : "${RUNNER_TEMP:?A disposable hosted runner is required}"
 appdir="$RUNNER_TEMP/yaptake-brew-apps"
 fixture="$RUNNER_TEMP/yaptake-brew-project/Keep.yaptake"
+current_fixture="$RUNNER_TEMP/yaptake-brew-project/Keep.vaporcut"
 support="$HOME/Library/Application Support/Yaptake/BrewUninstallFixture.txt"
-[[ ! -e "$appdir" && ! -e "$fixture" && ! -e "$support" ]]
-mkdir -p "$appdir" "$fixture/.yapwing" "$(dirname "$support")"
+[[ ! -e "$appdir" && ! -e "$fixture" && ! -e "$current_fixture" && ! -e "$support" ]]
+mkdir -p "$appdir" "$fixture/.yapwing" "$current_fixture" "$(dirname "$support")"
 printf 'Synthetic project to retain\n' > "$fixture/project.json"
+printf 'Synthetic VaporCut project to retain\n' > "$current_fixture/project.json"
 printf 'Synthetic project state to retain\n' > "$fixture/.yapwing/state.json"
 printf 'Synthetic preferences to retain\n' > "$support"
 defaults write com.yapwing.app HranessBrewUninstallFixture -string keep
@@ -18,26 +20,49 @@ if brew command trust >/dev/null 2>&1; then
 fi
 brew fetch --cask hraness/tap/yaptake
 archive="$(brew --cache --cask hraness/tap/yaptake)"
-node tools/yaptake-cask.mjs --archive "$archive"
+receipt="$(node tools/yaptake-cask.mjs --archive "$archive")"
+printf '%s\n' "$receipt"
+name="$(jq -er .name <<< "$receipt")"
+commands=(yaptake)
+if [[ "$name" == VaporCut ]]; then commands+=(vaporcut); fi
+prefix="$(brew --prefix)"
+for cmd in "${commands[@]}"; do
+  [[ ! -e "$prefix/bin/$cmd" && ! -L "$prefix/bin/$cmd" ]]
+done
 cleanup() {
   if brew list --cask yaptake >/dev/null 2>&1; then brew uninstall --cask hraness/tap/yaptake; fi
 }
 trap cleanup EXIT
 brew install --cask --appdir="$appdir" hraness/tap/yaptake
-app="$appdir/Yaptake.app"
-/usr/bin/codesign --verify --deep --strict --verbose=2 "$app"
-/usr/bin/codesign -dv --verbose=4 "$app" 2>&1 | grep -Fx 'TeamIdentifier=8AAP53VTW3'
+app="$appdir/$name.app"
+helpers="$app/Contents/Helpers"
+[[ -d "$app" && ! -L "$app" && -f "$helpers/yaptake" && ! -L "$helpers/yaptake" ]]
+for signed in "$app" "$helpers/yaptake"; do
+  /usr/bin/codesign --verify --deep --strict --verbose=2 "$signed"
+  /usr/bin/codesign -dv --verbose=4 "$signed" 2>&1 | grep -Fx 'TeamIdentifier=8AAP53VTW3'
+done
 /usr/sbin/spctl --assess --type execute --verbose=4 "$app"
-[[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")" == com.yapwing.app ]]
-expected="$(node -e 'const r=require("./catalog/yaptake.json"); process.stdout.write(r.version+","+r.build)')"
-actual="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist"),$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")"
-[[ "$actual" == "$expected" ]]
-command -v yaptake
-yaptake --help > "$RUNNER_TEMP/yaptake-brew-help.txt"
-grep -Fq 'yaptake' "$RUNNER_TEMP/yaptake-brew-help.txt"
+plutil -convert json -o - "$app/Contents/Info.plist" | jq -e --argjson release "$receipt" '
+  .CFBundleIdentifier == "com.yapwing.app" and .CFBundleExecutable == $release.name and
+  .CFBundleShortVersionString == $release.version and .CFBundleVersion == $release.build and
+  .SUFeedURL == $release.feedURL and .SUPublicEDKey == $release.publicEDKey and
+  .SUVerifyUpdateBeforeExtraction == true'
+if [[ "$name" == VaporCut ]]; then
+  [[ -L "$helpers/vaporcut" && "$(readlink "$helpers/vaporcut")" == yaptake ]]
+fi
+for cmd in "${commands[@]}"; do
+  link="$prefix/bin/$cmd"
+  [[ -L "$link" && -x "$link" && "$link" -ef "$helpers/yaptake" && "$(command -v "$cmd")" == "$link" ]]
+  "$link" --help > "$RUNNER_TEMP/$cmd-brew-help.txt"
+  grep -Fiq "$name " "$RUNNER_TEMP/$cmd-brew-help.txt"
+done
 brew uninstall --cask hraness/tap/yaptake
 [[ ! -e "$app" ]]
+for cmd in "${commands[@]}"; do
+  [[ ! -e "$prefix/bin/$cmd" && ! -L "$prefix/bin/$cmd" ]]
+done
 [[ "$(cat "$fixture/project.json")" == 'Synthetic project to retain' ]]
+[[ "$(cat "$current_fixture/project.json")" == 'Synthetic VaporCut project to retain' ]]
 [[ "$(cat "$fixture/.yapwing/state.json")" == 'Synthetic project state to retain' ]]
 [[ "$(cat "$support")" == 'Synthetic preferences to retain' ]]
 [[ "$(defaults read com.yapwing.app HranessBrewUninstallFixture)" == keep ]]
