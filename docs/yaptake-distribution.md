@@ -52,7 +52,38 @@ node tools/yaptake-cask.mjs --check
 Review and deliver the generated changes through the normal pull request path.
 Never edit a cask checksum by hand.
 
+## Return a workflow to pause
+
+During an approved one-time release, choose a window well away from the
+scheduled times. For a temporarily enabled workflow, save the run ID that
+GitHub returns. Use the matching command below with that numeric ID.
+It follows an existing manual run on `main` and restores the pause.
+
+```sh
+python3 tools/yaptake-pause-after-run.py mirror RUN_ID
+python3 tools/yaptake-pause-after-run.py update RUN_ID
+```
+
+GitHub can acknowledge a dispatch before creating a job. Disabling the
+workflow immediately can leave a run marked queued with no jobs. The
+command waits up to eight minutes for the run, then checks that it is still
+the latest run before pausing. It checks the pause again even when the
+disable request fails. If the command stops early, inspect the workflow and
+confirm its final state in GitHub. A pause alone does not confirm publication.
+
+If a job is running, follow that run to completion. If there are no jobs,
+check the run attempt, check suite, draft releases, tags and catalog for
+partial results before deciding whether to replace the run. Keep the
+original ID. A queued status alone cannot tell you whether a job started.
+Only request a replacement with the same exact staged hash and permission
+to do so. Never replace a published asset.
+
 ## Immutable archive mirrors
+
+Each VaporCut archive belongs to `https://vaporcut.com`. Older Yaptake and
+Yapwing archives keep their exact addresses on `https://yaptake.com`.
+The original feed and inventory paths remain available to installed copies.
+The tap keeps one catalog and one immutable tag namespace across these names.
 
 The **Mirror Yaptake archives** workflow runs every two hours and accepts the
 `yaptake-release-active` repository event. It copies the active public archive

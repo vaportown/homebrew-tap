@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror already-public Yaptake bytes, then append immutable content identities."""
+"""Mirror published VaporCut packages and preserve earlier Yaptake and Yapwing releases."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +19,7 @@ PREFIX = '/repos/' + REPO
 BRANCH = 'yaptake-downloads'
 CATALOG = 'yaptake-downloads.json'
 ORIGIN = 'https://yaptake.com/'
+VAPORCUT = 'https://vaporcut.com/'
 META_LIMIT = 128 * 1024
 INVENTORY_LIMIT = 2 * 1024 * 1024
 API_LIMIT = 4 * 1024 * 1024
@@ -26,8 +27,9 @@ ASSET_LIMIT = 2 * 1024 * 1024 * 1024 - 1
 MAX_FILES = 768
 # Archives finalized from 2026-11-16 are Yaptake-VERSION.*; earlier ones keep
 # their published Yaptake/Yapwing-VERSION-private.* names.
-PATH = re.compile(r'downloads/([a-f0-9]{64})/((?:Yaptake|Yapwing)-([0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+?)??)(?:-private)?)\.(zip|sha256|manifest\.json)')
+PATH = re.compile(r'downloads/([a-f0-9]{64})/((?:VaporCut|Yaptake|Yapwing)-([0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+?)??)(?:-private)?)\.(zip|sha256|manifest\.json)')
 MARKER = 'Exact-byte mirror of an already-public Yaptake package. Native activation is managed by yaptake.com.'
+VAPORCUT_MARKER = 'Exact copy of a signed VaporCut download. The active release is selected at vaporcut.com.'
 
 
 def need(condition, message):
@@ -54,11 +56,24 @@ class NoRedirect(HTTPRedirectHandler):
         raise ValueError('Source bytes and API requests must not redirect')
 
 
+def source_url(path):
+    # Existing installs read the same feed and inventory on both domains.
+    # A native package has just one canonical origin, fixed by its filename.
+    if path in ('release.json', 'appcast.xml', 'downloads.json'):
+        return ORIGIN + path
+    match = PATH.fullmatch(path) if isinstance(path, str) else None
+    need(match, 'Source is outside the exact public package allowlist')
+    if match[2].startswith('VaporCut-'):
+        need(not match[2].endswith('-private'), 'Unexpected VaporCut archive channel suffix')
+        return VAPORCUT + path
+    return ORIGIN + path
+
+
 def source_open(path, method='GET'):
-    need(isinstance(path, str) and (PATH.fullmatch(path) or path in ('release.json', 'appcast.xml', 'downloads.json')), 'Source is outside the exact public package allowlist')
-    response = build_opener(NoRedirect()).open(Request(ORIGIN + path, method=method, headers={
+    url = source_url(path)
+    response = build_opener(NoRedirect()).open(Request(url, method=method, headers={
         'User-Agent': 'Yaptake-immutable-mirror/1', 'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'}), timeout=60)
-    need(response.status == 200 and response.geturl() == ORIGIN + path and response.headers.get('Content-Encoding', 'identity') == 'identity', 'Unexpected source response')
+    need(response.status == 200 and response.geturl() == url and response.headers.get('Content-Encoding', 'identity') == 'identity', 'Unexpected source response')
     return response
 
 
@@ -84,6 +99,7 @@ def validate_rows(rows, sha1_required=True):
         need(isinstance(row, dict) and set(row) == {'path', 'sha256', 'sha1', 'length'}, 'Invalid source content record')
         match = PATH.fullmatch(row['path']) if isinstance(row['path'], str) else None
         need(match and row['path'] not in seen and isinstance(row['sha256'], str) and re.fullmatch('[a-f0-9]{64}', row['sha256']), 'Unsafe or duplicate public package path')
+        source_url(row['path'])
         need((not sha1_required and row['sha1'] is None) or (isinstance(row['sha1'], str) and re.fullmatch('[a-f0-9]{40}', row['sha1'])), 'Invalid source SHA-1 content hash')
         need(type(row['length']) is int and 0 < row['length'] <= (ASSET_LIMIT if match[4] == 'zip' else META_LIMIT), 'Invalid bounded source length')
         need(match[4] != 'zip' or row['sha256'] == match[1], 'ZIP path does not contain its exact content hash')
@@ -139,9 +155,11 @@ def current_plan(fetch=small_source, catalog=None):
     release_raw, feed_raw = fetch('release.json'), fetch('appcast.xml')
     manifest = parse(release_raw); release = manifest.get('release')
     need(manifest.get('schemaVersion') == 1 and isinstance(release, dict), 'No active native release')
-    path = release.get('url', '').removeprefix(ORIGIN)
+    url = release.get('url')
+    need(isinstance(url, str), 'Missing active archive URL')
+    path = url.removeprefix(VAPORCUT if url.startswith(VAPORCUT) else ORIGIN)
     match = PATH.fullmatch(path)
-    need(match and match[4] == 'zip' and release['url'] == ORIGIN + path and release.get('sha256') == match[1], 'Active release is not the exact canonical native archive')
+    need(match and match[4] == 'zip' and url == source_url(path) and release.get('sha256') == match[1], 'Active release is not the exact canonical native archive')
     length = release.get('sparkle', {}).get('length')
     need(type(length) is int and 0 < length <= ASSET_LIMIT, 'Invalid active archive length')
     known = next((record for record in (catalog or empty_catalog())['archives'] if record['sha256'] == match[1]), None)
@@ -320,7 +338,7 @@ def verify_asset(asset, row):
     need(isinstance(asset, dict) and type(asset.get('id')) is int and asset['id'] > 0 and asset.get('name') == Path(row['path']).name and asset.get('state') == 'uploaded' and asset.get('size') == row['length'] and asset.get('digest') == 'sha256:' + row['sha256'], 'Remote asset digest or length differs from the exact source bytes')
 
 
-def exact_release(github, tag):
+def exact_release(github, tag, marker=MARKER):
     # GET releases/tags hides drafts. Authenticated bounded listing recovers the
     # exact owned draft by ID; order and latest flags never select an artifact.
     matches = []
@@ -336,21 +354,24 @@ def exact_release(github, tag):
     if not matches:
         return None
     release = matches[0]
-    need(type(release.get('id')) is int and release['id'] > 0 and release.get('body') == MARKER, 'Exact tag belongs to an unexpected release')
+    need(type(release.get('id')) is int and release['id'] > 0 and release.get('body') == marker, 'Exact tag belongs to an unexpected release')
     readback = github.api('GET', PREFIX + '/releases/' + str(release['id']))
-    need(readback.get('id') == release['id'] and readback.get('tag_name') == tag and readback.get('body') == MARKER, 'Exact draft changed during ID readback')
+    need(readback.get('id') == release['id'] and readback.get('tag_name') == tag and readback.get('body') == marker, 'Exact draft changed during ID readback')
     return readback
 
 
 def mirror(github, rows):
     package = validate_package(rows)
     tag = f"yaptake-{package['version']}-{package['buildNumber']}-{package['sha256']}"
-    release = exact_release(github, tag)
+    vaporcut = package['archive'].startswith('VaporCut-')
+    product = 'VaporCut' if vaporcut else 'Yaptake'
+    marker = VAPORCUT_MARKER if vaporcut else MARKER
+    release = exact_release(github, tag, marker)
     if release is None:
         main = github.api('GET', PREFIX + '/git/ref/heads/main')['object']['sha']
         need(isinstance(main, str) and re.fullmatch('[a-f0-9]{40}', main), 'Exact public tap source commit is required')
-        release = github.api('POST', PREFIX + '/releases', {'tag_name': tag, 'target_commitish': main, 'name': f"Yaptake {package['version']} ({package['buildNumber']}): {package['sha256'][:12]}", 'body': MARKER, 'draft': True, 'prerelease': True, 'make_latest': 'false'})
-    need(release.get('tag_name') == tag and type(release.get('id')) is int and release.get('body') == MARKER and isinstance(release.get('assets'), list) and len(release['assets']) <= 3, 'Existing tag is not an owned exact-byte mirror draft')
+        release = github.api('POST', PREFIX + '/releases', {'tag_name': tag, 'target_commitish': main, 'name': f"{product} {package['version']} ({package['buildNumber']}): {package['sha256'][:12]}", 'body': marker, 'draft': True, 'prerelease': True, 'make_latest': 'false'})
+    need(release.get('tag_name') == tag and type(release.get('id')) is int and release.get('body') == marker and isinstance(release.get('assets'), list) and len(release['assets']) <= 3, 'Existing tag is not an owned exact-byte mirror draft')
     release_id = release['id']
     names = [asset.get('name') for asset in release['assets']]
     need(len(set(names)) == len(names) and set(names) <= {Path(row['path']).name for row in rows}, 'Mirror release has unexpected assets')
@@ -375,7 +396,7 @@ def mirror(github, rows):
                 row = {**row, 'sha1': label.removeprefix('sha1:')}
         completed.append(row)
     release = github.api('GET', PREFIX + '/releases/' + str(release_id))
-    need(release.get('id') == release_id and release.get('tag_name') == tag and release.get('body') == MARKER and len(release.get('assets', [])) == 3, 'Owned mirror identity and all three exact assets are required before publication')
+    need(release.get('id') == release_id and release.get('tag_name') == tag and release.get('body') == marker and len(release.get('assets', [])) == 3, 'Owned mirror identity and all three exact assets are required before publication')
     for row in completed:
         asset = next((item for item in release['assets'] if item.get('name') == Path(row['path']).name), {})
         verify_asset(asset, row)
@@ -385,7 +406,7 @@ def mirror(github, rows):
     if release.get('draft') is True:
         github.api('PATCH', PREFIX + '/releases/' + str(release_id), {'draft': False, 'prerelease': True, 'make_latest': 'false'})
     release = github.api('GET', PREFIX + '/releases/' + str(release_id))
-    need(release.get('id') == release_id and release.get('body') == MARKER and release.get('draft') is False and release.get('immutable') is True and release.get('tag_name') == tag and len(release.get('assets', [])) == 3, 'Published release is not immutable; catalog admission refused')
+    need(release.get('id') == release_id and release.get('body') == marker and release.get('draft') is False and release.get('immutable') is True and release.get('tag_name') == tag and len(release.get('assets', [])) == 3, 'Published release is not immutable; catalog admission refused')
     files = []
     for row in completed:
         asset = next((item for item in release['assets'] if item.get('name') == Path(row['path']).name), {})
