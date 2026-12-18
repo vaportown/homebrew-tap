@@ -1225,6 +1225,39 @@
       ]
     },
     {
+      "version": "0.1.10",
+      "build": "439",
+      "sha256": "7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13",
+      "tag": "yaptake-0.1.10-439-7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13",
+      "releaseID": 487790523,
+      "files": [
+        {
+          "path": "downloads/7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13/Yaptake-0.1.10.manifest.json",
+          "sha256": "d43ecb704dd5a598089b73da1c0667f23f8f2f26e4cca6b404c000ca6a0c8564",
+          "length": 17716,
+          "sha1": "4ccabc78f7f292ee89ca5e0d028e3d99dbce921c",
+          "assetID": 900766992,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.10-439-7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13/Yaptake-0.1.10.manifest.json"
+        },
+        {
+          "path": "downloads/7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13/Yaptake-0.1.10.sha256",
+          "sha256": "3f820d79e9f4e463d4d39ed64f86fb7ae3995bc255b55bf724cfc3662ac72edd",
+          "length": 85,
+          "sha1": "ae93c065171822caaecf5583e1cdf4cc67140672",
+          "assetID": 900767089,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.10-439-7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13/Yaptake-0.1.10.sha256"
+        },
+        {
+          "path": "downloads/7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13/Yaptake-0.1.10.zip",
+          "sha256": "7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13",
+          "length": 36933629,
+          "sha1": "68b0a0b0b3855dd15763a1235f17d2726850122c",
+          "assetID": 900767230,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.1.10-439-7636b0e00d210ce6222117a611ad5d83aa9d334cefb9934eba75ecb89d03cd13/Yaptake-0.1.10.zip"
+        }
+      ]
+    },
+    {
       "version": "0.1.2",
       "build": "369",
       "sha256": "5874a432f320676a738f4a21a6e10ac77a79a3abfedd00dcd5fd10a775ac37b0",
