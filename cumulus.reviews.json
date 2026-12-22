@@ -2,7 +2,7 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-22",
-    "evidence": "Ran the signed Cumulus 0.18.2 binary in an empty directory. The demo exited 0 with status review for cli.platforms, naming README.md:2 and install.md:4, and the JSON form reported the same claim. No files appeared.",
+    "evidence": "Ran the signed Cumulus 0.18.2 binary in an empty directory. The demo exited 0 with status review for cli.platforms, naming README.md:2 and install.md:4, and the JSON form gave the same status, claim ID and both paths and lines. No files appeared.",
     "fingerprint": "0db5a1f6d1dbefcdaaeaa787489517c07b7b1e9bad28446112741ed1b3e159b2"
   },
   "cumulus.install": {
@@ -20,7 +20,7 @@
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-22",
-    "evidence": "CI now uses action 398ed9b9, whose manifest pins the signed 0.18.2 binary at 6d510c4e. That binary passed all 89 cases. The three release lookups from CI found every expected claim: four for Cumulus, three for Vapor, and two for Trail. In a copy with every decision current, removing the cumulus.demo review reported first review due, and changing the refresh instruction reopened cumulus.release. Both made the strict check exit 1.",
+    "evidence": "CI now uses action 398ed9b9, whose manifest pins the signed 0.18.2 binary at 6d510c4e. That binary passed all 89 cases. The three release lookups from CI found every expected claim: four for Cumulus, three for Vapor, and two for Trail. In a copy with every decision current, removing the cumulus.demo review reported first review due, and changing the refresh instruction reopened cumulus.release. Both made the strict check exit 1. The references and check help printed, and the Cumulus release lookup run with only cumulus.json reported every passage as unscanned.",
     "fingerprint": "178f9d7b99839b67d1800ef91f171cda137c178901bdae50642f70601a7b73d7"
   },
   "trail.install": {
