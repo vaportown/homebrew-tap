@@ -4,8 +4,8 @@
 class Cumulus < Formula
   desc "Find documentation to review when its sources change"
   homepage "https://vapor.town/cumulus"
-  url "https://github.com/vaportown/cumulus/releases/download/v0.18.1/cumulus-aarch64-apple-darwin"
-  sha256 "ec781fd6a681f5b088fa031ab86c20bbb89c333600e76c45de81ba9823db2366"
+  url "https://github.com/vaportown/cumulus/releases/download/v0.18.2/cumulus-aarch64-apple-darwin"
+  sha256 "1dc001432bf2b0b93e9f5d7d6e0a896fdadc692869617f8ba0bd60fd390f207e"
   license "MIT"
 
   on_macos do
@@ -14,12 +14,12 @@ class Cumulus < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/cumulus/releases/download/v0.18.1/cumulus-x86_64-unknown-linux-musl"
-      sha256 "0dfb0a8ca9a19a852c360131a0ac22e2cf81496a429c22a9444b2435990a54d4"
+      url "https://github.com/vaportown/cumulus/releases/download/v0.18.2/cumulus-x86_64-unknown-linux-musl"
+      sha256 "163810671877b1ff26be3386de23134af28370a22590bbdd589d9e5ae47e2677"
     end
     on_arm do
-      url "https://github.com/vaportown/cumulus/releases/download/v0.18.1/cumulus-aarch64-unknown-linux-musl"
-      sha256 "b45dcee07a0441448b5060adf03b25857f4c87d30219df712e1883d195c6da7f"
+      url "https://github.com/vaportown/cumulus/releases/download/v0.18.2/cumulus-aarch64-unknown-linux-musl"
+      sha256 "3a748fc53c4003f848f0872a505613d03828d47e1a6b9beae78e33c438758432"
     end
   end
 

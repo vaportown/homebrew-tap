@@ -2,26 +2,26 @@
   "cumulus.demo": {
     "assessment": "supported",
     "date": "2026-12-22",
-    "evidence": "Ran the signed Cumulus 0.18.1 binary in an empty directory. Text and JSON demos exited 0 with status review for cli.platforms, naming README.md:2 and install.md:4. No files appeared. The same binary passed the Cumulus README's documented demo test.",
-    "fingerprint": "09305570942f0f23076fd4632130b73133c34302059b85cee1708f6234fde06a"
+    "evidence": "Ran the signed Cumulus 0.18.2 binary in an empty directory. The demo exited 0 with status review for cli.platforms, naming README.md:2 and install.md:4, and the JSON form gave the same status, claim ID and both paths and lines. No files appeared.",
+    "fingerprint": "0db5a1f6d1dbefcdaaeaa787489517c07b7b1e9bad28446112741ed1b3e159b2"
   },
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-22",
-    "evidence": "The Apple silicon and both Linux musl URLs and checksums match release v0.18.1, and cumulus-formula.mjs --verify passed. A Python port of the formula test block ran with the verified Apple silicon executable and passed every assertion. Source and passage edits flagged platform, the supported field broke it, and the preview edit stayed quiet. Stale support withheld the build passage until the source was restored. brew install and brew test weren't run.",
-    "fingerprint": "c85c21405f51eb2acb64e47dfecfa52672403d20be0d28b90c201421e3752d5c"
+    "evidence": "The Apple silicon and both Linux musl URLs and checksums match release v0.18.2, and cumulus-formula.mjs --verify passed. The formula's test block ran under a small Ruby harness with the verified Apple silicon executable and passed all 41 assertions, which cover the source, passage, field, preview and stale-support edits. brew install and brew test weren't run.",
+    "fingerprint": "21733dd2552a1c5dd7e5c5b315588799026a9deac18546a85c85d8b08b7f2c20"
   },
   "cumulus.release": {
     "assessment": "supported",
     "date": "2026-12-22",
-    "evidence": "node tools/cumulus-formula.mjs --refresh v0.18.1 took the tag and digests from the immutable signed release at a2c2a254, and --verify passed for the catalog and formula. All five digests match the release SHA256SUMS. The six formula tests passed, including a mutable release, wrong identity, missing or ambiguous asset, rollback, and digest drift.",
-    "fingerprint": "9df6b03e47db464476cb468b7b2dee765b582eee759a7dd2cb4433982fcf633f"
+    "evidence": "node tools/cumulus-formula.mjs --refresh v0.18.2 took the tag and digests from the immutable signed release at 6d510c4e, and --verify passed for the catalog and formula. The three formula digests match the release SHA256SUMS. The six formula tests passed, including a mutable release, wrong identity, missing or ambiguous asset, rollback, and digest drift.",
+    "fingerprint": "3985391ed73d106eb67a002d85d2bc622cc8c6c6d0cd75639ec967c3cd48a234"
   },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-22",
-    "evidence": "CI now uses action 189e8a8c, whose manifest pins the signed 0.18.1 binary at a2c2a254. That binary passed all 89 cases. The three release lookups from CI found every expected claim: four for Cumulus, three for Vapor, and two for Trail. In copies of a passing tree, removing the cumulus.demo review reported first review due, and changing the refresh instruction reopened cumulus.release. Both made the strict check exit 1.",
-    "fingerprint": "2acb71b369ad5de2b1b955915c91173e87ba2a68fcd48bb2dac4aa11a064c110"
+    "evidence": "CI now uses action 398ed9b9, whose manifest pins the signed 0.18.2 binary at 6d510c4e. That binary passed all 89 cases. The three release lookups from CI found every expected claim: four for Cumulus, three for Vapor, and two for Trail. In a copy with every decision current, removing the cumulus.demo review reported first review due, and changing the refresh instruction reopened cumulus.release. Both made the strict check exit 1. The references and check help printed, and the Cumulus release lookup run with only cumulus.json reported every passage as unscanned.",
+    "fingerprint": "178f9d7b99839b67d1800ef91f171cda137c178901bdae50642f70601a7b73d7"
   },
   "trail.install": {
     "assessment": "supported",
