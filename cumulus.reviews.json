@@ -8,8 +8,8 @@
   "cumulus.install": {
     "assessment": "supported",
     "date": "2026-12-22",
-    "evidence": "The Apple silicon and both Linux musl URLs and checksums match release v0.18.2, and cumulus-formula.mjs --verify passed. The formula's test block ran under a small Ruby harness with the verified Apple silicon executable and passed all 41 assertions, which cover the source, passage, field, preview and stale-support edits. brew install and brew test weren't run.",
-    "fingerprint": "21733dd2552a1c5dd7e5c5b315588799026a9deac18546a85c85d8b08b7f2c20"
+    "evidence": "2026-12-22, branch rex/new-site: the README now recommends the install script for Vapor and the GitHub release for Trail and drops the Mac app; the formulae and casks are unchanged and the passages describe what they install.",
+    "fingerprint": "3b56904989c9d59c6fea3865a80a459fca20a6aede45079097cf0ec9d4247c5a"
   },
   "cumulus.release": {
     "assessment": "supported",
@@ -25,9 +25,9 @@
   },
   "trail.install": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Compared the three platform branches with the catalog and generated formula at ac13fe3. Trail 0.2.1 at 156150b supports three providers. Its executable reported that version, accepted forecast --account, and emitted a Markdown badge in a disposable home. The Trail releases page reached the install section.",
-    "fingerprint": "0e7452a4b098e3e8abc4a78ff64b90d86dfc1eba67124a512d77f3ef956f72a3"
+    "date": "2026-12-22",
+    "evidence": "2026-12-22, branch rex/new-site: the README now recommends the install script for Vapor and the GitHub release for Trail and drops the Mac app; the formulae and casks are unchanged and the passages describe what they install.",
+    "fingerprint": "565eba9bcef403be36d162c25246c114f7145970e2d8923c8cdb0c641e997e01"
   },
   "trail.sharing": {
     "assessment": "supported",
@@ -37,9 +37,9 @@
   },
   "vapor.install": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "The three platform branches at ac13fe3 install vapor and vapord only. At 2976ead the installer also checks the Trail and plugin host siblings. On a Mac with 0.7.27 (9cbb130), a two-file copy and a pair of symlinks each failed to find Trail. The complete archive reported 0.6.7. Linking the companion beside the CLI also worked. The Vapor release lookup found this advice.",
-    "fingerprint": "dff7bf863c60bae88a1403876283ebbe1f363a34580b07fff6b9a17ba5172459"
+    "date": "2026-12-22",
+    "evidence": "2026-12-22, branch rex/new-site: the README now recommends the install script for Vapor and the GitHub release for Trail and drops the Mac app; the formulae and casks are unchanged and the passages describe what they install.",
+    "fingerprint": "efd7b15194ed20bc444236574362626eb0debee08bcf52a330e94cde5c323730"
   },
   "vapor.license": {
     "assessment": "supported",

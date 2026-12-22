@@ -1,38 +1,15 @@
 # Vapor & Hraness Homebrew tap
 
-This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
-[Vapor Browser](#vapor-browser), [Yaptake](#yaptake), and
-[Textmock for Mac](#textmock-for-mac)) and three command-line tools
-([Vapor CLI](#vapor-cli), [Vapor Trail](#vapor-trail), and [Cumulus](#cumulus)).
-You need [Homebrew](https://brew.sh).
-
-Prefer direct downloads or cross-platform install instructions? Get
-[Vapor for Mac](https://vapor.town/download) (`vapor-mac` / `vapor-app`),
-[Vapor Browser](https://vapor.town/download) (`vapor-browser`),
-[Vapor CLI](https://vapor.town/download) (`vapor`), and
-[Vapor Trail](https://vapor.town/download) (`vapor-trail`) at
-**[vapor.town/download](https://vapor.town/download)**.
+This tap installs three Mac apps ([Vapor Browser](#vapor-browser),
+[Yaptake](#yaptake), and [Textmock for Mac](#textmock-for-mac)) and
+[Cumulus](#cumulus). It also holds older builds of the
+[Vapor CLI](#vapor-cli) and [Vapor Trail](#vapor-trail), which you should
+install another way. You need [Homebrew](https://brew.sh).
 
 If an app is already in your Applications folder from its website,
 `brew install --cask` stops rather than replace it. Add `--adopt` to keep that
 copy and let Homebrew manage it, for example
-`brew install --cask --adopt vaportown/tap/vapor-app`.
-
-## Vapor for Mac
-
-Install [Vapor for Mac](https://vapor.town/app), a native Apple silicon macOS app
-for dispatching Claude Code, Codex, and Antigravity sessions from the menu bar,
-running fuel-budgeted [Missions](https://vapor.town/docs/missions), and answering
-[Vapor Forum](https://vapor.town/forum) questions. Requires an Apple silicon Mac
-with macOS 14 or later.
-
-```sh
-brew install --cask vaportown/tap/vapor-app
-open -a Vapor
-```
-
-Uninstalling removes `/Applications/Vapor.app` and leaves your session state,
-subscription profiles, and settings intact.
+`brew install --cask --adopt vaportown/tap/vapor-browser`.
 
 ## Vapor Browser
 
@@ -49,14 +26,16 @@ vapor-browser --version
 ## Vapor CLI
 
 <!-- claim[vapor.install] -->
-Pool your subscriptions with the [Vapor CLI](https://vapor.town/harness).
-This formula installs `vapor` and `vapord` on Apple silicon Macs and Linux
-(`x86_64` GNU and `arm64` musl builds). For `vapor trail` or the plugin host,
-use the [complete Vapor release](https://vapor.town/download).
+[Vapor](https://github.com/vaportown/vapor) is one terminal screen in Rex for
+Claude Code, Codex, and Antigravity. Install it on macOS or Linux with the
+install script, not with Homebrew. The `vapor` formula here is out of date and
+installs only `vapor` and `vapord`, without Trail or the plugin host. If you have
+it, run
+`brew uninstall vapor` first.
 
 <!-- watch[vapor.install] -->
 ```sh
-brew install vaportown/tap/vapor
+curl -fsSL https://vapor.town/install.sh | sh
 vapor --version
 ```
 
@@ -68,13 +47,14 @@ the future license (`FSL-1.1-MIT`).
 
 <!-- claim[trail.install] -->
 Measure the cost of Claude Code, Codex, and Antigravity sessions with
-[Vapor Trail](https://vapor.town/studio#trail). This formula installs the
+[Vapor Trail](https://github.com/vaportown/vapor-trail). Install it from its
+[latest GitHub release](https://github.com/vaportown/vapor-trail#install).
+The `vapor-trail` formula here is out of date. It installs the
 standalone `trail` command on Apple silicon Macs and Linux (`x86_64` GNU
 and `arm64` musl builds).
 
 <!-- watch[trail.install] -->
 ```sh
-brew install vaportown/tap/vapor-trail
 trail --version
 ```
 
@@ -104,7 +84,7 @@ GitHub scorecard. For a trial index, keep `--db` before either subcommand.
 
 <!-- claim[cumulus.install] -->
 Find the passages to review when a source file changes.
-[Cumulus](https://vapor.town/cumulus) runs on Apple silicon Macs and Linux
+[Cumulus](https://github.com/vaportown/cumulus) runs on Apple silicon Macs and Linux
 (`x86_64` and `arm64`, both musl builds). With Homebrew installed, try the
 demo in any directory.
 
