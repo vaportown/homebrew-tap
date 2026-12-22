@@ -1,27 +1,27 @@
 {
   "cumulus.demo": {
     "assessment": "supported",
-    "date": "2026-12-15",
-    "evidence": "Ran Cumulus 0.18.0 in an empty directory. The text and JSON demo outputs matched the fixture. Both named cli.platforms, README.md, and install.md. No files appeared.",
-    "fingerprint": "c995448fadf953e52bbc9c46ada84f17cf14abd5492c7fe3c48a8c8179b2310c"
+    "date": "2026-12-22",
+    "evidence": "Ran the signed Cumulus 0.18.1 binary in an empty directory. Text and JSON demos exited 0 with status review for cli.platforms, naming README.md:2 and install.md:4. No files appeared. The same binary passed the Cumulus README's documented demo test.",
+    "fingerprint": "09305570942f0f23076fd4632130b73133c34302059b85cee1708f6234fde06a"
   },
   "cumulus.install": {
     "assessment": "supported",
-    "date": "2026-12-15",
-    "evidence": "The Apple silicon and both Linux musl URLs and checksums match release v0.18.0. Ran the formula test block with the verified Apple silicon executable. Source, passage, and supported-field edits flagged platform. The preview edit stayed quiet. Stale support blocked the strict export until the source was restored.",
-    "fingerprint": "96c130eed4f6da39b1c406e12ec23a978d4069b57c3654b0bd4e362e414aca30"
+    "date": "2026-12-22",
+    "evidence": "The Apple silicon and both Linux musl URLs and checksums match release v0.18.1, and cumulus-formula.mjs --verify passed. A Python port of the formula test block ran with the verified Apple silicon executable and passed every assertion. Source and passage edits flagged platform, the supported field broke it, and the preview edit stayed quiet. Stale support withheld the build passage until the source was restored. brew install and brew test weren't run.",
+    "fingerprint": "c85c21405f51eb2acb64e47dfecfa52672403d20be0d28b90c201421e3752d5c"
   },
   "cumulus.release": {
     "assessment": "supported",
-    "date": "2026-12-15",
-    "evidence": "GitHub verified the immutable release at 082eb958 and the digests of all five assets. The generator refreshed and verified all three formula targets. Tests rejected the wrong identity, a mutable release, an ambiguous asset, and a changed digest.",
-    "fingerprint": "c7b420cfd59d4a7fd988cdf6bfbeb802b8d158c7be3922986093d71f34e4312b"
+    "date": "2026-12-22",
+    "evidence": "node tools/cumulus-formula.mjs --refresh v0.18.1 took the tag and digests from the immutable signed release at a2c2a254, and --verify passed for the catalog and formula. All five digests match the release SHA256SUMS. The six formula tests passed, including a mutable release, wrong identity, missing or ambiguous asset, rollback, and digest drift.",
+    "fingerprint": "9df6b03e47db464476cb468b7b2dee765b582eee759a7dd2cb4433982fcf633f"
   },
   "review.check": {
     "assessment": "supported",
-    "date": "2026-12-15",
-    "evidence": "Action 51726c90 pins the signed 0.18.0 binary at 082eb958. The CLI passed all 89 edits. The three release lookups agreed with the registry-only plans, which left the passages unscanned. In a copy, a missing decision or a changed instruction stopped the strict check.",
-    "fingerprint": "6a74cf3c101888f215cbd81c71155c1d593e8b586d062c1960175c6c00e52356"
+    "date": "2026-12-22",
+    "evidence": "CI now uses action 189e8a8c, whose manifest pins the signed 0.18.1 binary at a2c2a254. That binary passed all 89 cases. The three release lookups from CI found every expected claim: four for Cumulus, three for Vapor, and two for Trail. In copies of a passing tree, removing the cumulus.demo review reported first review due, and changing the refresh instruction reopened cumulus.release. Both made the strict check exit 1.",
+    "fingerprint": "2acb71b369ad5de2b1b955915c91173e87ba2a68fcd48bb2dac4aa11a064c110"
   },
   "trail.install": {
     "assessment": "supported",
