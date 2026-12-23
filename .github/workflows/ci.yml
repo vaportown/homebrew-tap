@@ -250,7 +250,8 @@ jobs:
           set -e
           printf '%s\n' "$output"
           test "$status" -ne 0
-          grep -Fq 'hraness/tap/vhalla has been disabled because it is deprecated upstream!' <<< "$output"
+          # Newer Homebrew versions end this sentence with a period.
+          grep -Eq 'hraness/tap/vhalla has been disabled because it is deprecated upstream[.!]' <<< "$output"
           test ! -d "$(brew --cellar)/vhalla"
       - name: Install, test, and uninstall Cumulus by its public tap name
         if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus')
