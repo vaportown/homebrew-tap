@@ -7,9 +7,9 @@
   },
   "cumulus.install": {
     "assessment": "supported",
-    "date": "2026-12-22",
-    "evidence": "The Apple silicon and both Linux musl URLs and checksums match release v0.18.2, and cumulus-formula.mjs --verify passed. The formula's test block ran under a small Ruby harness with the verified Apple silicon executable and passed all 41 assertions, which cover the source, passage, field, preview and stale-support edits. brew install and brew test weren't run.",
-    "fingerprint": "21733dd2552a1c5dd7e5c5b315588799026a9deac18546a85c85d8b08b7f2c20"
+    "date": "2026-12-23",
+    "evidence": "README of this commit against the signed Cumulus release v0.18.2. `node tools/cumulus-formula.mjs --verify` exits 0, so the three URLs and digests in the catalog and the formula are the ones of the release, and `--check` finds no drift. The macOS branch asks for arm64, the Linux branches cover Intel and arm64 with musl builds, and each installs one file named cumulus. CI run 51148794660 on 82e8607, whose formula is the same, ran `brew install vaportown/tap/cumulus` and `brew test` on macOS 15 and on Linux x86_64; Linux arm64 has no install run. On 23 December the verified Apple silicon binary (sha256 1dc00143) printed `cli.platforms` with README.md:2 and install.md:4 from `cumulus demo` in an empty folder and left no file. The formula test block, run with that binary outside Homebrew, passed: the source and the guide edit each name platform, supported false breaks platform, the preview edit exits 1 with no claim, the files stay as they were, and `--require-reviews` withholds the build passage until targets returns.",
+    "fingerprint": "c763a4f4461b4297502b8c162f6e69aa474f2c52c5a9ea130fd686460524f8ad"
   },
   "cumulus.release": {
     "assessment": "supported",
@@ -25,9 +25,9 @@
   },
   "trail.install": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Compared the three platform branches with the catalog and generated formula at ac13fe3. Trail 0.2.1 at 156150b supports three providers. Its executable reported that version, accepted forecast --account, and emitted a Markdown badge in a disposable home. The Trail releases page reached the install section.",
-    "fingerprint": "0e7452a4b098e3e8abc4a78ff64b90d86dfc1eba67124a512d77f3ef956f72a3"
+    "date": "2026-12-23",
+    "evidence": "README of this commit against Trail 0.2.1, which the catalog pins, and the current release 0.6.18. The three asset digests and the three platform branches agree with the catalog, the formula installs one file as `trail`, and `gh release verify-asset` passes for the macOS build. On 23 December that build, in a temporary home with a disposable database, printed 0.2.1. `sync` takes --codex, --claude, and --agy, and it priced a synthetic Claude Code transcript at 3.92 cents of fuel. `forecast` requires --account and `--db` goes before the subcommand; thirteen synthetic readings that rose 12 points an hour to 60% gave 3.33 hours. `badge --markdown` printed one linked badge. Trail 0.6.18 answers the same commands, so the advice to install that release holds: the formula is out of date. The link opens the install section of the Trail README. The Linux builds were compared by digest and not run here.",
+    "fingerprint": "565eba9bcef403be36d162c25246c114f7145970e2d8923c8cdb0c641e997e01"
   },
   "trail.sharing": {
     "assessment": "supported",
@@ -37,9 +37,9 @@
   },
   "vapor.install": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "The three platform branches at ac13fe3 install vapor and vapord only. At 2976ead the installer also checks the Trail and plugin host siblings. On a Mac with 0.7.27 (9cbb130), a two-file copy and a pair of symlinks each failed to find Trail. The complete archive reported 0.6.7. Linking the companion beside the CLI also worked. The Vapor release lookup found this advice.",
-    "fingerprint": "dff7bf863c60bae88a1403876283ebbe1f363a34580b07fff6b9a17ba5172459"
+    "date": "2026-12-23",
+    "evidence": "README of this commit against the 0.7.7 release (414c137a) that the catalog pins and the current release v0.7.85. The three archive digests equal the catalog, and `gh release verify-asset` passes for the macOS one. Each archive holds vapor, vapord, vapor-plugin-host, and vapor-trail-0.1.3.pyz; install.sh of 0.7.7 installs all four, and the formula only the first two. In a temporary home those two printed 0.7.7, and `vapor trail` stopped with \"missing vapor-trail-0.1.3.pyz beside the executable\" until the companion lay beside them; vapord looks for vapor-plugin-host in the same folder. The README command, run in a temporary home on macOS on 23 December, installed all four programs of v0.7.85 with Trail 0.6.17, and `vapor --version` printed 0.7.85. The Linux builds were not run here. homebrew/core also has a formula named vapor, and Homebrew (named_args.rb, resolve_kegs) removes only this one when the tap is in the name. That Vapor is one screen in Rex describes 0.8.0 (rex-first df4d8c44).",
+    "fingerprint": "61e0f6180ef1d2a634ab7cbde0a2f5588ca0d7ce5c6d6d91fed36c9c8b7a96f9"
   },
   "vapor.license": {
     "assessment": "supported",

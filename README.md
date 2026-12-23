@@ -4,7 +4,9 @@ This tap installs three Mac apps ([Vapor Browser](#vapor-browser),
 [Yaptake](#yaptake), and [Textmock for Mac](#textmock-for-mac)) and
 [Cumulus](#cumulus). It also holds older builds of the
 [Vapor CLI](#vapor-cli) and [Vapor Trail](#vapor-trail), which you should
-install another way. You need [Homebrew](https://brew.sh).
+install another way, and the `vapor-app` cask for the
+[paused Mac app](https://vapor.town/docs/mac-app).
+You need [Homebrew](https://brew.sh).
 
 If an app is already in your Applications folder from its website,
 `brew install --cask` stops rather than replace it. Add `--adopt` to keep that
@@ -13,10 +15,11 @@ copy and let Homebrew manage it, for example
 
 ## Vapor Browser
 
-Install [Vapor Browser](https://vapor.town/browser), a 7.3 MB native macOS
-WebKit browser daemon that shares isolated signed-in profiles across concurrent
-coding agents and opens 120 Hz human 2FA handoff windows. Links the
-`vapor-browser` command automatically.
+[Vapor Browser](https://vapor.town/browser) gives your coding agents shared,
+isolated WebKit profiles. You sign in once in a native window, and each agent on
+that profile uses your sign-in. When a site asks for a password or a code, the
+agent hands you the window. You need an Apple silicon Mac with macOS 14 or later.
+The cask links the `vapor-browser` command, and the app updates itself.
 
 ```sh
 brew install --cask vaportown/tap/vapor-browser
@@ -30,8 +33,7 @@ vapor-browser --version
 Claude Code, Codex, and Antigravity. Install it on macOS or Linux with the
 install script, not with Homebrew. The `vapor` formula here is out of date and
 installs only `vapor` and `vapord`, without Trail or the plugin host. If you have
-it, run
-`brew uninstall vapor` first.
+it, run `brew uninstall vaportown/tap/vapor` first.
 
 <!-- watch[vapor.install] -->
 ```sh
