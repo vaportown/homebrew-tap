@@ -31,20 +31,20 @@
   },
   "trail.sharing": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Matched Vapor 0.7.27's bundled Trail to the signed 0.6.7 bytes. Revision 5 began with Trail 0.3.0 and Vapor 0.7.8. On synthetic sources the 0.1.3 and 0.2.1 readers refused the revision 5 cursor, even with --rebuild. Both accepted another source. A separate --db kept the revision 4 cursor. Both releases pages reached the sharing passages.",
-    "fingerprint": "f60e4c8eb78d6e8e743cbcc074be9b92eb238a7774d35f570db4c96babd54d7b"
+    "date": "2026-12-23",
+    "evidence": "The tap still pins Trail 0.2.1, and Vapor 0.7.85 bundles Trail 0.6.17. With an empty home and two made-up Codex sources, 0.6.17 indexed the first one, and 0.2.1 then refused it, also with --rebuild ('A newer Trail parser created this source cursor'). 0.2.1 took the second source. With --db before the command, each version indexed the first source into its own database, and baseline ran.",
+    "fingerprint": "90d62e062dd70cab0edcd313fbe33e672b788b8234886e16d3c8d39d02a3160f"
   },
   "vapor.install": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "The three platform branches at ac13fe3 install vapor and vapord only. At 2976ead the installer also checks the Trail and plugin host siblings. On a Mac with 0.7.27 (9cbb130), a two-file copy and a pair of symlinks each failed to find Trail. The complete archive reported 0.6.7. Linking the companion beside the CLI also worked. The Vapor release lookup found this advice.",
-    "fingerprint": "dff7bf863c60bae88a1403876283ebbe1f363a34580b07fff6b9a17ba5172459"
+    "date": "2026-12-23",
+    "evidence": "The three platform branches install vapor and vapord only. All three 0.7.85 archives match the catalog's digests and their build attestations, and also hold vapor-plugin-host and vapor-trail-0.6.17. The release's scripts/install.sh (da094ad1f) installs those two as well. On a Mac with an empty home, a two-file copy reported 0.7.85 for both programs, and vapor trail stopped with 'missing vapor-trail-0.6.17 beside the executable'. In the complete folder vapor trail status ran.",
+    "fingerprint": "852d307a6c38657489b1997070cba11b40c20369bcc612bcadcb0948547d725b"
   },
   "vapor.license": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Read LICENSE and Cargo.toml at the catalog commit 2976ead. Both identify FSL-1.1-MIT. The generator and formula match the Homebrew identifier. The Vapor releases page found this passage. The formula, generator, and catalog are unchanged from ac13fe3.",
-    "fingerprint": "a83c4c451a44411322ba2206f43e0d5a3a0f9f6fd2fbcc4138baef1f3fc325f9"
+    "date": "2026-12-23",
+    "evidence": "Read LICENSE and the workspace license in Cargo.toml at v0.7.85. Both identify FSL-1.1-MIT, and so do the generator and the rendered formula.",
+    "fingerprint": "555aa0fb71dede054f280a9d7ad71f2aa73094cf43789ec3d041a4a061b38067"
   }
 }
