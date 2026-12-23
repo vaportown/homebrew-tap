@@ -5,8 +5,8 @@
 class Vapor < Formula
   desc "Pool coding agent subscriptions and rotate sessions in the same terminal pane"
   homepage "https://vapor.town/harness"
-  url "https://github.com/vaportown/vapor/releases/download/v0.7.7/vapor-v0.7.7-aarch64-apple-darwin.tar.gz"
-  sha256 "60f383ca0f4b57710d53aac253cdfaa72f8a8564de6bfb5f8ae3aa88254cebe9"
+  url "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-aarch64-apple-darwin.tar.gz"
+  sha256 "b507d36fcb25f16af50af14c10b9fcd59ce6213b352f13cb6361feee9fca1b48"
   license "FSL-1.1-MIT"
 
   on_macos do
@@ -15,12 +15,12 @@ class Vapor < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/vapor/releases/download/v0.7.7/vapor-v0.7.7-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "02b7e27f5b8fd4cbe521bef21ca8f1dc1987c73f30bd6d3f3bd5380d2f082b1e"
+      url "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "9673b421590b77d15c131d9c34aec210303d790c2532efcf396546f698981a16"
     end
     on_arm do
-      url "https://github.com/vaportown/vapor/releases/download/v0.7.7/vapor-v0.7.7-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "b41105b11035b9dd32c3885fd8e24e678f9de961647413d67764493d5e5e3efb"
+      url "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "ecd54c664f4bd66b7d149c23dc1d9d07f16c06c40faa5c39d447529226b83eda"
     end
   end
 
