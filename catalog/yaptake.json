@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "product": "yaptake",
-  "version": "0.2.0",
-  "build": "443",
-  "url": "https://vaporcut.com/downloads/7655e3a5db8887d31d6e0e71234739752c2c2becac1cd902349f668b3f885832/VaporCut-0.2.0.zip",
-  "sha256": "7655e3a5db8887d31d6e0e71234739752c2c2becac1cd902349f668b3f885832",
-  "length": 39003488,
+  "version": "0.3.0",
+  "build": "446",
+  "url": "https://vaporcut.com/downloads/740fedbf4e0dfd546532f7379134c157e897d575fdef9d4d6898c64a9a4f6734/VaporCut-0.3.0.zip",
+  "sha256": "740fedbf4e0dfd546532f7379134c157e897d575fdef9d4d6898c64a9a4f6734",
+  "length": 46812583,
   "architecture": "arm64",
   "minimumMacOS": "26.0",
-  "edSignature": "962IKW/Vrs+97iktrzhRjRRzhJRBFJW8qk1+MLAmwOmJLopYwNx+FPTs/a1WJD5Qpg2px00my1uKsG/l9qX8Aw=="
+  "edSignature": "2faWZOGabllnqiUw/twyChfgNJ7VRI2qJijs222WW77TJUUWYdlnTpQGRZ4tGGpR6BQbZJ4u0Limg5d9k+SzCw=="
 }
