@@ -1553,6 +1553,39 @@
           "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.2.0-443-7655e3a5db8887d31d6e0e71234739752c2c2becac1cd902349f668b3f885832/VaporCut-0.2.0.zip"
         }
       ]
+    },
+    {
+      "version": "0.2.1",
+      "build": "445",
+      "sha256": "c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09",
+      "tag": "yaptake-0.2.1-445-c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09",
+      "releaseID": 496112786,
+      "files": [
+        {
+          "path": "downloads/c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09/VaporCut-0.2.1.manifest.json",
+          "sha256": "d8c9fb50fc49c0cbe2bf60b476cdb2b06249aa25a51aadd6008116a819f1a66e",
+          "length": 17868,
+          "sha1": "ec26f786a8688e7e1a55aab4a30026eb44a09432",
+          "assetID": 934510841,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.2.1-445-c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09/VaporCut-0.2.1.manifest.json"
+        },
+        {
+          "path": "downloads/c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09/VaporCut-0.2.1.sha256",
+          "sha256": "a378c1e2ee45777aec6a98634ea30905f85f760a234b79247cb38afb458fd46f",
+          "length": 85,
+          "sha1": "36fafc2b9c14f83935faee735280b64775d9d36f",
+          "assetID": 934510974,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.2.1-445-c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09/VaporCut-0.2.1.sha256"
+        },
+        {
+          "path": "downloads/c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09/VaporCut-0.2.1.zip",
+          "sha256": "c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09",
+          "length": 39503947,
+          "sha1": "b406e55fe14c4dbe25ea6cefba5af156c49b1da3",
+          "assetID": 934511168,
+          "url": "https://github.com/vaportown/homebrew-tap/releases/download/yaptake-0.2.1-445-c6514922c9976597b598b482396ce77b28cb8565f84ee4e7f4cc43e2a7867f09/VaporCut-0.2.1.zip"
+        }
+      ]
     }
   ]
 }
