@@ -108,7 +108,7 @@ jobs:
           cumulus references https://github.com/vaportown/cumulus/releases --summary --json |
             jq -e 'map(select(.occurrenceCount > 0) | .id) as $ids | (["cumulus.demo", "cumulus.install", "cumulus.release", "review.check"] - $ids) == []'
           cumulus references https://github.com/vaportown/vapor/releases --summary --json |
-            jq -e 'map(select(.occurrenceCount > 0) | .id) as $ids | (["trail.sharing", "vapor.install", "vapor.license"] - $ids) == []'
+            jq -e 'map(select(.occurrenceCount > 0) | .id) as $ids | (["field.install", "trail.sharing", "vapor.install", "vapor.license"] - $ids) == []'
           cumulus references https://github.com/vaportown/vapor-trail/releases --summary --json |
             jq -e 'map(select(.occurrenceCount > 0) | .id) as $ids | (["trail.install", "trail.sharing"] - $ids) == []'
       - name: Install Ruby for formula syntax checks
@@ -122,6 +122,7 @@ jobs:
           node --check tools/brew-formula.mjs
           node --check tools/vapor-casks.mjs
           node --check tools/vapor-formula.mjs
+          node --check tools/vapor-field-formula.mjs
           node --check tools/vapor-trail-formula.mjs
           node --check tools/cumulus-formula.mjs
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -141,6 +142,7 @@ jobs:
           fi
           node tools/vapor-casks.mjs --check
           node tools/vapor-formula.mjs --check
+          node tools/vapor-field-formula.mjs --check
           node tools/vapor-trail-formula.mjs --check
           node tools/cumulus-formula.mjs --check
           bash -n tools/check-yaptake-install
@@ -150,6 +152,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node tools/cumulus-formula.mjs --verify
+      - name: Match the Field formula to the signed release
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-field')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/vapor-field-formula.mjs --verify
       - name: Formula matches the generator output
         # Fetches release sidecars, so only run it when the formula side changed.
         if: needs.changes.outputs.formula == 'true'
@@ -253,8 +260,8 @@ jobs:
           # Newer Homebrew versions end this sentence with a period.
           grep -Eq 'hraness/tap/vhalla has been disabled because it is deprecated upstream[.!]' <<< "$output"
           test ! -d "$(brew --cellar)/vhalla"
-      - name: Install, test, and uninstall Cumulus by its public tap name
-        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus')
+      - name: Link the public tap for the formulae under test
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus') || contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-field')
         run: |
           tap="$(brew --repository)/Library/Taps/vaportown/homebrew-tap"
           # setup-homebrew links the Linux checkout. macOS needs the link here.
@@ -263,6 +270,9 @@ jobs:
             ln -s "$GITHUB_WORKSPACE" "$tap"
           fi
           test "$tap" -ef "$GITHUB_WORKSPACE"
+      - name: Install, test, and uninstall Cumulus by its public tap name
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus')
+        run: |
           if brew command trust >/dev/null 2>&1; then
             brew trust --formula vaportown/tap/cumulus
           fi
@@ -274,6 +284,19 @@ jobs:
           cumulus demo --json | jq -e '.[0].status == "review" and (.[0].occurrences | length == 2)'
           brew uninstall vaportown/tap/cumulus
           test ! -d "$(brew --cellar)/cumulus"
+      - name: Install, test, and uninstall Vapor Field by its public tap name
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-field')
+        run: |
+          if brew command trust >/dev/null 2>&1; then
+            brew trust --formula vaportown/tap/vapor-field
+          fi
+          brew audit --strict --formula vaportown/tap/vapor-field
+          test ! -d "$(brew --cellar)/vapor-field"
+          brew install vaportown/tap/vapor-field
+          brew test vaportown/tap/vapor-field
+          test "$(vapor-field --version)" = "vapor-field $(jq -r .version catalog/vapor-field.json)"
+          brew uninstall vaportown/tap/vapor-field
+          test ! -d "$(brew --cellar)/vapor-field"
 
   cask:
     name: Yaptake cask

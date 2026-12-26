@@ -1,6 +1,27 @@
 {
   "version": 1,
   "cases": {
+    "field.archive": {
+      "path": "Formula/vapor-field.rb",
+      "before": "bin.install \"vapor-field\"",
+      "after": "bin.install \"vapor\"",
+      "expect": ["field.install"],
+      "expectBroken": []
+    },
+    "field.command": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "vapor-field --version",
+      "after": "vapor-field --help",
+      "expect": ["field.install"]
+    },
+    "field.control": {
+      "path": "Formula/vapor-field.rb",
+      "before": "Generated from",
+      "after": "Built from",
+      "expect": [],
+      "expectBroken": []
+    },
     "cumulus.pin": {
       "path": "catalog/cumulus.json",
       "before": "\"version\": \"",

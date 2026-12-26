@@ -17,11 +17,17 @@
     "evidence": "node tools/cumulus-formula.mjs --refresh v0.18.2 took the tag and digests from the immutable signed release at 6d510c4e, and --verify passed for the catalog and formula. The three formula digests match the release SHA256SUMS. The six formula tests passed, including a mutable release, wrong identity, missing or ambiguous asset, rollback, and digest drift.",
     "fingerprint": "3985391ed73d106eb67a002d85d2bc622cc8c6c6d0cd75639ec967c3cd48a234"
   },
+  "field.install": {
+    "assessment": "supported",
+    "date": "2026-12-26",
+    "evidence": "Verified signed immutable release v0.8.10 at 91b38bed7 via gh release verify and node tools/vapor-field-formula.mjs --verify, matching all three standalone archive URLs and SHA-256 digests in catalog/vapor-field.json and Formula/vapor-field.rb. Passed brew style, 3 formula generator tests, and live reservation lookup in a temporary project with both standalone vapor-field 0.8.10 and daemon-backed vapor field 0.8.10.",
+    "fingerprint": "3039cd037e80d133d49930ad88e3e9d9c70be4e58880afe429bd6368c1ac79c5"
+  },
   "review.check": {
     "assessment": "supported",
-    "date": "2026-12-22",
-    "evidence": "CI now uses action 398ed9b9, whose manifest pins the signed 0.18.2 binary at 6d510c4e. That binary passed all 89 cases. The three release lookups from CI found every expected claim: four for Cumulus, three for Vapor, and two for Trail. In a copy with every decision current, removing the cumulus.demo review reported first review due, and changing the refresh instruction reopened cumulus.release. Both made the strict check exit 1. The references and check help printed, and the Cumulus release lookup run with only cumulus.json reported every passage as unscanned.",
-    "fingerprint": "178f9d7b99839b67d1800ef91f171cda137c178901bdae50642f70601a7b73d7"
+    "date": "2026-12-26",
+    "evidence": "CI pins vaportown/cumulus action 398ed9b9 (v0.18.2). All 92 edit cases passed. The three release lookups found four claims for Cumulus, four for Vapor (including field.install), and two for Trail; --registry-only reported unscanned passages. In a temporary copy, removing one review and editing a watched passage each made cumulus check --require-reviews --selectors exit 1.",
+    "fingerprint": "85a34589fef1d9273df12a11eb5d966a98437ecccc81a291ba767548e7989aa9"
   },
   "trail.install": {
     "assessment": "supported",
@@ -32,19 +38,19 @@
   "trail.sharing": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "The v0.8.7 archive bundles Trail 0.6.17. After this reader indexed a synthetic Codex source in a temporary home, standalone Trail 0.2.1 refused the same source with and without --rebuild, and indexed another. Each reader indexed the original source with a separate --db path. The standalone baseline passed.",
-    "fingerprint": "46454fa9dcea6272eb237e60d48e75a3a42216b3c7d58ac18ebb4300b1026125"
+    "evidence": "The v0.8.10 release bundles vapor-trail-0.6.17. After this reader indexed a synthetic Codex source in a temporary home, standalone Trail 0.2.1 refused that source with and without --rebuild and indexed a second source. Both readers indexed the original source with separate --db paths, and standalone baseline passed.",
+    "fingerprint": "d4d05706372eb80e912819bd817d4797cc53f0d65c3ccd28905680c2dce5820b"
   },
   "vapor.install": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "Verified v0.8.7 at 3e5470eb, the detached manifest signature, and all three formula archive attestations, sizes, and digests. Each contains vapor, vapord, the compatibility plugin host, and vapor-trail-0.6.17. The two-file Mac fixture reported 0.8.7 for both programs and a missing companion for vapor trail. Compared the formula with scripts/install.sh, crates/vapor-providers/src/trail.rs, and the plugin host source.",
-    "fingerprint": "80bf084a67620eeae83bf25f99bab7a08d1dbc44b84884dcd3e2cf7321d9fcec"
+    "evidence": "Verified v0.8.10 at 91b38bed7, the signed release manifest, and all three formula archive digests and sizes. Each archive contains vapor, vapord, vapor-plugin-host, and vapor-trail-0.6.17. The two-file Mac fixture reported 0.8.10 for both vapor and vapord and reported the missing vapor-trail-0.6.17 companion for vapor trail. Passed brew style and generator checks.",
+    "fingerprint": "5e0f675a8d49e41313c15c9ed63994a1bfd50f719b3cd6fa99141ff122e9bdb7"
   },
   "vapor.license": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "Vapor v0.8.7 at 3e5470eb lists FSL-1.1-MIT in LICENSE and Cargo.toml. Each archive carries that license. The formula generator, rendered formula, and Homebrew SPDX list use the same identifier.",
-    "fingerprint": "085d886ee5c2f35f7acfc6e959b4c1f7511329c9d196312d0f1a568f23195a1c"
+    "evidence": "Vapor v0.8.10 at 91b38bed7 declares FSL-1.1-MIT in Cargo.toml and LICENSE. Each release archive includes LICENSE, and tools/vapor-formula.mjs and Formula/vapor.rb declare FSL-1.1-MIT.",
+    "fingerprint": "17e42aaa5b3b6192a1437045405f04e28673fcf7c3366b356a3bdd3338ce4f41"
   }
 }
