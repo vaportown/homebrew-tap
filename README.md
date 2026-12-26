@@ -10,10 +10,8 @@ For Vapor in Rex, install the [Vapor CLI](#vapor-cli). Before upgrading
 from 0.7, [export any data you want from the Mac app](https://vapor.town/docs/mac-app).
 Install [Vapor Browser](#vapor-browser) separately if you use its sign-ins.
 
-If an app is already in your Applications folder from its website,
-`brew install --cask` stops rather than replace it. Add `--adopt` to keep that
-copy and let Homebrew manage it, for example
-`brew install --cask --adopt vaportown/tap/vapor-app`.
+If an app is in your Applications folder, `brew install --cask` stops.
+Add `--adopt` only if that copy is identical to the one in the cask.
 
 ## Vapor for Mac
 
@@ -44,7 +42,7 @@ vapor-browser --version
 <!-- claim[vapor.install] -->
 Run coding agents in Rex with the [Vapor CLI](https://vapor.town/).
 This formula installs `vapor` and `vapord` on Apple silicon Macs and Linux
-(`x86_64` GNU and `arm64` musl builds). For `vapor trail` or the plugin host,
+(`x86_64` GNU and `arm64` musl builds). For `vapor trail`,
 use the [complete Vapor release](https://vapor.town/#install).
 
 <!-- watch[vapor.install] -->

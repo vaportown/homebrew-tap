@@ -38,8 +38,8 @@
   "vapor.install": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "The 0.8.5 release and all three catalog archives matched GitHub attestations and their SHA-256 digests. Each contains vapor, vapord, vapor-plugin-host, and vapor-trail-0.6.17. The formula installs the first two. A two-file Mac install reported 0.8.5 for both and vapor trail reported the missing companion. Compared with scripts/install.sh and vapor-providers/src/trail.rs at 9ccccc17.",
-    "fingerprint": "321ab3a05b65ed8a8a3d56fc5f86ef50b545b3d6e6300f72a4d55e00ab6e778f"
+    "evidence": "The 0.8.5 release and all three catalog archives matched GitHub attestations and their SHA-256 digests. Each contains vapor, vapord, vapor-plugin-host, and vapor-trail-0.6.17. The formula installs the first two. A two-file Mac install reported 0.8.5 for both and vapor trail reported the missing companion. Compared with scripts/install.sh and vapor-providers/src/trail.rs at 9ccccc17. The plugin host is a compatibility stub in 0.8.5.",
+    "fingerprint": "362028fcb6caa4d881c4bd8ff93028c603abe48eb23151040447d32ac2458921"
   },
   "vapor.license": {
     "assessment": "supported",
