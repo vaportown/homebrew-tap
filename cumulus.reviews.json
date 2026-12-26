@@ -31,20 +31,20 @@
   },
   "trail.sharing": {
     "assessment": "supported",
-    "date": "2026-12-23",
-    "evidence": "The tap still pins Trail 0.2.1, and Vapor 0.7.85 bundles Trail 0.6.17. With an empty home and two made-up Codex sources, 0.6.17 indexed the first one, and 0.2.1 then refused it, also with --rebuild ('A newer Trail parser created this source cursor'). 0.2.1 took the second source. With --db before the command, each version indexed the first source into its own database, and baseline ran.",
-    "fingerprint": "90d62e062dd70cab0edcd313fbe33e672b788b8234886e16d3c8d39d02a3160f"
+    "date": "2026-12-26",
+    "evidence": "Vapor 0.8.5 bundles Trail 0.6.17. In a temporary home, after 0.6.17 indexed a synthetic Codex source, standalone Trail 0.2.1 refused that source with and without --rebuild, then indexed a second source. Both indexed the first with --db before sync and separate paths. The standalone baseline succeeded.",
+    "fingerprint": "72fa12fc8b2271b92287becd6cb3dcea0a48c154f91ffaa8f94143d0ff1fe209"
   },
   "vapor.install": {
     "assessment": "supported",
-    "date": "2026-12-23",
-    "evidence": "The three platform branches install vapor and vapord only. All three 0.7.85 archives match the catalog's digests and their build attestations, and also hold vapor-plugin-host and vapor-trail-0.6.17. The release's scripts/install.sh (da094ad1f) installs those two as well. On a Mac with an empty home, a two-file copy reported 0.7.85 for both programs, and vapor trail stopped with 'missing vapor-trail-0.6.17 beside the executable'. In the complete folder vapor trail status ran.",
-    "fingerprint": "852d307a6c38657489b1997070cba11b40c20369bcc612bcadcb0948547d725b"
+    "date": "2026-12-26",
+    "evidence": "The 0.8.5 release and all three catalog archives matched GitHub attestations and their SHA-256 digests. Each contains vapor, vapord, vapor-plugin-host, and vapor-trail-0.6.17. The formula installs the first two. A two-file Mac install reported 0.8.5 for both and vapor trail reported the missing companion. Compared with scripts/install.sh and vapor-providers/src/trail.rs at 9ccccc17. The plugin host is a compatibility stub in 0.8.5.",
+    "fingerprint": "362028fcb6caa4d881c4bd8ff93028c603abe48eb23151040447d32ac2458921"
   },
   "vapor.license": {
     "assessment": "supported",
-    "date": "2026-12-23",
-    "evidence": "Read LICENSE and the workspace license in Cargo.toml at v0.7.85. Both identify FSL-1.1-MIT, and so do the generator and the rendered formula.",
-    "fingerprint": "555aa0fb71dede054f280a9d7ad71f2aa73094cf43789ec3d041a4a061b38067"
+    "date": "2026-12-26",
+    "evidence": "Vapor v0.8.5 at 9ccccc17 lists FSL-1.1-MIT in LICENSE and the Cargo workspace. The formula generator, generated formula, and Homebrew SPDX list agree.",
+    "fingerprint": "4504fda507eabc5b19e0766587fe71319a57694fb29fb2b5a15c71a5468d8c0e"
   }
 }

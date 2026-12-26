@@ -3,10 +3,10 @@
 # Binary distribution of vapor and vapord from vaportown/vapor GitHub releases.
 # Regenerate with: node tools/vapor-formula.mjs --refresh
 class Vapor < Formula
-  desc "Pool coding agent subscriptions and rotate sessions in the same terminal pane"
-  homepage "https://vapor.town/harness"
-  url "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-aarch64-apple-darwin.tar.gz"
-  sha256 "b507d36fcb25f16af50af14c10b9fcd59ce6213b352f13cb6361feee9fca1b48"
+  desc "Run coding agents in Rex and see which sessions need you"
+  homepage "https://vapor.town/"
+  url "https://github.com/vaportown/vapor/releases/download/v0.8.5/vapor-v0.8.5-aarch64-apple-darwin.tar.gz"
+  sha256 "a511091241a31306c54a039505b2d5494ac33e111dbe4023c0120495a3e7436a"
   license "FSL-1.1-MIT"
 
   on_macos do
@@ -15,12 +15,12 @@ class Vapor < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "9673b421590b77d15c131d9c34aec210303d790c2532efcf396546f698981a16"
+      url "https://github.com/vaportown/vapor/releases/download/v0.8.5/vapor-v0.8.5-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "2c9ae39281f88df3423b3fb86d08eedca2b381d897be27f1e9f52678bc2a9a85"
     end
     on_arm do
-      url "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "ecd54c664f4bd66b7d149c23dc1d9d07f16c06c40faa5c39d447529226b83eda"
+      url "https://github.com/vaportown/vapor/releases/download/v0.8.5/vapor-v0.8.5-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "237131e19b7d35d01620a26c51e0ecd46d792c37e20a72cda6b0363e3c7211f0"
     end
   end
 

@@ -6,40 +6,31 @@ This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
 ([Vapor CLI](#vapor-cli), [Vapor Trail](#vapor-trail), and [Cumulus](#cumulus)).
 You need [Homebrew](https://brew.sh).
 
-Prefer direct downloads or cross-platform install instructions? Get
-[Vapor for Mac](https://vapor.town/download) (`vapor-mac` / `vapor-app`),
-[Vapor Browser](https://vapor.town/download) (`vapor-browser`),
-[Vapor CLI](https://vapor.town/download) (`vapor`), and
-[Vapor Trail](https://vapor.town/download) (`vapor-trail`) at
-**[vapor.town/download](https://vapor.town/download)**.
+For Vapor in Rex, install the [Vapor CLI](#vapor-cli). Before upgrading
+from 0.7, [export any data you want from the Mac app](https://vapor.town/docs/mac-app).
+Install [Vapor Browser](#vapor-browser) separately if you use its sign-ins.
 
-If an app is already in your Applications folder from its website,
-`brew install --cask` stops rather than replace it. Add `--adopt` to keep that
-copy and let Homebrew manage it, for example
-`brew install --cask --adopt vaportown/tap/vapor-app`.
+If an app is in your Applications folder, `brew install --cask` stops.
+Add `--adopt` only if that copy is identical to the one in the cask.
 
 ## Vapor for Mac
 
-Install [Vapor for Mac](https://vapor.town/app), a native Apple silicon macOS app
-for dispatching Claude Code, Codex, and Antigravity sessions from the menu bar,
-running fuel-budgeted [Missions](https://vapor.town/docs/missions), and answering
-[Vapor Forum](https://vapor.town/forum) questions. Requires an Apple silicon Mac
-with macOS 14 or later.
+This cask installs the [legacy Mac app for Vapor 0.7](https://vapor.town/docs/mac-app).
+It requires an Apple silicon Mac with macOS 14 or later.
 
 ```sh
 brew install --cask vaportown/tap/vapor-app
 open -a Vapor
 ```
 
-Uninstalling removes `/Applications/Vapor.app` and leaves your session state,
-subscription profiles, and settings intact.
+Before uninstalling, [check whether the Browser command uses this app](https://vapor.town/docs/mac-app).
+Removing the app also removes its copy of Vapor Browser.
 
 ## Vapor Browser
 
-Install [Vapor Browser](https://vapor.town/browser), a 7.3 MB native macOS
-WebKit browser daemon that shares isolated signed-in profiles across concurrent
-coding agents and opens 120 Hz human 2FA handoff windows. Links the
-`vapor-browser` command automatically.
+Give coding agents a browser profile on your Mac. Tabs in one profile
+share sign-ins. [Vapor Browser](https://vapor.town/browser) opens a window
+when a site needs you. The cask links the `vapor-browser` command.
 
 ```sh
 brew install --cask vaportown/tap/vapor-browser
@@ -49,10 +40,10 @@ vapor-browser --version
 ## Vapor CLI
 
 <!-- claim[vapor.install] -->
-Pool your subscriptions with the [Vapor CLI](https://vapor.town/harness).
+Run coding agents in Rex with the [Vapor CLI](https://vapor.town/).
 This formula installs `vapor` and `vapord` on Apple silicon Macs and Linux
-(`x86_64` GNU and `arm64` musl builds). For `vapor trail` or the plugin host,
-use the [complete Vapor release](https://vapor.town/download).
+(`x86_64` GNU and `arm64` musl builds). For `vapor trail`,
+use the [complete Vapor release](https://vapor.town/#install).
 
 <!-- watch[vapor.install] -->
 ```sh

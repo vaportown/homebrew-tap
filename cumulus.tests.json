@@ -431,8 +431,8 @@
     "copy.vapor": {
       "kind": "document",
       "path": "README.md",
-      "before": "or the plugin host",
-      "after": "or the browser",
+      "before": "For `vapor trail`,",
+      "after": "For `vapor trail` or the plugin host,",
       "expect": ["vapor.install"]
     },
     "copy.vapor-command": {

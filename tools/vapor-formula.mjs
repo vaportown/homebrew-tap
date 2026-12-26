@@ -66,8 +66,8 @@ export function renderVaporFormula(record) {
 # Binary distribution of vapor and vapord from vaportown/vapor GitHub releases.
 # Regenerate with: node tools/vapor-formula.mjs --refresh
 class Vapor < Formula
-  desc "Pool coding agent subscriptions and rotate sessions in the same terminal pane"
-  homepage "https://vapor.town/harness"
+  desc "Run coding agents in Rex and see which sessions need you"
+  homepage "https://vapor.town/"
   url "${mac.url}"
   sha256 "${mac.sha256}"
   license "FSL-1.1-MIT"
