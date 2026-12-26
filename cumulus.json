@@ -52,6 +52,20 @@
       "terms": ["gh release verify", "cumulus-formula.mjs"],
       "review": "Compare the release statement with the catalog and the rendered formula. Test a mismatched repository, tag, and digest. Check the refresh arguments, verification call, and CI trigger."
     },
+    "field.install": {
+      "maxAgeDays": 365,
+      "statement": "The standalone Vapor Field formula installs vapor-field from a signed Vapor release on Apple silicon Macs and Linux x86_64 and arm64. It can look up a reservation without the daemon. A Vapor session uses vapor field.",
+      "sources": [
+        {"path": "catalog/vapor-field.json", "pointer": "/product", "equals": "vapor-field"},
+        {"path": "catalog/vapor-field.json", "pointer": "/version", "url": "https://github.com/vaportown/vapor/releases"},
+        {"path": "catalog/vapor-field.json", "pointer": "/targets"},
+        {"path": "Formula/vapor-field.rb", "range": {"start": "class VaporField < Formula", "end": "assert_equal [\"local:ada\"], rows.map { |row| row.fetch(\"session\") }"}},
+        {"path": "tools/vapor-field-formula.mjs", "range": {"start": "const repo = \"vaportown/vapor\";", "end": "return next;"}},
+        {"path": "tools/vapor-field-formula.mjs", "range": {"start": "function github(...args) {", "end": "assert.equal(await readFile(formula, \"utf8\"), renderFormula(current));"}}
+      ],
+      "terms": ["vapor-field", "vapor field find"],
+      "review": "Verify the signed release, the three archive paths, and the installed commands. Try looking up a reservation in a temporary project with the standalone executable and the matching Vapor CLI."
+    },
     "vapor.install": {
       "maxAgeDays": 365,
       "statement": "On Apple silicon Macs and Linux x86_64 GNU and arm64 musl, the Vapor formula installs vapor and vapord only. The complete release includes the versioned Trail companion and plugin host.",

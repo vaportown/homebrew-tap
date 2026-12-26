@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "product": "vapor-field",
+  "version": "0.8.10",
+  "tagObject": "91b38bed734c9d97fc3473a23007ce481461ddea",
+  "targets": {
+    "aarch64-apple-darwin": {
+      "sha256": "f58b13ca718a4949907b3e250c1da669fb742127bd08f2d855961428eea76140",
+      "url": "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-field-v0.8.10-aarch64-apple-darwin.tar.gz"
+    },
+    "x86_64-unknown-linux-musl": {
+      "sha256": "1a570ed32a2e319b84e0872c5158df3521c9919d3d81f7c8210a3c2cbe2bf7e2",
+      "url": "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-field-v0.8.10-x86_64-unknown-linux-musl.tar.gz"
+    },
+    "aarch64-unknown-linux-musl": {
+      "sha256": "4b3040966b80616ad260d4af46b4a74a0cfb417e7483d8473928025d5bf49cf2",
+      "url": "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-field-v0.8.10-aarch64-unknown-linux-musl.tar.gz"
+    }
+  }
+}

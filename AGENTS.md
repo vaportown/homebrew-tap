@@ -23,6 +23,12 @@ The Vapor casks (`Casks/vapor-app.rb` and `Casks/vapor-browser.rb`) and the
 signed `vaportown/*` GitHub releases. Edit the generators and `catalog/*.json`
 records, never the checksums directly.
 
+<!-- watch[field.install] -->
+For standalone Field, use `node tools/vapor-field-formula.mjs --refresh TAG`
+where `TAG` names a stable [Vapor release](https://github.com/vaportown/vapor/releases).
+Run `node tools/vapor-field-formula.mjs --verify` to compare the catalog and
+formula with the signed release.
+
 ## Review installation instructions
 
 <!-- claim[cumulus.release] -->

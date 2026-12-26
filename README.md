@@ -2,8 +2,9 @@
 
 This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
 [Vapor Browser](#vapor-browser), [Yaptake](#yaptake), and
-[Textmock for Mac](#textmock-for-mac)) and three command-line tools
-([Vapor CLI](#vapor-cli), [Vapor Trail](#vapor-trail), and [Cumulus](#cumulus)).
+[Textmock for Mac](#textmock-for-mac)) and four command-line tools
+([Vapor CLI](#vapor-cli), [Vapor Field](#vapor-field), [Vapor Trail](#vapor-trail),
+and [Cumulus](#cumulus)).
 You need [Homebrew](https://brew.sh).
 
 For Vapor in Rex, install the [Vapor CLI](#vapor-cli). Before upgrading
@@ -54,6 +55,24 @@ vapor --version
 <!-- claim[vapor.license] -->
 The Vapor CLI uses the Functional Source License, version 1.1, with MIT as
 the future license (`FSL-1.1-MIT`).
+
+## Vapor Field
+
+<!-- claim[field.install] -->
+Use [Vapor Field](https://vapor.town/field) to see who reserved a file and
+which decision applies. The formula installs `vapor-field` on Apple silicon
+Macs and Linux (`x86_64` and `arm64`). It runs without a Vapor service.
+
+<!-- watch[field.install] -->
+```sh
+brew install vaportown/tap/vapor-field
+vapor-field --version
+vapor-field find --file src/upload.rs
+```
+
+<!-- watch[field.install] -->
+Run the lookup in your project. Inside a Vapor session, use
+`vapor field find --file src/upload.rs` from the Vapor CLI instead.
 
 ## Vapor Trail
 
