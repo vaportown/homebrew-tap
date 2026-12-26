@@ -35,7 +35,7 @@ jobs:
           APP_KEY: ${{ secrets.RELEASE_TAGGER_PRIVATE_KEY }}
         run: |
           test "$APP_ID" = 5164973 && test -n "$APP_KEY" || { echo 'Configure the existing release-tagger App for this selected tap. No workflow-token fallback is permitted.' >&2; exit 78; }
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app
         with:
           app-id: ${{ vars.RELEASE_TAGGER_APP_ID }}
@@ -47,7 +47,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - name: Verify exact App owner, installation and one-tap token
