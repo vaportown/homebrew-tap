@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "product": "vapor-browser",
-  "version": "0.7.1",
-  "build": "15",
-  "sha256": "eb4ba669d201aa8bb1c930c5ef63c2e571a8a0c820a0158022e1f641e0301761",
-  "url": "https://github.com/vaportown/vapor-browser/releases/download/v0.7.1/VaporBrowser-0.7.1-macos.zip"
+  "version": "0.13.31",
+  "build": "91",
+  "sha256": "b2dac4f81af7599ba28385c59e59047b4c00be11c5ead3f309a8fe79533c4bde",
+  "url": "https://github.com/vaportown/vapor-browser/releases/download/v0.13.31/VaporBrowser-0.13.31-macos.zip"
 }

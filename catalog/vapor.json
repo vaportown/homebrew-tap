@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "product": "vapor",
-  "version": "0.7.85",
+  "version": "0.8.5",
   "targets": {
     "aarch64-apple-darwin": {
-      "sha256": "b507d36fcb25f16af50af14c10b9fcd59ce6213b352f13cb6361feee9fca1b48",
-      "url": "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-aarch64-apple-darwin.tar.gz"
+      "sha256": "a511091241a31306c54a039505b2d5494ac33e111dbe4023c0120495a3e7436a",
+      "url": "https://github.com/vaportown/vapor/releases/download/v0.8.5/vapor-v0.8.5-aarch64-apple-darwin.tar.gz"
     },
     "x86_64-unknown-linux-gnu": {
-      "sha256": "9673b421590b77d15c131d9c34aec210303d790c2532efcf396546f698981a16",
-      "url": "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-x86_64-unknown-linux-gnu.tar.gz"
+      "sha256": "2c9ae39281f88df3423b3fb86d08eedca2b381d897be27f1e9f52678bc2a9a85",
+      "url": "https://github.com/vaportown/vapor/releases/download/v0.8.5/vapor-v0.8.5-x86_64-unknown-linux-gnu.tar.gz"
     },
     "aarch64-unknown-linux-musl": {
-      "sha256": "ecd54c664f4bd66b7d149c23dc1d9d07f16c06c40faa5c39d447529226b83eda",
-      "url": "https://github.com/vaportown/vapor/releases/download/v0.7.85/vapor-v0.7.85-aarch64-unknown-linux-musl.tar.gz"
+      "sha256": "237131e19b7d35d01620a26c51e0ecd46d792c37e20a72cda6b0363e3c7211f0",
+      "url": "https://github.com/vaportown/vapor/releases/download/v0.8.5/vapor-v0.8.5-aarch64-unknown-linux-musl.tar.gz"
     }
   }
 }
