@@ -32,19 +32,19 @@
   "trail.sharing": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "Vapor 0.8.5 bundles Trail 0.6.17. In a temporary home, after 0.6.17 indexed a synthetic Codex source, standalone Trail 0.2.1 refused that source with and without --rebuild, then indexed a second source. Both indexed the first with --db before sync and separate paths. The standalone baseline succeeded.",
-    "fingerprint": "72fa12fc8b2271b92287becd6cb3dcea0a48c154f91ffaa8f94143d0ff1fe209"
+    "evidence": "The v0.8.7 archive bundles Trail 0.6.17. After this reader indexed a synthetic Codex source in a temporary home, standalone Trail 0.2.1 refused the same source with and without --rebuild, and indexed another. Each reader indexed the original source with a separate --db path. The standalone baseline passed.",
+    "fingerprint": "46454fa9dcea6272eb237e60d48e75a3a42216b3c7d58ac18ebb4300b1026125"
   },
   "vapor.install": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "The 0.8.5 release and all three catalog archives matched GitHub attestations and their SHA-256 digests. Each contains vapor, vapord, vapor-plugin-host, and vapor-trail-0.6.17. The formula installs the first two. A two-file Mac install reported 0.8.5 for both and vapor trail reported the missing companion. Compared with scripts/install.sh and vapor-providers/src/trail.rs at 9ccccc17. The plugin host is a compatibility stub in 0.8.5.",
-    "fingerprint": "362028fcb6caa4d881c4bd8ff93028c603abe48eb23151040447d32ac2458921"
+    "evidence": "Verified v0.8.7 at 3e5470eb, the detached manifest signature, and all three formula archive attestations, sizes, and digests. Each contains vapor, vapord, the compatibility plugin host, and vapor-trail-0.6.17. The two-file Mac fixture reported 0.8.7 for both programs and a missing companion for vapor trail. Compared the formula with scripts/install.sh, crates/vapor-providers/src/trail.rs, and the plugin host source.",
+    "fingerprint": "80bf084a67620eeae83bf25f99bab7a08d1dbc44b84884dcd3e2cf7321d9fcec"
   },
   "vapor.license": {
     "assessment": "supported",
     "date": "2026-12-26",
-    "evidence": "Vapor v0.8.5 at 9ccccc17 lists FSL-1.1-MIT in LICENSE and the Cargo workspace. The formula generator, generated formula, and Homebrew SPDX list agree.",
-    "fingerprint": "4504fda507eabc5b19e0766587fe71319a57694fb29fb2b5a15c71a5468d8c0e"
+    "evidence": "Vapor v0.8.7 at 3e5470eb lists FSL-1.1-MIT in LICENSE and Cargo.toml. Each archive carries that license. The formula generator, rendered formula, and Homebrew SPDX list use the same identifier.",
+    "fingerprint": "085d886ee5c2f35f7acfc6e959b4c1f7511329c9d196312d0f1a568f23195a1c"
   }
 }
