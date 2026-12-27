@@ -23,6 +23,12 @@
     "evidence": "Verified signed immutable release v0.8.13 at 351c96ef3 via gh release verify and node tools/vapor-field-formula.mjs --verify, matching all three standalone archive URLs and SHA-256 digests in catalog/vapor-field.json and Formula/vapor-field.rb. Passed 26 tap tests, standalone vapor-field 0.8.13 reservation lookup (local:ada on src/upload.rs), and scripts/field-lab/check_replay.py across both published vapor-field 0.8.13 and daemon-backed vapor 0.8.13.",
     "fingerprint": "0c83e0d5cb77262b86bcb84347944b68e175b25cd24ffae0812850e1772956ca"
   },
+  "grid.install": {
+    "assessment": "supported",
+    "date": "2026-12-27",
+    "evidence": "Matched the four installed files to vaportown/vapor-grid 159e59d after verifying the archive SHA-256. Ran the Homebrew install and test blocks under a temporary prefix on Apple silicon with Python 3.15. Vapor 0.8.13 and the standalone command printed identical hosts. Two local echo jobs ran with synthetic idle readings. A busy queue timed out with exit 75 and left no jobs.",
+    "fingerprint": "273b93948f0e47a18fb98f1524f7af6dbc0a0c03700938a4b6c1b6ea867f03fd"
+  },
   "review.check": {
     "assessment": "supported",
     "date": "2026-12-26",
