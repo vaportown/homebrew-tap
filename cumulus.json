@@ -118,7 +118,7 @@
     },
     "trail.sharing": {
       "maxAgeDays": 365,
-      "statement": "Standalone Trail and the complete Vapor release use the same default index. A revision 5 cursor prevents an older revision 4 parser from syncing that source. A separate database isolates the test.",
+      "statement": "Standalone Trail and the complete Vapor release use the same default index. Vapor 0.7.77 bundles Trail 0.6.16, the first reader with parser revision 6. Older readers cannot sync a source indexed at revision 6. A separate database isolates the test.",
       "sources": [
         {"path": "catalog/vapor.json", "pointer": "/version", "url": "https://github.com/vaportown/vapor/releases"},
         {"path": "catalog/vapor-trail.json", "pointer": "/version", "url": "https://github.com/vaportown/vapor-trail/releases"},
