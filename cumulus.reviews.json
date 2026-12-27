@@ -26,8 +26,8 @@
   "grid.install": {
     "assessment": "supported",
     "date": "2026-12-27",
-    "evidence": "Verified all four formula checksums against the published Grid v2026.12.27 downloads from CI run 52066733805. Installed the Apple silicon executable into an isolated Homebrew prefix and ran the formula tests for version, hosts, lane, saved check, and jobs. Compared vapor grid hosts with vapor-grid hosts in a fresh home. Both listed the Mac with remote checks off. Linux executables passed native queue and SSH tests on both architectures.",
-    "fingerprint": "3db282e11bf73b1d6d0a8eec10f4f287dea4698adfd6d05fc6e86cdf5179eb7c"
+    "evidence": "The four formula downloads matched SHA256SUMS for Grid v2026.12.27+1 and the binaries from main CI run 52113355875. Its Apple silicon executable passed the version, lane, saved check, and jobs checks in an isolated directory. In a fresh home, vapor grid hosts and vapor-grid hosts returned identical output with remote checks off. Both Linux architectures passed the native queue and loopback tests in CI.",
+    "fingerprint": "9cacf383a95bf8bc2b6922aadc92e7995812bd6a8c70fe4326b2aed2af7dd99c"
   },
   "review.check": {
     "assessment": "supported",
