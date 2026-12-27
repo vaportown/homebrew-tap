@@ -2,8 +2,9 @@
 
 This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
 [Vapor Browser](#vapor-browser), [Yaptake](#yaptake), and
-[Textmock for Mac](#textmock-for-mac)) and four command-line tools
-([Vapor CLI](#vapor-cli), [Vapor Field](#vapor-field), [Vapor Trail](#vapor-trail),
+[Textmock for Mac](#textmock-for-mac)) and five command-line tools
+([Vapor CLI](#vapor-cli), [Vapor Field](#vapor-field), [Vapor Grid](#vapor-grid),
+[Vapor Trail](#vapor-trail),
 and [Cumulus](#cumulus)).
 You need [Homebrew](https://brew.sh).
 
@@ -73,6 +74,23 @@ vapor-field find --file src/upload.rs
 <!-- watch[field.install] -->
 Run the lookup in your project. Inside a Vapor session, use
 `vapor field find --file src/upload.rs` from the Vapor CLI instead.
+
+## Vapor Grid
+
+<!-- claim[grid.install] -->
+Queue builds on an Apple silicon Mac with [Vapor Grid](https://vapor.town/grid).
+Homebrew installs Python and the `vapor-grid` command. If you have Vapor,
+`vapor grid hosts` uses the same command.
+
+<!-- watch[grid.install] -->
+```sh
+brew install vaportown/tap/vapor-grid
+vapor-grid hosts
+```
+
+<!-- watch[grid.install] -->
+A fresh install lists this Mac with remote checks off. To use a second Mac,
+[review the files and choose a trusted host](https://vapor.town/docs/grid#remote).
 
 ## Vapor Trail
 

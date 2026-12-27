@@ -261,7 +261,7 @@ jobs:
           grep -Eq 'hraness/tap/vhalla has been disabled because it is deprecated upstream[.!]' <<< "$output"
           test ! -d "$(brew --cellar)/vhalla"
       - name: Link the public tap for the formulae under test
-        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus') || contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-field')
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus') || contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-field') || contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-grid')
         run: |
           tap="$(brew --repository)/Library/Taps/vaportown/homebrew-tap"
           # setup-homebrew links the Linux checkout. macOS needs the link here.
@@ -284,6 +284,19 @@ jobs:
           cumulus demo --json | jq -e '.[0].status == "review" and (.[0].occurrences | length == 2)'
           brew uninstall vaportown/tap/cumulus
           test ! -d "$(brew --cellar)/cumulus"
+      - name: Install, test, and uninstall Vapor Grid on Apple silicon
+        if: runner.os == 'macOS' && runner.arch == 'ARM64' && contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-grid')
+        run: |
+          if brew command trust >/dev/null 2>&1; then
+            brew trust --formula vaportown/tap/vapor-grid
+          fi
+          brew audit --strict --formula vaportown/tap/vapor-grid
+          test ! -d "$(brew --cellar)/vapor-grid"
+          brew install vaportown/tap/vapor-grid
+          brew test vaportown/tap/vapor-grid
+          vapor-grid hosts
+          brew uninstall vaportown/tap/vapor-grid
+          test ! -d "$(brew --cellar)/vapor-grid"
       - name: Install, test, and uninstall Vapor Field by its public tap name
         if: contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-field')
         run: |

@@ -1,6 +1,27 @@
 {
   "version": 1,
   "cases": {
+    "grid.platform": {
+      "path": "Formula/vapor-grid.rb",
+      "before": "depends_on arch: :arm64",
+      "after": "depends_on arch: :x86_64",
+      "expect": ["grid.install"],
+      "expectBroken": []
+    },
+    "grid.command": {
+      "kind": "document",
+      "path": "README.md",
+      "before": "brew install vaportown/tap/vapor-grid",
+      "after": "brew install vaportown/tap/vapor",
+      "expect": ["grid.install"]
+    },
+    "grid.control": {
+      "path": "Formula/vapor-grid.rb",
+      "before": "frozen_string_literal: true",
+      "after": "frozen_string_literal: false",
+      "expect": [],
+      "expectBroken": []
+    },
     "field.archive": {
       "path": "Formula/vapor-field.rb",
       "before": "bin.install \"vapor-field\"",
