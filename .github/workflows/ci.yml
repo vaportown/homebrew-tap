@@ -284,8 +284,8 @@ jobs:
           cumulus demo --json | jq -e '.[0].status == "review" and (.[0].occurrences | length == 2)'
           brew uninstall vaportown/tap/cumulus
           test ! -d "$(brew --cellar)/cumulus"
-      - name: Install, test, and uninstall Vapor Grid on Apple silicon
-        if: runner.os == 'macOS' && runner.arch == 'ARM64' && contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-grid')
+      - name: Install, test, and uninstall Vapor Grid on macOS and Linux
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'vapor-grid')
         run: |
           if brew command trust >/dev/null 2>&1; then
             brew trust --formula vaportown/tap/vapor-grid

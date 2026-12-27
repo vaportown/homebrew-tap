@@ -3,8 +3,8 @@
   "cases": {
     "grid.platform": {
       "path": "Formula/vapor-grid.rb",
-      "before": "depends_on arch: :arm64",
-      "after": "depends_on arch: :x86_64",
+      "before": "vapor-grid-aarch64-unknown-linux-musl",
+      "after": "vapor-grid-unsupported",
       "expect": ["grid.install"],
       "expectBroken": []
     },
