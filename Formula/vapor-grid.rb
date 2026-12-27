@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 class VaporGrid < Formula
-  desc "Queue builds locally and send eligible checks to a trusted Mac"
+  desc "Queue commands and run named checks on trusted computers"
   homepage "https://vapor.town/grid"
-  url "https://github.com/vaportown/vapor-grid/archive/159e59dbbeab0ac8eb4ffdafd3afce9fd3d176d3.tar.gz"
-  version "20261227"
-  sha256 "5649b2eef99c55d0e0b978551107de5fe8ab5107af1c849fffac503b877edfd6"
+  url "https://github.com/vaportown/vapor-grid/archive/7038b9626833585fbfc393932ed7091a61d798c9.tar.gz"
+  version "20261227.1"
+  sha256 "f8aeec11e20ad480076db921f0a0303f68d51d12fc49b3be97029da5ff90994f"
   license "MIT"
 
   depends_on arch: :arm64
@@ -15,7 +15,7 @@ class VaporGrid < Formula
   def install
     inreplace "grid.py", "/opt/homebrew/bin/python3", "#{formula_opt_bin("python@3.15")}/python3.15"
     # Grid compares the build tool to its own shim before considering a remote job.
-    libexec.install "grid.py", "placement.py", "worker.py", "shim"
+    libexec.install "grid.py", "checks.py", "native.py", "placement.py", "worker.py", "shim"
     bin.install_symlink libexec/"grid.py" => "vapor-grid"
   end
 
@@ -24,7 +24,13 @@ class VaporGrid < Formula
     ENV["VAPOR_GRID_LOAD"] = "0"
     ENV["VAPOR_GRID_SQUEEZE"] = "0"
     assert_match "Remote checks are off.", shell_output("#{bin}/vapor-grid hosts")
-    assert_equal "ready", shell_output("#{bin}/vapor-grid run -- /bin/echo ready").strip
+    assert_match "No saved checks.", shell_output("#{bin}/vapor-grid check")
+    assert_equal "ready", shell_output("#{bin}/vapor-grid run --lane demo -- /bin/echo ready").strip
+    (testpath/".config/vapor-grid").mkpath
+    (testpath/".config/vapor-grid/checks.json").write <<~JSON
+      {"demo":{"cwd":"~","command":["/bin/echo","saved"]}}
+    JSON
+    assert_equal "saved", shell_output("#{bin}/vapor-grid check demo").strip
     assert_match "No running or waiting jobs.", shell_output("#{bin}/vapor-grid jobs")
   end
 end

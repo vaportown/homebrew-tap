@@ -26,8 +26,8 @@
   "grid.install": {
     "assessment": "supported",
     "date": "2026-12-27",
-    "evidence": "Matched the four installed files to vaportown/vapor-grid 159e59d after verifying the archive SHA-256. Ran the Homebrew install and test blocks under a temporary prefix on Apple silicon with Python 3.15. Vapor 0.8.13 and the standalone command printed identical hosts. Two local echo jobs ran with synthetic idle readings. A busy queue timed out with exit 75 and left no jobs.",
-    "fingerprint": "273b93948f0e47a18fb98f1524f7af6dbc0a0c03700938a4b6c1b6ea867f03fd"
+    "evidence": "Verified the archive SHA-256 and compared all six installed files with vaportown/vapor-grid 7038b96. Installed under a temporary prefix on Apple silicon with Python 3.15. The formula test passed. Vapor 0.8.14 and vapor-grid printed the same local hosts and ran npm by name and by lane. The standalone command ran Python tests and recovered after an interrupted wait.",
+    "fingerprint": "e000a7ec0892146b67c9cdd826e986a9a593f44b53316b8d4dad6c2e6a2ecbda"
   },
   "review.check": {
     "assessment": "supported",
