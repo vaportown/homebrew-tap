@@ -38,7 +38,7 @@
   "trail.sharing": {
     "assessment": "supported",
     "date": "2026-12-27",
-    "evidence": "Vapor v0.8.13 at 351c96ef3 bundles vapor-trail-0.6.17 across all three formula archives (SHA-256 3b1b9113 on macOS ARM64, b8b9f45d on Linux x86-64 GNU, and b31c49df on Linux ARM64 musl). After vapor 0.8.13 trail sync indexed a synthetic Codex rollout in a temporary home, standalone Trail 0.2.1 refused that shared database with and without --rebuild and indexed a second synthetic source in a separate home. Both readers indexed the original synthetic source cleanly with separate --db paths.",
+    "evidence": "Vapor v0.8.13 at 351c96ef3 bundles vapor-trail-0.6.17 across all three formula archives (SHA-256 3b1b9113 on macOS ARM64, b8b9f45d on Linux x86-64 GNU, and b31c49df on Linux ARM64 musl). After vapor 0.8.13 trail sync indexed a synthetic Codex source in a temporary home, standalone Trail 0.2.1 refused that source with and without --rebuild. Trail 0.2.1 indexed a second synthetic source in that home, and both readers indexed the first source with separate --db paths.",
     "fingerprint": "ecfc82e3398be09b04531458bcd083f556897131ff283114ca24e39f1217a303"
   },
   "vapor.install": {
