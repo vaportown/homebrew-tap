@@ -68,14 +68,14 @@
     },
     "grid.install": {
       "maxAgeDays": 365,
-      "statement": "Vapor Grid installs on Apple silicon Macs with Python and runs locally by default. Vapor can call the standalone command.",
+      "statement": "Vapor Grid installs as a native binary on macOS and Linux and runs locally by default. Vapor can call the standalone command.",
       "sources": [
         {"path": "Formula/vapor-grid.rb", "range": {"start": "class VaporGrid < Formula", "end": "test do"}, "url": "https://github.com/vaportown/vapor-grid"},
         {"path": ".github/workflows/ci.yml", "line": "brew install vaportown/tap/vapor-grid"},
         {"path": ".github/workflows/ci.yml", "line": "brew test vaportown/tap/vapor-grid"}
       ],
       "terms": ["vapor-grid", "vapor grid hosts"],
-      "review": "Verify the pinned source archive, Python dependency, supported platform, and installed paths. In a temporary home, compare hosts through Vapor and the standalone command and run a local job."
+      "review": "Verify the release checksums for both architectures on macOS and Linux and the installed executable. In a temporary home, compare hosts through Vapor and the standalone command and run a local job."
     },
     "vapor.install": {
       "maxAgeDays": 365,

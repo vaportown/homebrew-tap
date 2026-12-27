@@ -26,8 +26,8 @@
   "grid.install": {
     "assessment": "supported",
     "date": "2026-12-27",
-    "evidence": "Verified the archive SHA-256 and compared all six installed files with vaportown/vapor-grid 7038b96. Installed under a temporary prefix on Apple silicon with Python 3.15. The formula test passed. Vapor 0.8.14 and vapor-grid printed the same local hosts and ran npm by name and by lane. The standalone command ran Python tests and recovered after an interrupted wait.",
-    "fingerprint": "e000a7ec0892146b67c9cdd826e986a9a593f44b53316b8d4dad6c2e6a2ecbda"
+    "evidence": "Verified all four formula checksums against the published Grid v2026.12.27 downloads from CI run 52066733805. Installed the Apple silicon executable into an isolated Homebrew prefix and ran the formula tests for version, hosts, lane, saved check, and jobs. Compared vapor grid hosts with vapor-grid hosts in a fresh home. Both listed the Mac with remote checks off. Linux executables passed native queue and SSH tests on both architectures.",
+    "fingerprint": "3db282e11bf73b1d6d0a8eec10f4f287dea4698adfd6d05fc6e86cdf5179eb7c"
   },
   "review.check": {
     "assessment": "supported",

@@ -3,33 +3,46 @@
 class VaporGrid < Formula
   desc "Queue commands and run named checks on trusted computers"
   homepage "https://vapor.town/grid"
-  url "https://github.com/vaportown/vapor-grid/archive/7038b9626833585fbfc393932ed7091a61d798c9.tar.gz"
-  version "20261227.1"
-  sha256 "f8aeec11e20ad480076db921f0a0303f68d51d12fc49b3be97029da5ff90994f"
+  version "20261227.2"
   license "MIT"
 
-  depends_on arch: :arm64
-  depends_on :macos
-  depends_on "python@3.15"
+  on_macos do
+    on_arm do
+      url "https://github.com/vaportown/vapor-grid/releases/download/v2026.12.27/vapor-grid-aarch64-apple-darwin"
+      sha256 "64f406e7f48668cca30db8f728ca1dd16a32e67cc944821b311abfdcc9c3bfd0"
+    end
+    on_intel do
+      url "https://github.com/vaportown/vapor-grid/releases/download/v2026.12.27/vapor-grid-x86_64-apple-darwin"
+      sha256 "a6d5e452dad707cff1f90a64d202f38450c5e6f73402919d5cee82fd103b0a94"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/vaportown/vapor-grid/releases/download/v2026.12.27/vapor-grid-aarch64-unknown-linux-musl"
+      sha256 "249522ddbca38dbfe737cf83579591e9cc7842722f6131b1e809483a134eb6dd"
+    end
+    on_intel do
+      url "https://github.com/vaportown/vapor-grid/releases/download/v2026.12.27/vapor-grid-x86_64-unknown-linux-musl"
+      sha256 "bb032a89e7d390d41fb253c7cba707812e48ad2032b2da7bdee925801670cb09"
+    end
+  end
 
   def install
-    inreplace "grid.py", "/opt/homebrew/bin/python3", "#{formula_opt_bin("python@3.15")}/python3.15"
-    # Grid compares the build tool to its own shim before considering a remote job.
-    libexec.install "grid.py", "checks.py", "native.py", "placement.py", "worker.py", "shim"
-    bin.install_symlink libexec/"grid.py" => "vapor-grid"
+    binaries = Dir["vapor-grid-*"].select { |file| File.file?(file) }
+    odie "Expected one Grid executable" unless binaries.one?
+    bin.install binaries.first => "vapor-grid"
   end
 
   test do
     ENV["VAPOR_GRID_STATE"] = testpath/"state"
     ENV["VAPOR_GRID_LOAD"] = "0"
     ENV["VAPOR_GRID_SQUEEZE"] = "0"
+    assert_equal "vapor-grid 2026.12.27", shell_output("#{bin}/vapor-grid --version").strip
     assert_match "Remote checks are off.", shell_output("#{bin}/vapor-grid hosts")
     assert_match "No saved checks.", shell_output("#{bin}/vapor-grid check")
     assert_equal "ready", shell_output("#{bin}/vapor-grid run --lane demo -- /bin/echo ready").strip
-    (testpath/".config/vapor-grid").mkpath
-    (testpath/".config/vapor-grid/checks.json").write <<~JSON
-      {"demo":{"cwd":"~","command":["/bin/echo","saved"]}}
-    JSON
+    system bin/"vapor-grid", "save", "demo", "--", "/bin/echo", "saved"
     assert_equal "saved", shell_output("#{bin}/vapor-grid check demo").strip
     assert_match "No running or waiting jobs.", shell_output("#{bin}/vapor-grid jobs")
   end

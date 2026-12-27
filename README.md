@@ -78,8 +78,8 @@ Run the lookup in your project. Inside a Vapor session, use
 ## Vapor Grid
 
 <!-- claim[grid.install] -->
-Queue commands on an Apple silicon Mac with [Vapor Grid](https://vapor.town/grid).
-Homebrew installs Python and the `vapor-grid` command. If you have Vapor,
+Queue commands on macOS or Linux with [Vapor Grid](https://vapor.town/grid).
+Homebrew installs the native `vapor-grid` executable. If you have Vapor,
 `vapor grid hosts` uses the same command.
 
 <!-- watch[grid.install] -->
@@ -89,9 +89,10 @@ vapor-grid hosts
 ```
 
 <!-- watch[grid.install] -->
-A fresh install lists this Mac with remote checks off.
+A fresh install lists your computer with remote checks off.
 [Save a command](https://vapor.town/docs/grid#checks) to run it by name.
-For Windows or Linux, [install Grid with uv](https://vapor.town/grid#install).
+[Connect a Linux server](https://vapor.town/docs/grid#host) to run a check over SSH.
+On Windows, use the [PowerShell installer](https://vapor.town/grid#install).
 
 ## Vapor Trail
 
