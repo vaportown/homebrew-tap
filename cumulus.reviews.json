@@ -37,15 +37,15 @@
   },
   "trail.install": {
     "assessment": "supported",
-    "date": "2026-12-13",
-    "evidence": "Compared the three platform branches with the catalog and generated formula at ac13fe3. Trail 0.2.1 at 156150b supports three providers. Its executable reported that version, accepted forecast --account, and emitted a Markdown badge in a disposable home. The Trail releases page reached the install section.",
-    "fingerprint": "0e7452a4b098e3e8abc4a78ff64b90d86dfc1eba67124a512d77f3ef956f72a3"
+    "date": "2026-12-27",
+    "evidence": "Verified immutable Trail v0.6.20 at c7620b14 and matched the three release digests, platform branches, and installed trail name with the generated formula. In a temporary home the Apple silicon executable reported vapor-trail 0.6.20, listed Claude Code, Codex, and Antigravity inputs, accepted forecast --account in help, returned monthly_api_usd from baseline, and produced a Markdown badge.",
+    "fingerprint": "44447725252c2cf882c7e61e0e6d7439b42277076c13e303dc22a35634684cb6"
   },
   "trail.sharing": {
     "assessment": "supported",
     "date": "2026-12-27",
-    "evidence": "Vapor v0.8.13 at 351c96ef3 bundles vapor-trail-0.6.17 across all three formula archives (SHA-256 3b1b9113 on macOS ARM64, b8b9f45d on Linux x86-64 GNU, and b31c49df on Linux ARM64 musl). After vapor 0.8.13 trail sync indexed a synthetic Codex source in a temporary home, standalone Trail 0.2.1 refused that source with and without --rebuild. Trail 0.2.1 indexed a second synthetic source in that home, and both readers indexed the first source with separate --db paths.",
-    "fingerprint": "ecfc82e3398be09b04531458bcd083f556897131ff283114ca24e39f1217a303"
+    "evidence": "Vapor v0.7.76 and v0.7.77 pin Trail 0.6.14 and 0.6.16. Signed Trail 0.6.16 moved a synthetic source from revision 5 to 6. Trail 0.6.15 refused to rebuild it. In a fresh home, standalone 0.2.1 indexed two Codex sources at revision 4. Complete Vapor 0.8.13 with Trail 0.6.17 migrated one source. Standalone 0.6.20 migrated the other. Both Vapor 0.8.13 and 0.8.14 with Trail 0.6.19 then reported both unchanged. Trail 0.2.1 refused revision 6 even with --rebuild. All four readers indexed the source with separate --db paths before sync.",
+    "fingerprint": "0f09b7af63c65977b3c2acc1ed4491a1e3721a2fcdc8e853aaebafff2aacd328"
   },
   "vapor.install": {
     "assessment": "supported",

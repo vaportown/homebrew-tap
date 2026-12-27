@@ -5,8 +5,8 @@
 class VaporTrail < Formula
   desc "Local coding agent transcript ledger, cache-tier fuel pricing, and forecasts"
   homepage "https://vapor.town/studio#trail"
-  url "https://github.com/vaportown/vapor-trail/releases/download/v0.2.1/trail-aarch64-apple-darwin"
-  sha256 "832582c5daeabdf643b405388ab2c4db9954c69f82bd165de423c76224d4b96a"
+  url "https://github.com/vaportown/vapor-trail/releases/download/v0.6.20/trail-aarch64-apple-darwin"
+  sha256 "72fd95b2c699c03e10732ec8d39a0ee91bd3bf24ab87eccab9f118db7b2aa5cc"
   license "MIT"
 
   on_macos do
@@ -15,12 +15,12 @@ class VaporTrail < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/vapor-trail/releases/download/v0.2.1/trail-x86_64-unknown-linux-gnu"
-      sha256 "c78728447fc81ca36982027b9096be12e4b21ef6b216016152dcec7b98acdbb3"
+      url "https://github.com/vaportown/vapor-trail/releases/download/v0.6.20/trail-x86_64-unknown-linux-gnu"
+      sha256 "1d5eede8620450635f8f5aa767e6cd7e73f145c923070d335ec8a618e4e40e01"
     end
     on_arm do
-      url "https://github.com/vaportown/vapor-trail/releases/download/v0.2.1/trail-aarch64-unknown-linux-musl"
-      sha256 "98ac75fc232583700ebc8aaf4b6c79f407ba7c59dab22ff3de46a68d675c92c6"
+      url "https://github.com/vaportown/vapor-trail/releases/download/v0.6.20/trail-aarch64-unknown-linux-musl"
+      sha256 "c2602f547cc46523bf21463c0bd806644d22d145c3bd356ef7b978427cbd628d"
     end
   end
 

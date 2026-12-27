@@ -109,11 +109,14 @@ trail --version
 ```
 
 <!-- claim[trail.sharing] -->
-The tap installs Trail 0.2.1. The standalone command and `vapor trail` use the
-same database by default. Trail 0.3.0 introduced parser revision 5. Once a
-revision 5 parser indexes a source, Trail 0.2.1 and earlier cannot sync that
-source. For a shared index, use the companion in a complete Vapor release
-(0.7.8 or later for revision 5).
+Standalone Trail and `vapor trail` use the same database by default. If you
+use both, install the [complete Vapor release](https://vapor.town/#install)
+0.7.77 or later before running `trail sync` with Trail 0.6.20. Check that
+`vapor trail --version` reports 0.6.16 or later.
+
+<!-- watch[trail.sharing] -->
+Trail 0.6.16 introduced parser revision 6. After a revision 6 reader syncs a
+source, Trail 0.6.15 and earlier cannot sync that source, even with `--rebuild`.
 
 <!-- watch[trail.sharing] -->
 To try a standalone version separately, pass `--db` before each command.
