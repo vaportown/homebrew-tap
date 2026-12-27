@@ -5,8 +5,8 @@
 class Vapor < Formula
   desc "Run coding agents in Rex and see which sessions need you"
   homepage "https://vapor.town/"
-  url "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-v0.8.10-aarch64-apple-darwin.tar.gz"
-  sha256 "62749f705f6249f3a9b94bf2353187ee94127e8af1739b01f82e51e0ac761e4a"
+  url "https://github.com/vaportown/vapor/releases/download/v0.8.13/vapor-v0.8.13-aarch64-apple-darwin.tar.gz"
+  sha256 "266c3bd80f938a578d73fec9cf6265546048316b6596aa84f1a7853efabd7a08"
   license "FSL-1.1-MIT"
 
   on_macos do
@@ -15,12 +15,12 @@ class Vapor < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-v0.8.10-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b27b22c24e918287f55bf5f635d9a11b9c70872f6a659b14b308aabe85001d69"
+      url "https://github.com/vaportown/vapor/releases/download/v0.8.13/vapor-v0.8.13-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "cbae80e896cac26380feb881551bd4f11355c41830322a7b9db11fce5393fc40"
     end
     on_arm do
-      url "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-v0.8.10-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "b3042cb04c79883b65c29af12eb138c14c8d5f2ca1f7e0907249a60c622d9a6a"
+      url "https://github.com/vaportown/vapor/releases/download/v0.8.13/vapor-v0.8.13-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "a54c6f4fb21520da890a56595850b972ff242742c5e7438b361d7f9f988f8705"
     end
   end
 

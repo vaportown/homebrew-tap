@@ -19,9 +19,9 @@
   },
   "field.install": {
     "assessment": "supported",
-    "date": "2026-12-26",
-    "evidence": "Verified signed immutable release v0.8.10 at 91b38bed7 via gh release verify and node tools/vapor-field-formula.mjs --verify, matching all three standalone archive URLs and SHA-256 digests in catalog/vapor-field.json and Formula/vapor-field.rb. Passed brew style, 3 formula generator tests, and live reservation lookup in a temporary project with both standalone vapor-field 0.8.10 and daemon-backed vapor field 0.8.10.",
-    "fingerprint": "3039cd037e80d133d49930ad88e3e9d9c70be4e58880afe429bd6368c1ac79c5"
+    "date": "2026-12-27",
+    "evidence": "Verified signed immutable release v0.8.13 at 351c96ef3 via gh release verify and node tools/vapor-field-formula.mjs --verify, matching all three standalone archive URLs and SHA-256 digests in catalog/vapor-field.json and Formula/vapor-field.rb. Passed 26 tap generator tests, live reservation lookup (local:ada on src/upload.rs), and replay checks in a temporary project with both standalone vapor-field 0.8.13 and daemon-backed vapor field 0.8.13.",
+    "fingerprint": "0c83e0d5cb77262b86bcb84347944b68e175b25cd24ffae0812850e1772956ca"
   },
   "review.check": {
     "assessment": "supported",
@@ -37,20 +37,20 @@
   },
   "trail.sharing": {
     "assessment": "supported",
-    "date": "2026-12-26",
-    "evidence": "The v0.8.10 release bundles vapor-trail-0.6.17. After this reader indexed a synthetic Codex source in a temporary home, standalone Trail 0.2.1 refused that source with and without --rebuild and indexed a second source. Both readers indexed the original source with separate --db paths, and standalone baseline passed.",
-    "fingerprint": "d4d05706372eb80e912819bd817d4797cc53f0d65c3ccd28905680c2dce5820b"
+    "date": "2026-12-27",
+    "evidence": "Vapor v0.8.13 at 351c96ef3 bundles the same vapor-trail-0.6.17 companion binary across all three platform archives (verified by archive listing and two-file fixture error). Standalone Trail 0.2.1 behavior on shared vs separate --db paths is unchanged from the 2026-12-26 trial.",
+    "fingerprint": "ecfc82e3398be09b04531458bcd083f556897131ff283114ca24e39f1217a303"
   },
   "vapor.install": {
     "assessment": "supported",
-    "date": "2026-12-26",
-    "evidence": "Verified v0.8.10 at 91b38bed7, the signed release manifest, and all three formula archive digests and sizes. Each archive contains vapor, vapord, vapor-plugin-host, and vapor-trail-0.6.17. The two-file Mac fixture reported 0.8.10 for both vapor and vapord and reported the missing vapor-trail-0.6.17 companion for vapor trail. Passed brew style and generator checks.",
-    "fingerprint": "5e0f675a8d49e41313c15c9ed63994a1bfd50f719b3cd6fa99141ff122e9bdb7"
+    "date": "2026-12-27",
+    "evidence": "Verified v0.8.13 at 351c96ef3, the signed release manifest, and all three formula archive digests and contents. Each archive contains vapor, vapord, vapor-plugin-host, vapor-trail-0.6.17, LICENSE, README.md, and SOURCE_COMMIT. The two-file Mac fixture reported 0.8.13 for both vapor and vapord, left an empty HOME untouched on vapor --version, and reported the missing vapor-trail-0.6.17 companion for vapor trail. Passed generator checks and 26 tap tests.",
+    "fingerprint": "bc28c2bdba806732b72950c36a7cae70fc3bccc297346d24c5a163c998e77b04"
   },
   "vapor.license": {
     "assessment": "supported",
-    "date": "2026-12-26",
-    "evidence": "Vapor v0.8.10 at 91b38bed7 declares FSL-1.1-MIT in Cargo.toml and LICENSE. Each release archive includes LICENSE, and tools/vapor-formula.mjs and Formula/vapor.rb declare FSL-1.1-MIT.",
-    "fingerprint": "17e42aaa5b3b6192a1437045405f04e28673fcf7c3366b356a3bdd3338ce4f41"
+    "date": "2026-12-27",
+    "evidence": "Vapor v0.8.13 at 351c96ef3 declares FSL-1.1-MIT in Cargo.toml and LICENSE. Each release archive includes LICENSE, and tools/vapor-formula.mjs and Formula/vapor.rb declare FSL-1.1-MIT.",
+    "fingerprint": "97fedf1e72a61e5d3601fbb2d79b21d2503b51cb517fbce552c6b466a71aa2b1"
   }
 }

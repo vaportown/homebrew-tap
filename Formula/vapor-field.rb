@@ -4,8 +4,8 @@
 class VaporField < Formula
   desc "Share project decisions and reserve files with coding agents"
   homepage "https://vapor.town/field"
-  url "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-field-v0.8.10-aarch64-apple-darwin.tar.gz"
-  sha256 "f58b13ca718a4949907b3e250c1da669fb742127bd08f2d855961428eea76140"
+  url "https://github.com/vaportown/vapor/releases/download/v0.8.13/vapor-field-v0.8.13-aarch64-apple-darwin.tar.gz"
+  sha256 "4216c18907eef1054eb35bd0cb0111c37ac93e305acdfb128370e73dc02d983d"
   license "FSL-1.1-MIT"
 
   on_macos do
@@ -14,12 +14,12 @@ class VaporField < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-field-v0.8.10-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "1a570ed32a2e319b84e0872c5158df3521c9919d3d81f7c8210a3c2cbe2bf7e2"
+      url "https://github.com/vaportown/vapor/releases/download/v0.8.13/vapor-field-v0.8.13-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "604f511585befe489f44ec2648dbd12a445aa8008c6da86a65ebb99f5ebaf3f9"
     end
     on_arm do
-      url "https://github.com/vaportown/vapor/releases/download/v0.8.10/vapor-field-v0.8.10-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "4b3040966b80616ad260d4af46b4a74a0cfb417e7483d8473928025d5bf49cf2"
+      url "https://github.com/vaportown/vapor/releases/download/v0.8.13/vapor-field-v0.8.13-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "82f98eaf488788737e3555f36eea26d82bf237c99be3db268c5d750ba46aea60"
     end
   end
 
