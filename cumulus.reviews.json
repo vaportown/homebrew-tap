@@ -20,7 +20,7 @@
   "field.install": {
     "assessment": "supported",
     "date": "2026-12-27",
-    "evidence": "Verified signed immutable release v0.8.13 at 351c96ef3 via gh release verify and node tools/vapor-field-formula.mjs --verify, matching all three standalone archive URLs and SHA-256 digests in catalog/vapor-field.json and Formula/vapor-field.rb. Passed 26 tap generator tests, live reservation lookup (local:ada on src/upload.rs), and replay checks in a temporary project with both standalone vapor-field 0.8.13 and daemon-backed vapor field 0.8.13.",
+    "evidence": "Verified signed immutable release v0.8.13 at 351c96ef3 via gh release verify and node tools/vapor-field-formula.mjs --verify, matching all three standalone archive URLs and SHA-256 digests in catalog/vapor-field.json and Formula/vapor-field.rb. Passed 26 tap tests, standalone vapor-field 0.8.13 reservation lookup (local:ada on src/upload.rs), and scripts/field-lab/check_replay.py across both published vapor-field 0.8.13 and daemon-backed vapor 0.8.13.",
     "fingerprint": "0c83e0d5cb77262b86bcb84347944b68e175b25cd24ffae0812850e1772956ca"
   },
   "review.check": {
@@ -38,7 +38,7 @@
   "trail.sharing": {
     "assessment": "supported",
     "date": "2026-12-27",
-    "evidence": "Vapor v0.8.13 at 351c96ef3 bundles the same vapor-trail-0.6.17 companion binary across all three platform archives (verified by archive listing and two-file fixture error). Standalone Trail 0.2.1 behavior on shared vs separate --db paths is unchanged from the 2026-12-26 trial.",
+    "evidence": "Vapor v0.8.13 at 351c96ef3 bundles vapor-trail-0.6.17 across all three formula archives (SHA-256 3b1b9113 on macOS ARM64, b8b9f45d on Linux x86-64 GNU, and b31c49df on Linux ARM64 musl). After vapor 0.8.13 trail sync indexed a synthetic Codex rollout in a temporary home, standalone Trail 0.2.1 refused that shared database with and without --rebuild and indexed a second synthetic source in a separate home. Both readers indexed the original synthetic source cleanly with separate --db paths.",
     "fingerprint": "ecfc82e3398be09b04531458bcd083f556897131ff283114ca24e39f1217a303"
   },
   "vapor.install": {
