@@ -78,7 +78,7 @@ Run the lookup in your project. Inside a Vapor session, use
 ## Vapor Grid
 
 <!-- claim[grid.install] -->
-Queue builds on an Apple silicon Mac with [Vapor Grid](https://vapor.town/grid).
+Queue commands on an Apple silicon Mac with [Vapor Grid](https://vapor.town/grid).
 Homebrew installs Python and the `vapor-grid` command. If you have Vapor,
 `vapor grid hosts` uses the same command.
 
@@ -89,8 +89,9 @@ vapor-grid hosts
 ```
 
 <!-- watch[grid.install] -->
-A fresh install lists this Mac with remote checks off. To use a second Mac,
-[review the files and choose a trusted host](https://vapor.town/docs/grid#remote).
+A fresh install lists this Mac with remote checks off.
+[Save a command](https://vapor.town/docs/grid#checks) to run it by name.
+For Windows or Linux, [install Grid with uv](https://vapor.town/grid#install).
 
 ## Vapor Trail
 
