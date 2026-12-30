@@ -9,12 +9,14 @@ For every documentation surface, follow the
 and [public writing style](https://github.com/hraness/.github/blob/main/STYLE.md).
 Verify prerequisites, capabilities, effects and the complete stated path.
 
-Yaptake casks are generated from the active signed release by
-`tools/yaptake-cask.mjs`; edit its generator and catalog rather than hand-editing
+The VaporCut cask is generated from the active signed release by
+`tools/vaporcut-cask.mjs`; edit its generator and catalog rather than hand-editing
 checksums. Preserve projects and preferences during uninstall. Immutable archive
 mirrors admit already-public exact bytes independently of native activation.
-Retain every catalog record and original download path. Keep the retired
-Valhalla formula disabled. See `docs/yaptake-distribution.md`.
+Retain every catalog record and original download path. Mirror tags and the
+`yaptake-downloads` branch keep the app's earlier name because VaporCut's site
+build reads them. Keep the retired Valhalla formula disabled. See
+`docs/vaporcut-distribution.md`.
 
 The Vapor casks (`Casks/vapor-app.rb` and `Casks/vapor-browser.rb`) and the
 `vapor` and `vapor-trail` formulas (`Formula/vapor.rb` and

@@ -18,6 +18,8 @@ defaults write com.yapwing.app HranessBrewUninstallFixture -string keep
 if brew command trust >/dev/null 2>&1; then
   brew trust --cask vaportown/tap/vaporcut
 fi
+brew info --cask --json=v2 vaportown/tap/yaptake |
+  jq -e '.casks | length == 1 and .[0].token == "vaporcut" and .[0].old_tokens == ["yaptake"]'
 brew fetch --cask vaportown/tap/vaporcut
 archive="$(brew --cache --cask vaportown/tap/vaporcut)"
 receipt="$(node tools/vaporcut-cask.mjs --archive "$archive")"

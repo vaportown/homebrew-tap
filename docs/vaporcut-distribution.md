@@ -1,43 +1,43 @@
-# Maintain the Yaptake cask for VaporCut
+# Maintain the VaporCut cask
 
-The website selects the active signed app release. The Homebrew cask keeps
-the token `yaptake` and the catalog path `catalog/yaptake.json` when the app
-changes its name to VaporCut. Mirroring a public archive leaves the selected
-release and the updater unchanged.
+The website selects the active signed app release. Mirroring a public archive
+leaves the selected release and the updater unchanged.
+
+VaporCut was called Yaptake, and its cask was `yaptake` until December 2026.
+See [how an install made under that name moves](#move-an-install-from-the-yaptake-cask)
+and [which names stay `yaptake`](#names-that-stay-yaptake).
 
 ## Automatic cask updates
 
-`tools/yaptake-cask.mjs` reads `/release.json` and `/appcast.xml` twice at the
-current app’s origin to detect a concurrent update. It checks the archive URL,
-checksum, length, signature, platform, app version, and build. It refuses an
-older version or build and a different archive for the same version and build.
-
-While the cask installs Yaptake, refreshes start at `https://yaptake.com`.
-For the first VaporCut update, that site and `https://vaporcut.com` must
-identify the same release with a newer build. The archive must match
-`https://vaporcut.com/downloads/SHA256/VaporCut-VERSION.zip` exactly.
-Subsequent refreshes use only `https://vaporcut.com`. The generator and CI
-refuse a return to Yaptake even with a higher build number.
+`tools/vaporcut-cask.mjs` reads `https://vaporcut.com/release.json` and
+`https://vaporcut.com/appcast.xml` twice to detect a concurrent update. It
+checks the archive URL, checksum, length, signature, platform, app version, and
+build. The URL must match
+`https://vaporcut.com/downloads/SHA256/VaporCut-VERSION.zip` exactly. The
+generator refuses an older version or build and a different archive for the
+same version and build.
 
 Homebrew livecheck reads both version fields from that appcast with its
 [XML strategy](https://docs.brew.sh/Brew-Livecheck#xml-strategy-block). Builds
 can share the same app version while their download hash paths differ, so the
 cask retains the build number when checking for updates.
 
-When enabled, the daily **Update Yaptake** workflow updates
-`catalog/yaptake.json` and generates `Casks/yaptake.rb`. It opens a pull
+When enabled, the daily **Update VaporCut** workflow updates
+`catalog/vaporcut.json` and generates `Casks/vaporcut.rb`. It opens a pull
 request and requests protected auto-merge for
 that exact head. Required checks validate the generators, download and verify
 the archive and its Sparkle signature, then exercise normal Homebrew installation
-and uninstall on a disposable macOS 26 Apple Silicon runner. Both app names
-use the same Sparkle public key, Developer ID team, and `com.yapwing.app`
-bundle identifier. CI checks the installed app’s feed and verifies the app
-and command signatures. For `VaporCut.app`, it runs both `vaporcut --help`
-and `yaptake --help` through Homebrew’s links to the same signed helper.
+and uninstall on a disposable macOS 26 Apple Silicon runner. The app keeps the
+Sparkle public key, Developer ID team, and `com.yapwing.app` bundle identifier
+it had as Yaptake. CI checks the installed app’s feed and verifies the app
+and command signatures. It runs `vaporcut --help` and `yaptake --help` through
+Homebrew’s links to the same signed helper, and it checks that Homebrew
+resolves the old cask name to `vaporcut`.
 Uninstall must remove those links and preserve both project formats and
 preferences. CI runs the strict online Homebrew audit only for the casks
 the change updates, so a new release
-of another app in this tap cannot block a Yaptake update.
+of another app in this tap cannot block a VaporCut update. That audit also
+checks `cask_renames.json`.
 
 Configure the organization-owned distribution GitHub App once, selecting only
 this repository for its installation token. The workflow uses
@@ -56,13 +56,99 @@ A manual refresh uses Node 24 and the same generator. The focused cask tests
 also use Ruby with REXML:
 
 ```sh
-node tools/yaptake-cask.mjs --refresh
+node tools/vaporcut-cask.mjs --refresh
 node --test test/*.test.mjs
-node tools/yaptake-cask.mjs --check
+node tools/vaporcut-cask.mjs --check
 ```
 
 Review and deliver the generated changes through the normal pull request path.
 Never edit a cask checksum by hand.
+
+## Move an install from the yaptake cask
+
+[`cask_renames.json`](../cask_renames.json) maps `yaptake` to `vaporcut`.
+Homebrew reads it [during updates and `brew migrate`](https://docs.brew.sh/Rename-A-Formula#casks)
+and renames its record of the install. The app, its data, and its command
+links stay in place.
+
+Homebrew loads this cask only after you trust it, and
+[trust doesn’t follow a rename](https://docs.brew.sh/Tap-Trust). On a Mac that
+trusts all of `vaportown/tap`, `brew update` moves the install without another
+command. Anywhere else, run these commands once, in this order:
+
+```sh
+brew update
+brew trust --cask vaportown/tap/vaporcut
+brew migrate --cask vaportown/tap/vaporcut
+```
+
+An install from `hraness/tap`, the earlier address of this tap, takes the same
+commands. `brew update` changes the address and drops the trust that belonged
+to it.
+
+`brew migrate` prints `Migrating cask yaptake to vaporcut` when it moves the
+install. If it prints nothing, check `brew list --cask --versions`. The steps on
+this page were tested on 2026-12-29 with Homebrew 7.0.24 and the signed releases
+0.1.10, 0.3.1, and 0.4.0.
+
+### hraness/tap is still listed
+
+`brew tap` lists `hraness/tap` when Homebrew didn’t follow this tap to its
+current address. `brew update` can then stop with
+`Refusing automatic redirect from hraness/tap`. `brew migrate` stops with
+`This command requires the tap vaportown/tap`, or prints nothing and leaves the
+install as it was.
+
+Reinstall the app from the current address. Projects and preferences stay in
+place.
+
+```sh
+brew uninstall --cask yaptake
+brew untap hraness/tap
+brew install --cask vaportown/tap/vaporcut
+```
+
+If Homebrew refuses to load an untrusted cask, run the `brew trust` command in
+its message and repeat the step. `brew untap` refuses while other apps from
+`hraness/tap` are installed. Skip it then. Don’t add `--force`, which uninstalls
+those apps.
+
+### Two records of vaporcut
+
+`brew list --cask --versions` shows `vaporcut` twice if you installed or
+upgraded it before `brew migrate`. The app works, but a folder for the old name
+is left over. `brew migrate` doesn’t remove it, and neither does the
+`brew reinstall` command that `brew doctor` suggests.
+
+List the folder’s files:
+
+```sh
+find "$(brew --caskroom)/yaptake" -type f
+```
+
+If it holds only `.metadata/config.json` and `.metadata/INSTALL_RECEIPT.json`,
+remove it:
+
+```sh
+rm -r "$(brew --caskroom)/yaptake"
+```
+
+## Names that stay yaptake
+
+Published records and installed copies use these names. Keep them.
+
+| Name | What uses it |
+| :--- | :--- |
+| Release tags `yaptake-VERSION-BUILD-SHA256`, the `yaptake-downloads` branch, and the `product` value in its `yaptake-downloads.json` | VaporCut’s site build and download check accept only this form, for new mirrors too |
+| Archive names that start with `Yaptake-` or `Yapwing-` | Each published archive keeps its name and checksum |
+| The `yaptake` command | Scripts and agent settings from before the rename |
+| Bundle identifier `com.yapwing.app` and the app data folder `Yaptake` | The app finds its preferences and data there |
+
+Two files stay only until their reader moves:
+
+- `.github/workflows/mirror-yaptake.yml` starts `mirror-vaporcut.yml`.
+  VaporCut’s release steps run it by that name.
+- `docs/yaptake-distribution.md` points here. VaporCut’s site guide links to it.
 
 ## Return a workflow to pause
 
@@ -72,8 +158,8 @@ GitHub returns. Use the matching command below with that numeric ID.
 It follows an existing manual run on `main` and restores the pause.
 
 ```sh
-python3 tools/yaptake-pause-after-run.py mirror RUN_ID
-python3 tools/yaptake-pause-after-run.py update RUN_ID
+python3 tools/vaporcut-pause-after-run.py mirror RUN_ID
+python3 tools/vaporcut-pause-after-run.py update RUN_ID
 ```
 
 GitHub can acknowledge a dispatch before creating a job. Disabling the
@@ -97,23 +183,23 @@ Yapwing archives keep their exact addresses on `https://yaptake.com`.
 The original feed and inventory paths remain available to installed copies.
 The tap keeps one catalog and one immutable tag namespace across these names.
 
-When enabled, the **Mirror Yaptake archives** workflow runs every two hours
-and accepts the `yaptake-release-active` repository event. It copies the active public archive
+When enabled, the **Mirror VaporCut archives** workflow runs every two hours
+and accepts the `vaporcut-release-active` repository event. It copies the active public archive
 and its checksum and package manifest. The first migration also uses the
-reviewed `catalog/yaptake-history.json` seed, which accounts for every historical
+reviewed `catalog/vaporcut-history.json` seed, which accounts for every historical
 public download path. The seed contains public content hashes and lengths;
 it contains no provider file or deployment identifiers.
 
 To preserve a signed candidate before activation, copy its full lowercase archive
-SHA-256 from `https://yaptake.com/downloads.json`. With workflow dispatch access
+SHA-256 from `https://vaporcut.com/downloads.json`. With workflow dispatch access
 to the tap, run:
 
 ```sh
-gh workflow run mirror-yaptake.yml --repo vaportown/homebrew-tap --ref main -f staged-sha256="$sha256"
+gh workflow run mirror-vaporcut.yml --repo vaportown/homebrew-tap --ref main -f staged-sha256="$sha256"
 ```
 
 The same selection is available locally as
-`python3 tools/yaptake-mirrors.py --staged-sha256 "$sha256"` with the scoped
+`python3 tools/vaporcut-mirrors.py --staged-sha256 "$sha256"` with the scoped
 App token described below. This selection admits exactly the matching public ZIP,
 checksum and package manifest. The publisher checks their hashes and lengths
 against the public inventory and verifies the signing and notarization receipt.
@@ -122,7 +208,8 @@ website redirects these addresses to the immutable release. The active
 website download, updater and cask continue to follow the active signed feed.
 
 A release tag includes the full app version, build number and archive SHA-256:
-`yaptake-VERSION-BUILD-SHA256`. It has exactly three assets. Existing Yapwing
+`yaptake-VERSION-BUILD-SHA256`, for VaporCut archives too. It has exactly three
+assets. Existing Yapwing
 filenames remain unchanged. The `private` suffix on archives finalized before
 2026-11-16 describes their Developer ID signing channel; these files were
 already public downloads and keep their names. Later Yaptake archives use
@@ -142,16 +229,16 @@ with Contents:read for workflow preflight and Contents:write for publishing. Con
 installation token selects this exact public repository, without publishing:
 
 ```sh
-python3 tools/yaptake-mirrors.py --preflight
+python3 tools/vaporcut-mirrors.py --preflight
 ```
 
-Supply the short-lived App token in `YAPTAKE_RELEASE_TOKEN`; do not print it or
+Supply the short-lived App token in `VAPORCUT_RELEASE_TOKEN`; do not print it or
 put it in a command argument. The repository owner enables and verifies GitHub
 immutable releases once before running the migration. Checking that setting
 requires administrator access; the publisher does not request that scope.
 Every actual release must independently return `immutable: true` before use.
 
-The first migration is the **Mirror Yaptake archives** workflow with
+The first migration is the **Mirror VaporCut archives** workflow with
 `include-history` selected. It is safe to repeat. The publisher resumes verified draft assets, rehashes a source after a lost
 acknowledgement and retries only an exact empty starter asset in its owned draft.
 A conflicting source hash stops publication; an interruption never changes the
@@ -164,7 +251,7 @@ length, exact asset URL and GitHub asset ID. Concurrent writers reread and merge
 on conflict; an identical record is a stable no-op. The publisher never forces
 a branch, removes a record or writes to protected `main`.
 
-After the first migration, Yaptake's site build reads this bounded catalog and
+After the first migration, VaporCut's site build reads this bounded catalog and
 verifies the published immutable release and asset identities. It keeps every existing
 `/downloads/SHA256/FILENAME` address as a permanent redirect to its exact asset
 in this tap. The archive bytes, native signatures and updater signatures stay
@@ -175,4 +262,4 @@ asset CDN serve the download; the website's privacy notice names that host.
 GitHub documents [immutable release behavior](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)
 and its [release asset limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas).
 These mirrors contain compiled app distributions under
-[Yaptake's terms](https://yaptake.com/terms); they do not publish the app's source.
+[VaporCut's terms](https://vaporcut.com/terms); they do not publish the app's source.

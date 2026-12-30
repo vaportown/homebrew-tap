@@ -1,7 +1,7 @@
 # Vapor & Hraness Homebrew tap
 
 This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
-[Vapor Browser](#vapor-browser), [Yaptake](#yaptake), and
+[Vapor Browser](#vapor-browser), [VaporCut](#vaporcut), and
 [Textmock for Mac](#textmock-for-mac)) and five command-line tools
 ([Vapor CLI](#vapor-cli), [Vapor Field](#vapor-field), [Vapor Grid](#vapor-grid),
 [Vapor Trail](#vapor-trail),
@@ -151,50 +151,67 @@ cumulus demo
 The demo removes Linux from an in-memory sample release. Look for
 `cli.platforms` and two passages, one in `README.md` and one in `install.md`.
 
-## Yaptake
+## VaporCut
 
-Install [Yaptake](https://yaptake.com), a Mac video editor with transcript cuts,
-editable captions and a timeline. The app includes the `yaptake` command for
+Install [VaporCut](https://vaporcut.com), a Mac video editor with transcript cuts,
+editable captions, and a timeline. The app includes the `vaporcut` command for
 working with a local project from a coding agent.
 
-Yaptake requires an Apple Silicon Mac with macOS 26 or later and
-[Homebrew](https://brew.sh).
+VaporCut requires an Apple silicon Mac with macOS 26 or later and
+[Homebrew](https://brew.sh). If you have the `yaptake` cask,
+[move it first](#move-from-the-yaptake-cask).
 
 ```sh
-brew install --cask hraness/tap/yaptake
-yaptake --help
+brew install --cask vaportown/tap/vaporcut
+vaporcut --help
 ```
 
-The cask keeps the name `yaptake` through the switch to VaporCut. Open
-Yaptake or VaporCut in Applications, depending on the installed version.
-When the cask installs VaporCut, both `vaporcut --help` and `yaptake --help`
-run the same command.
+Open VaporCut from your Applications folder.
+Follow [Make a first cut](https://vaporcut.com/docs/first-cut) to import a recording,
+cut it by its words, and export a video. To connect a coding agent, follow
+[Use a coding agent](https://vaporcut.com/docs/agents). The
+[CLI reference](https://vaporcut.com/docs/cli) covers commands and their effects.
 
-Follow [Make a first cut](https://yaptake.com/docs/first-cut) to import a recording,
-cut it by its words and export a video. To connect a coding agent, follow
-[Use a coding agent](https://yaptake.com/docs/agents). The
-[CLI reference](https://yaptake.com/docs/cli) covers commands and their effects.
-
-Yaptake can update itself. To request an update through Homebrew:
+VaporCut can update itself. To request an update through Homebrew:
 
 ```sh
 brew update
-brew upgrade --cask --greedy hraness/tap/yaptake
+brew upgrade --cask --greedy vaportown/tap/vaporcut
 ```
 
 Remove the app and its command links with Homebrew.
 
 ```sh
-brew uninstall --cask hraness/tap/yaptake
+brew uninstall --cask vaportown/tap/vaporcut
 ```
 
-Uninstalling leaves your projects, preferences and other app data in place.
+Uninstalling leaves your projects, preferences, and other app data in place.
 The cask has no `zap` step.
 
-The cask follows Yaptake's active signed release and checks the archive's
+The cask follows VaporCut's active signed release and checks the archive's
 SHA-256. Its version includes both the app version and build number. The
-[maintenance guide](docs/yaptake-distribution.md) explains automatic updates and
+[maintenance guide](docs/vaporcut-distribution.md) explains automatic updates and
 the mirror workflow for preserving existing download addresses.
+
+### Move from the yaptake cask
+
+VaporCut was called Yaptake, and its cask was `yaptake`. If you installed that
+cask, run these commands once, in this order:
+
+```sh
+brew update
+brew trust --cask vaportown/tap/vaporcut
+brew migrate --cask vaportown/tap/vaporcut
+```
+
+Homebrew [trusts a cask by name](https://docs.brew.sh/Tap-Trust), so it asks
+again for the new one. The move renames Homebrew's record of the install. Your
+app, projects, and preferences stay in place, and the `yaptake` command keeps
+working.
+
+Check the result with `brew list --cask --versions`. It shows `vaporcut` once
+and doesn't show `yaptake`. If you see something else, or a command stops with
+an error, [find your case in the maintenance guide](docs/vaporcut-distribution.md#move-an-install-from-the-yaptake-cask).
 
 ## Textmock for Mac
 
@@ -203,7 +220,7 @@ iMessage-style conversation and save it as an image or video. It runs on
 macOS 14 or later.
 
 ```sh
-brew install --cask hraness/tap/textmock
+brew install --cask vaportown/tap/textmock
 textmock --help
 open -a Textmock
 ```
@@ -214,7 +231,7 @@ Follow [Use a coding agent](https://textmock.com/docs/agents) to create, edit an
 export a conversation from Terminal or a coding agent.
 
 The app updates itself, and the command updates with it.
-`brew uninstall --cask hraness/tap/textmock` removes the app and the command and
+`brew uninstall --cask vaportown/tap/textmock` removes the app and the command and
 leaves your conversations and settings in place.
 
 ## Retired Valhalla formula
