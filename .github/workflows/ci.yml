@@ -357,13 +357,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Textmock
-            cask: textmock
-            app: Textmock.app
-            bundle: com.hraness.textmock.mac
-            command: textmock
-            arg: --help
-            expect: 'usage: textmock'
           - name: Vapor
             cask: vapor-app
             app: Vapor.app
