@@ -8,7 +8,7 @@ from pathlib import Path
 import unittest
 from unittest import mock
 
-SPEC = importlib.util.spec_from_file_location('yaptake_mirrors', Path(__file__).parents[1] / 'tools/yaptake-mirrors.py')
+SPEC = importlib.util.spec_from_file_location('vaporcut_mirrors', Path(__file__).parents[1] / 'tools/vaporcut-mirrors.py')
 m = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(m)
 
 
@@ -28,10 +28,12 @@ def response(data):
 
 class MirrorsTests(unittest.TestCase):
     def test_vaporcut_and_historical_archives_keep_their_own_origin_and_immutable_identity(self):
+        for path in ('release.json', 'appcast.xml', 'downloads.json'):
+            self.assertEqual(m.source_url(path), 'https://vaporcut.com/' + path)
         catalog = m.empty_catalog()
-        for build, stem, origin in [('215', 'Yapwing-0.1.0-private', m.ORIGIN),
-                                    ('225', 'Yaptake-0.1.0-private', m.ORIGIN),
-                                    ('240', 'Yaptake-0.1.0', m.ORIGIN),
+        for build, stem, origin in [('215', 'Yapwing-0.1.0-private', m.YAPTAKE),
+                                    ('225', 'Yaptake-0.1.0-private', m.YAPTAKE),
+                                    ('240', 'Yaptake-0.1.0', m.YAPTAKE),
                                     ('460', 'VaporCut-0.1.0', m.VAPORCUT)]:
             rows, files, package, record = fixture(stem.encode(), build, stem)
             for row in rows:
@@ -50,7 +52,7 @@ class MirrorsTests(unittest.TestCase):
             for history in [None, catalog]:
                 plan = m.current_plan(files.__getitem__, history)
                 self.assertEqual({f['path'] for f in plan}, {f['path'] for f in rows})
-            for other in [m.VAPORCUT if origin == m.ORIGIN else m.ORIGIN, 'https://vaporcut.com.example/', origin + '../']:
+            for other in [m.VAPORCUT if origin == m.YAPTAKE else m.YAPTAKE, 'https://vaporcut.com.example/', origin + '../']:
                 files['release.json'] = m.encode({'schemaVersion': 1, 'release': {**active, 'url': other + path}})
                 with self.subTest(stem=stem, other=other), self.assertRaisesRegex(ValueError, 'canonical'):
                     m.current_plan(files.__getitem__, catalog)
@@ -113,7 +115,7 @@ class MirrorsTests(unittest.TestCase):
             fetch.assert_not_called()
         aliases = [{**row, 'path': row['path'].replace('Yaptake-', 'Yapwing-')} for row in public]
         for attack in (public[:2], public + [public[0]], public + aliases,
-                       [{**public[0], 'path': m.ORIGIN + public[0]['path']}, *public[1:]],
+                       [{**public[0], 'path': m.YAPTAKE + public[0]['path']}, *public[1:]],
                        [{**public[0], 'url': 'https://elsewhere.example/file'}, *public[1:]],
                        [{**public[0], 'length': True}, *public[1:]]):
             with self.subTest(rows=attack), self.assertRaises(ValueError):

@@ -55,7 +55,7 @@ jobs:
           else
             echo "formula=false" >> "$GITHUB_OUTPUT"
           fi
-          if grep -qE '^(Casks/|catalog/|tools/yaptake-|tools/vapor-casks|tools/check-yaptake|tools/check-app-cask|test/|\.github/workflows/)' <<< "$changed"; then
+          if grep -qE '^(Casks/|catalog/|cask_renames\.json$|tools/vaporcut-|tools/vapor-casks|tools/check-vaporcut|tools/check-app-cask|test/|\.github/workflows/)' <<< "$changed"; then
             echo "cask=true" >> "$GITHUB_OUTPUT"
           else
             echo "cask=false" >> "$GITHUB_OUTPUT"
@@ -135,17 +135,24 @@ jobs:
           node --test test/*.test.mjs
           python3 -m unittest discover -s test -p 'test_*.py' -v
           if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
-            git show "$BASE:catalog/yaptake.json" > "$RUNNER_TEMP/previous-yaptake.json"
-            node tools/yaptake-cask.mjs --check "$RUNNER_TEMP/previous-yaptake.json"
+            previous="$RUNNER_TEMP/previous-vaporcut.json"
+            if git cat-file -e "$BASE:catalog/vaporcut.json" 2>/dev/null; then
+              git show "$BASE:catalog/vaporcut.json" > "$previous"
+            else
+              # A base from before the cask was renamed has this record as "yaptake".
+              git show "$BASE:catalog/yaptake.json" > "$previous.old"
+              jq -e '.product = "vaporcut"' "$previous.old" > "$previous"
+            fi
+            node tools/vaporcut-cask.mjs --check "$previous"
           else
-            node tools/yaptake-cask.mjs --check
+            node tools/vaporcut-cask.mjs --check
           fi
           node tools/vapor-casks.mjs --check
           node tools/vapor-formula.mjs --check
           node tools/vapor-field-formula.mjs --check
           node tools/vapor-trail-formula.mjs --check
           node tools/cumulus-formula.mjs --check
-          bash -n tools/check-yaptake-install
+          bash -n tools/check-vaporcut-install
           bash -n tools/check-app-cask
       - name: Match the Cumulus formula to the signed release
         if: contains(fromJSON(needs.changes.outputs.formula_audit), 'cumulus')
@@ -312,7 +319,7 @@ jobs:
           test ! -d "$(brew --cellar)/vapor-field"
 
   cask:
-    name: Yaptake cask
+    name: VaporCut cask
     needs: changes
     if: needs.changes.outputs.cask == 'true'
     runs-on: macos-26
@@ -324,21 +331,21 @@ jobs:
           node-version: '24'
       - name: Tap only this checkout
         run: |
-          tap="$(brew --repository)/Library/Taps/hraness/homebrew-tap"
+          tap="$(brew --repository)/Library/Taps/vaportown/homebrew-tap"
           test ! -e "$tap"
           mkdir -p "$(dirname "$tap")"
           ln -s "$GITHUB_WORKSPACE" "$tap"
       - name: Trust only the cask under test before audit
         run: |
           if brew command trust >/dev/null 2>&1; then
-            brew trust --cask hraness/tap/yaptake
+            brew trust --cask vaportown/tap/vaporcut
           fi
-      - run: brew style --cask hraness/tap/yaptake
+      - run: brew style --cask vaportown/tap/vaporcut
       - name: Audit online when this change updates the cask
-        if: contains(fromJSON(needs.changes.outputs.audit), 'yaptake')
-        run: brew audit --strict --online --cask hraness/tap/yaptake
+        if: contains(fromJSON(needs.changes.outputs.audit), 'vaporcut')
+        run: brew audit --strict --online --cask vaportown/tap/vaporcut
       - name: Verify the signed app, updater, bundled commands and data-preserving uninstall
-        run: tools/check-yaptake-install
+        run: tools/check-vaporcut-install
 
   app-casks:
     name: ${{ matrix.name }} cask

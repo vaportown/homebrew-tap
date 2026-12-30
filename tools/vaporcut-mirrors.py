@@ -16,9 +16,12 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 
 REPO = 'vaportown/homebrew-tap'
 PREFIX = '/repos/' + REPO
+# VaporCut's site build reads this branch and file, and checks the product and
+# the yaptake-VERSION-BUILD-SHA256 tags in it. Those names are published, so
+# new archives use them too.
 BRANCH = 'yaptake-downloads'
 CATALOG = 'yaptake-downloads.json'
-ORIGIN = 'https://yaptake.com/'
+YAPTAKE = 'https://yaptake.com/'
 VAPORCUT = 'https://vaporcut.com/'
 META_LIMIT = 128 * 1024
 INVENTORY_LIMIT = 2 * 1024 * 1024
@@ -57,22 +60,22 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def source_url(path):
-    # Existing installs read the same feed and inventory on both domains.
+    # Both domains serve the same feed and inventory to installed copies.
     # A native package has just one canonical origin, fixed by its filename.
     if path in ('release.json', 'appcast.xml', 'downloads.json'):
-        return ORIGIN + path
+        return VAPORCUT + path
     match = PATH.fullmatch(path) if isinstance(path, str) else None
     need(match, 'Source is outside the exact public package allowlist')
     if match[2].startswith('VaporCut-'):
         need(not match[2].endswith('-private'), 'Unexpected VaporCut archive channel suffix')
         return VAPORCUT + path
-    return ORIGIN + path
+    return YAPTAKE + path
 
 
 def source_open(path, method='GET'):
     url = source_url(path)
     response = build_opener(NoRedirect()).open(Request(url, method=method, headers={
-        'User-Agent': 'Yaptake-immutable-mirror/1', 'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'}), timeout=60)
+        'User-Agent': 'VaporCut-immutable-mirror/1', 'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'}), timeout=60)
     need(response.status == 200 and response.geturl() == url and response.headers.get('Content-Encoding', 'identity') == 'identity', 'Unexpected source response')
     return response
 
@@ -157,7 +160,7 @@ def current_plan(fetch=small_source, catalog=None):
     need(manifest.get('schemaVersion') == 1 and isinstance(release, dict), 'No active native release')
     url = release.get('url')
     need(isinstance(url, str), 'Missing active archive URL')
-    path = url.removeprefix(VAPORCUT if url.startswith(VAPORCUT) else ORIGIN)
+    path = url.removeprefix(VAPORCUT if url.startswith(VAPORCUT) else YAPTAKE)
     match = PATH.fullmatch(path)
     need(match and match[4] == 'zip' and url == source_url(path) and release.get('sha256') == match[1], 'Active release is not the exact canonical native archive')
     length = release.get('sparkle', {}).get('length')
@@ -235,7 +238,7 @@ class GitHub:
 
     def api(self, method, path, value=None):
         need(path == '/installation/repositories' or path.startswith(PREFIX + '/'), 'GitHub API path is outside the selected tap')
-        headers = {'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10', 'User-Agent': 'Yaptake-immutable-mirror/1'}
+        headers = {'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10', 'User-Agent': 'VaporCut-immutable-mirror/1'}
         raw = None if value is None else encode(value)
         if raw is not None:
             headers['Content-Type'] = 'application/json'
@@ -281,7 +284,7 @@ class GitHub:
                     except APIError as create:
                         if create.status != 422:
                             raise
-            body = {'message': 'Record immutable Yaptake archive ' + record['sha256'], 'content': base64.b64encode(encode(result)).decode(), 'branch': BRANCH}
+            body = {'message': 'Record immutable VaporCut archive ' + record['sha256'], 'content': base64.b64encode(encode(result)).decode(), 'branch': BRANCH}
             if sha is not None:
                 body['sha'] = sha
             try:
@@ -303,7 +306,7 @@ class GitHub:
                 need(declared_length(response, ASSET_LIMIT if row['path'].endswith('.zip') else META_LIMIT) == row['length'], 'Source length changed before upload')
                 path = PREFIX + f'/releases/{release_id}/assets?' + urlencode({'name': Path(row['path']).name})
                 connection.putrequest('POST', path)
-                for name, value in {'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10', 'User-Agent': 'Yaptake-immutable-mirror/1', 'Content-Type': 'application/octet-stream', 'Content-Length': str(row['length'])}.items():
+                for name, value in {'Authorization': 'Bearer ' + self.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10', 'User-Agent': 'VaporCut-immutable-mirror/1', 'Content-Type': 'application/octet-stream', 'Content-Length': str(row['length'])}.items():
                     connection.putheader(name, value)
                 connection.endheaders()
                 while block := response.read(64 * 1024):
@@ -423,10 +426,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preflight', action='store_true')
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument('--staged-sha256', type=archive_digest, help='Mirror just the exact archive SHA-256 already listed in yaptake.com/downloads.json')
+    selection.add_argument('--staged-sha256', type=archive_digest, help='Mirror just the exact archive SHA-256 already listed in vaporcut.com/downloads.json')
     selection.add_argument('--include-history', action='store_true', help='Admit the reviewed exact public history seed before the current release')
     args = parser.parse_args()
-    github = GitHub(os.environ.get('YAPTAKE_RELEASE_TOKEN'))
+    github = GitHub(os.environ.get('VAPORCUT_RELEASE_TOKEN'))
     github.preflight()
     if args.preflight:
         print('GitHub App token selects only the exact public tap; no publication attempted')
@@ -434,7 +437,7 @@ def main():
     previous, _ = github.read_catalog()
     plans = []
     if args.include_history:
-        seed = parse(Path('catalog/yaptake-history.json').read_bytes())
+        seed = parse(Path('catalog/vaporcut-history.json').read_bytes())
         need(isinstance(seed, dict) and set(seed) == {'schemaVersion', 'files'} and type(seed['schemaVersion']) is int and seed['schemaVersion'] == 1, 'Invalid reviewed history seed')
         plans.extend(validate_rows(seed['files']).values())
     if args.staged_sha256:
@@ -456,4 +459,4 @@ if __name__ == '__main__':
     try:
         main()
     except (ValueError, OSError, KeyError, TypeError) as error:
-        raise SystemExit(f'Yaptake mirror refused: {error}') from None
+        raise SystemExit(f'VaporCut mirror refused: {error}') from None
