@@ -1,4 +1,4 @@
-name: Update Yaptake
+name: Update VaporCut
 on:
   schedule:
     - cron: '39 4 * * *'
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: update-yaptake-cask
+  group: update-vaporcut-cask
   cancel-in-progress: false
 jobs:
   refresh:
@@ -44,23 +44,23 @@ jobs:
           INSTALLATION_ID: ${{ steps.app.outputs.installation-id }}
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: node tools/check-app-authority.mjs distribution
-      - run: node tools/yaptake-cask.mjs --refresh
+      - run: node tools/vaporcut-cask.mjs --refresh
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         id: pr
         with:
           token: ${{ steps.app.outputs.token }}
-          branch: automation/yaptake-cask
+          branch: automation/vaporcut-cask
           base: main
           delete-branch: true
           sign-commits: true
           add-paths: |
-            Casks/yaptake.rb
-            catalog/yaptake.json
-          commit-message: Update Yaptake to the active signed release
-          title: Update Yaptake to the active signed release
+            Casks/vaporcut.rb
+            catalog/vaporcut.json
+          commit-message: Update VaporCut to the active signed release
+          title: Update VaporCut to the active signed release
           body: |
-            <!-- yaptake-cask-refresh:v1 -->
-            Refresh the generated cask from Yaptake's matching public release and appcast. Version and build both determine updates. Required checks validate the source, exact archive and normal install/uninstall behavior before protected auto-merge.
+            <!-- vaporcut-cask-refresh:v1 -->
+            Refresh the generated cask from VaporCut's matching public release and appcast. Version and build both determine updates. Required checks validate the source, exact archive and normal install/uninstall behavior before protected auto-merge.
       - name: Use protected auto-merge for the exact generated head
         if: steps.pr.outputs.pull-request-number
         env:

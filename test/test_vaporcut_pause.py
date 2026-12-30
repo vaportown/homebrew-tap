@@ -5,7 +5,7 @@ import unittest
 from unittest import mock
 
 
-source = Path(__file__).resolve().parents[1] / 'tools/yaptake-pause-after-run.py'
+source = Path(__file__).resolve().parents[1] / 'tools/vaporcut-pause-after-run.py'
 spec = importlib.util.spec_from_file_location('pause', source)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
@@ -13,14 +13,14 @@ spec.loader.exec_module(m)
 
 class PauseTests(unittest.TestCase):
     def setUp(self):
-        self.run_info = dict(id=41, repository={'full_name': m.REPO}, workflow_id=m.WORKFLOWS['mirror'],
+        self.run_info = dict(id=41, repository={'full_name': m.REPO},
                              event='workflow_dispatch', run_attempt=1, head_branch='main',
-                             path='.github/workflows/mirror-yaptake.yml', status='queued', conclusion=None)
+                             path='.github/workflows/mirror-vaporcut.yml', status='queued', conclusion=None)
         self.history = []
         self.jobs = 0
         self.active = True
         self.latest = 41
-        self.workflow = 'workflows/' + str(m.WORKFLOWS['mirror'])
+        self.workflow = 'workflows/mirror-vaporcut.yml'
         for patch in (mock.patch.object(m, 'api', side_effect=self.api),
                       mock.patch.object(m.time, 'sleep'),
                       mock.patch.object(m.subprocess, 'run', side_effect=self.watch)):
@@ -69,7 +69,8 @@ class PauseTests(unittest.TestCase):
 
     def test_wrong_run_or_later_dispatch_never_pauses(self):
         for key, value in [('repository', {'full_name': 'other/tap'}), ('run_attempt', 2),
-                           ('head_branch', 'other'), ('event', 'schedule'), ('workflow_id', 99)]:
+                           ('head_branch', 'other'), ('event', 'schedule'),
+                           ('path', '.github/workflows/update-vaporcut.yml')]:
             with self.subTest(key=key), mock.patch.dict(self.run_info, {key: value}), self.assertRaises(ValueError):
                 m.finish('mirror', 41)
         self.latest = 99
