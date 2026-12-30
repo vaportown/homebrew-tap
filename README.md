@@ -196,7 +196,8 @@ the mirror workflow for preserving existing download addresses.
 ### Move from the yaptake cask
 
 VaporCut was called Yaptake, and its cask was `yaptake`. If you installed that
-cask, run these commands once, in this order:
+cask, run these commands once, in this order. Until you do, `brew upgrade` skips
+the app without a message, and only the app's own updater installs new versions.
 
 ```sh
 brew update
@@ -206,12 +207,12 @@ brew migrate --cask vaportown/tap/vaporcut
 
 Homebrew [trusts a cask by name](https://docs.brew.sh/Tap-Trust), so it asks
 again for the new one. The move renames Homebrew's record of the install. Your
-app, projects, and preferences stay in place, and the `yaptake` command keeps
-working.
+app, projects, and preferences stay in place.
 
-Check the result with `brew list --cask --versions`. It shows `vaporcut` once
-and doesn't show `yaptake`. If you see something else, or a command stops with
-an error, [find your case in the maintenance guide](docs/vaporcut-distribution.md#move-an-install-from-the-yaptake-cask).
+Check the result with `brew list --cask --versions` and `yaptake --help`. The
+list shows `vaporcut` once and doesn't show `yaptake`. The command prints its
+help. If you see something else, or a command stops with an error,
+[find your case in the maintenance guide](docs/vaporcut-distribution.md#move-an-install-from-the-yaptake-cask).
 
 ## Textmock for Mac
 

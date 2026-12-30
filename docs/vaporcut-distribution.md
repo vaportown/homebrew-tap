@@ -84,12 +84,37 @@ brew migrate --cask vaportown/tap/vaporcut
 
 An install from `hraness/tap`, the earlier address of this tap, takes the same
 commands. `brew update` changes the address and drops the trust that belonged
-to it.
+to it, also for your other apps from `hraness/tap`. Until you trust each one
+again, `brew upgrade` skips it without a message, and
+`brew list --cask --versions` stops with `Refusing to load cask`. Run the
+`brew trust` command in that message.
 
 `brew migrate` prints `Migrating cask yaptake to vaporcut` when it moves the
 install. If it prints nothing, check `brew list --cask --versions`. The steps on
 this page were tested on 2026-12-29 with Homebrew 7.0.24 and the signed releases
 0.1.10, 0.3.1, and 0.4.0.
+
+### The app renamed itself
+
+An app installed as `Yaptake.app` (0.1.10 or earlier) becomes `VaporCut.app`
+after it updates itself and you quit it. Homebrew keeps looking for
+`Yaptake.app`. The `yaptake` command then points to a missing file,
+`brew list --cask --versions` shows the last version Homebrew installed, and
+`brew upgrade` skips the app.
+
+Run the three commands above first. Then let Homebrew take over the app and link
+`vaporcut` and `yaptake` again:
+
+```sh
+brew reinstall --cask --adopt vaportown/tap/vaporcut
+```
+
+`--adopt` leaves the app unchanged. Homebrew then shows the cask’s version, even
+if the app is older. To update the app, choose Check for Updates… in its menu.
+
+Without `--adopt`, the command stops with `It seems there is already an App at`
+and removes Homebrew’s record. The app stays in place. To record it again, run
+`brew install --cask --adopt vaportown/tap/vaporcut`.
 
 ### hraness/tap is still listed
 
@@ -99,19 +124,43 @@ current address. `brew update` can then stop with
 `This command requires the tap vaportown/tap`, or prints nothing and leaves the
 install as it was.
 
+If `brew tap` doesn’t list `vaportown/tap`, you don’t have to reinstall. Run
+`brew untrust vaportown/tap`, then the three commands above. Otherwise, follow
+the steps below.
+
 Reinstall the app from the current address. Projects and preferences stay in
-place.
+place. Remove the old install and the old address first:
 
 ```sh
 brew uninstall --cask yaptake
 brew untap hraness/tap
-brew install --cask vaportown/tap/vaporcut
 ```
 
+If you installed other apps or tools from `hraness/tap`, `brew untap` lists them
+and asks before it uninstalls them. Press `n`. Reinstall each one from the
+current address, then run `brew untap hraness/tap` again. For Vapor Browser:
+
+```sh
+brew uninstall --cask vapor-browser
+brew install --cask vaportown/tap/vapor-browser
+```
+
+Don’t skip `brew untap`. While `brew tap` lists `hraness/tap`, `brew update`
+keeps stopping and Homebrew finds no updates for those apps. Don’t add
+`--force`, which uninstalls them without asking.
+
+Then install VaporCut:
+
+```sh
+brew install --cask --adopt vaportown/tap/vaporcut
+```
+
+`--adopt` takes over a `VaporCut.app` that is already in your Applications
+folder. An app that [renamed itself](#the-app-renamed-itself) stays there when
+you uninstall the `yaptake` cask.
+
 If Homebrew refuses to load an untrusted cask, run the `brew trust` command in
-its message and repeat the step. `brew untap` refuses while other apps from
-`hraness/tap` are installed. Skip it then. Don’t add `--force`, which uninstalls
-those apps.
+its message and repeat the step.
 
 ### Two records of vaporcut
 
@@ -155,7 +204,8 @@ Two files stay only until their reader moves:
 During an approved one-time release, choose a window well away from the
 scheduled times. For a temporarily enabled workflow, save the run ID that
 GitHub returns. Use the matching command below with that numeric ID.
-It follows an existing manual run on `main` and restores the pause.
+It follows an existing manual run on `main` and restores the pause. It refuses
+a run that was started through `mirror-yaptake.yml`.
 
 ```sh
 python3 tools/vaporcut-pause-after-run.py mirror RUN_ID
