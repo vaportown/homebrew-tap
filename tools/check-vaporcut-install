@@ -4,9 +4,9 @@ set -euo pipefail
 [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_OS:-}" == macOS && "${RUNNER_ARCH:-}" == ARM64 ]]
 [[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]]
 : "${RUNNER_TEMP:?A disposable hosted runner is required}"
-appdir="$RUNNER_TEMP/yaptake-brew-apps"
-fixture="$RUNNER_TEMP/yaptake-brew-project/Keep.yaptake"
-current_fixture="$RUNNER_TEMP/yaptake-brew-project/Keep.vaporcut"
+appdir="$RUNNER_TEMP/vaporcut-brew-apps"
+fixture="$RUNNER_TEMP/vaporcut-brew-project/Keep.yaptake"
+current_fixture="$RUNNER_TEMP/vaporcut-brew-project/Keep.vaporcut"
 support="$HOME/Library/Application Support/Yaptake/BrewUninstallFixture.txt"
 [[ ! -e "$appdir" && ! -e "$fixture" && ! -e "$current_fixture" && ! -e "$support" ]]
 mkdir -p "$appdir" "$fixture/.yapwing" "$current_fixture" "$(dirname "$support")"
@@ -16,24 +16,25 @@ printf 'Synthetic project state to retain\n' > "$fixture/.yapwing/state.json"
 printf 'Synthetic preferences to retain\n' > "$support"
 defaults write com.yapwing.app HranessBrewUninstallFixture -string keep
 if brew command trust >/dev/null 2>&1; then
-  brew trust --cask hraness/tap/yaptake
+  brew trust --cask vaportown/tap/vaporcut
 fi
-brew fetch --cask hraness/tap/yaptake
-archive="$(brew --cache --cask hraness/tap/yaptake)"
-receipt="$(node tools/yaptake-cask.mjs --archive "$archive")"
+brew info --cask --json=v2 vaportown/tap/yaptake |
+  jq -e '.casks | length == 1 and .[0].token == "vaporcut" and .[0].old_tokens == ["yaptake"]'
+brew fetch --cask vaportown/tap/vaporcut
+archive="$(brew --cache --cask vaportown/tap/vaporcut)"
+receipt="$(node tools/vaporcut-cask.mjs --archive "$archive")"
 printf '%s\n' "$receipt"
 name="$(jq -er .name <<< "$receipt")"
-commands=(yaptake)
-if [[ "$name" == VaporCut ]]; then commands+=(vaporcut); fi
+commands=(vaporcut yaptake)
 prefix="$(brew --prefix)"
 for cmd in "${commands[@]}"; do
   [[ ! -e "$prefix/bin/$cmd" && ! -L "$prefix/bin/$cmd" ]]
 done
 cleanup() {
-  if brew list --cask yaptake >/dev/null 2>&1; then brew uninstall --cask hraness/tap/yaptake; fi
+  if brew list --cask vaporcut >/dev/null 2>&1; then brew uninstall --cask vaportown/tap/vaporcut; fi
 }
 trap cleanup EXIT
-brew install --cask --appdir="$appdir" hraness/tap/yaptake
+brew install --cask --appdir="$appdir" vaportown/tap/vaporcut
 app="$appdir/$name.app"
 helpers="$app/Contents/Helpers"
 [[ -d "$app" && ! -L "$app" && -f "$helpers/yaptake" && ! -L "$helpers/yaptake" ]]
@@ -47,16 +48,14 @@ plutil -convert json -o - "$app/Contents/Info.plist" | jq -e --argjson release "
   .CFBundleShortVersionString == $release.version and .CFBundleVersion == $release.build and
   .SUFeedURL == $release.feedURL and .SUPublicEDKey == $release.publicEDKey and
   .SUVerifyUpdateBeforeExtraction == true'
-if [[ "$name" == VaporCut ]]; then
-  [[ -L "$helpers/vaporcut" && "$(readlink "$helpers/vaporcut")" == yaptake ]]
-fi
+[[ -L "$helpers/vaporcut" && "$(readlink "$helpers/vaporcut")" == yaptake ]]
 for cmd in "${commands[@]}"; do
   link="$prefix/bin/$cmd"
   [[ -L "$link" && -x "$link" && "$link" -ef "$helpers/yaptake" && "$(command -v "$cmd")" == "$link" ]]
   "$link" --help > "$RUNNER_TEMP/$cmd-brew-help.txt"
   grep -Fiq "$name " "$RUNNER_TEMP/$cmd-brew-help.txt"
 done
-brew uninstall --cask hraness/tap/yaptake
+brew uninstall --cask vaportown/tap/vaporcut
 [[ ! -e "$app" ]]
 for cmd in "${commands[@]}"; do
   [[ ! -e "$prefix/bin/$cmd" && ! -L "$prefix/bin/$cmd" ]]

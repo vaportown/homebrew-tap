@@ -12,7 +12,8 @@ import time
 
 
 REPO = 'vaportown/homebrew-tap'
-WORKFLOWS = {'mirror': 418682370, 'update': 418682371}
+# GitHub's API takes a workflow's file name in place of its number.
+WORKFLOWS = {'mirror': 'mirror-vaporcut.yml', 'update': 'update-vaporcut.yml'}
 
 
 def api(route, *, disable=False):
@@ -52,9 +53,8 @@ def pause(workflow, run_id):
 def run_info(kind, run_id):
     run = api(f'runs/{run_id}')
     if not (run['id'] == run_id and run['repository']['full_name'] == REPO
-            and run['workflow_id'] == WORKFLOWS[kind] and run['run_attempt'] == 1
-            and run['event'] == 'workflow_dispatch' and run['head_branch'] == 'main'
-            and run['path'] == f'.github/workflows/{kind}-yaptake.yml'):
+            and run['path'] == f'.github/workflows/{WORKFLOWS[kind]}' and run['run_attempt'] == 1
+            and run['event'] == 'workflow_dispatch' and run['head_branch'] == 'main'):
         raise ValueError('Expected the original manual run of this workflow on main')
     return run
 
