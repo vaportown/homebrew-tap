@@ -219,9 +219,14 @@ Make a conversation at [textmock.com](https://textmock.com/) in your browser.
 Its Mac app ended with version 1.0.22, and the download is gone. The `textmock`
 cask is disabled, effective 2026-12-30, so Homebrew refuses new installations.
 
-If you installed the app earlier, disabling the cask changes nothing on your
-Mac. `brew uninstall --cask vaportown/tap/textmock` removes the app and the
-command and leaves your conversations and settings in place.
+If you installed the app earlier, it stays on your Mac, and `brew upgrade` warns
+that the cask is disabled. Only the app can open the conversations you made in
+it, and you can't install it again. Before you remove it, save the images and
+videos you want. To keep a conversation you can edit, choose **Share Link** in
+the app and open that link in your browser. The link holds smaller copies of the
+photos.
+
+`brew uninstall --cask vaportown/tap/textmock` removes the app and the command.
 
 ## Retired Valhalla formula
 
