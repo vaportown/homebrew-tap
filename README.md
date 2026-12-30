@@ -223,8 +223,9 @@ If you installed the app earlier, it stays on your Mac, and `brew upgrade` warns
 that the cask is disabled. Only the app can open the conversations you made in
 it, and you can't install it again. Before you remove it, save the images and
 videos you want. To keep a conversation you can edit, choose **Share Link** in
-the app and open that link in your browser. The link holds smaller copies of the
-photos.
+the app, open that link in your browser, and choose **Make a Copy**. The link
+holds smaller copies of the photos, and leaves out your notes and any photos
+that don't fit.
 
 `brew uninstall --cask vaportown/tap/textmock` removes the app and the command.
 
