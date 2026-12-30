@@ -1,10 +1,9 @@
 # Vapor & Hraness Homebrew tap
 
-This tap installs four Mac apps ([Vapor for Mac](#vapor-for-mac),
-[Vapor Browser](#vapor-browser), [VaporCut](#vaporcut), and
-[Textmock for Mac](#textmock-for-mac)) and five command-line tools
-([Vapor CLI](#vapor-cli), [Vapor Field](#vapor-field), [Vapor Grid](#vapor-grid),
-[Vapor Trail](#vapor-trail),
+This tap installs three Mac apps ([Vapor for Mac](#vapor-for-mac),
+[Vapor Browser](#vapor-browser), and [VaporCut](#vaporcut)) and five
+command-line tools ([Vapor CLI](#vapor-cli), [Vapor Field](#vapor-field),
+[Vapor Grid](#vapor-grid), [Vapor Trail](#vapor-trail),
 and [Cumulus](#cumulus)).
 You need [Homebrew](https://brew.sh).
 
@@ -214,26 +213,21 @@ list shows `vaporcut` once and doesn't show `yaptake`. The command prints its
 help. If you see something else, or a command stops with an error,
 [find your case in the maintenance guide](docs/vaporcut-distribution.md#move-an-install-from-the-yaptake-cask).
 
-## Textmock for Mac
+## Retired Textmock cask
 
-[Textmock](https://textmock.com/mac) lets you write both sides of an
-iMessage-style conversation and save it as an image or video. It runs on
-macOS 14 or later.
+Make a conversation at [textmock.com](https://textmock.com/) in your browser.
+Its Mac app ended with version 1.0.22, and the download is gone. The `textmock`
+cask is disabled, effective 2026-12-30, so Homebrew refuses new installations.
 
-```sh
-brew install --cask vaportown/tap/textmock
-textmock --help
-open -a Textmock
-```
+If you installed the app earlier, it stays on your Mac, and `brew upgrade` warns
+that the cask is disabled. Only the app can open the conversations you made in
+it, and you can't install it again. Before you remove it, save the images and
+videos you want. To keep a conversation you can edit, choose **Share Link** in
+the app, open that link in your browser, and choose **Make a Copy**. The link
+holds smaller copies of the photos, and leaves out your notes and any photos
+that don't fit.
 
-The cask links the `textmock` command, so you don't need **Install Command-Line
-Tool…**. The command runs one method of Textmock's agent API in the open app.
-Follow [Use a coding agent](https://textmock.com/docs/agents) to create, edit and
-export a conversation from Terminal or a coding agent.
-
-The app updates itself, and the command updates with it.
-`brew uninstall --cask vaportown/tap/textmock` removes the app and the command and
-leaves your conversations and settings in place.
+`brew uninstall --cask vaportown/tap/textmock` removes the app and the command.
 
 ## Retired Valhalla formula
 
