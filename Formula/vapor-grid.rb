@@ -3,28 +3,28 @@
 class VaporGrid < Formula
   desc "Queue commands and run named checks on trusted computers"
   homepage "https://vapor.town/grid"
-  version "20261231"
+  version "20270101"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/vaportown/vapor-grid/releases/download/v2026.12.31/vapor-grid-aarch64-apple-darwin"
-      sha256 "c5d576ea6db028b7f114769f3cc20ea8d4ec391de323f7f05f0f0eb8ddb9ba7a"
+      url "https://github.com/vaportown/vapor-grid/releases/download/v2027.1.1/vapor-grid-aarch64-apple-darwin"
+      sha256 "05d76c8652bd6bc6ec5d0b17b7e17aafbc85e58bc845bb453a8ae08663416970"
     end
     on_intel do
-      url "https://github.com/vaportown/vapor-grid/releases/download/v2026.12.31/vapor-grid-x86_64-apple-darwin"
-      sha256 "78e94fff017d639c41f3dea60f88eefc974817e2e02237b0503ec7c03021669a"
+      url "https://github.com/vaportown/vapor-grid/releases/download/v2027.1.1/vapor-grid-x86_64-apple-darwin"
+      sha256 "f7ca7f68e002b7120e2ccf73b09e129cf5b8675afed727deac961c7a76f480a7"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/vaportown/vapor-grid/releases/download/v2026.12.31/vapor-grid-aarch64-unknown-linux-musl"
-      sha256 "da322f37fc007551a74da3aea12994e2bb899a12a75844d7378cadf0914476fa"
+      url "https://github.com/vaportown/vapor-grid/releases/download/v2027.1.1/vapor-grid-aarch64-unknown-linux-musl"
+      sha256 "862ec8190790b3f6330617394c0090d053a773a635e78a34be36cede70879642"
     end
     on_intel do
-      url "https://github.com/vaportown/vapor-grid/releases/download/v2026.12.31/vapor-grid-x86_64-unknown-linux-musl"
-      sha256 "2da496336f36a9ea2108a321638259e5935f55373e3c5ce757b73212e0937187"
+      url "https://github.com/vaportown/vapor-grid/releases/download/v2027.1.1/vapor-grid-x86_64-unknown-linux-musl"
+      sha256 "be5848f23cad3d479395632545977aace8375953ee0207b309da07718a10b9ce"
     end
   end
 
@@ -38,7 +38,7 @@ class VaporGrid < Formula
     ENV["VAPOR_GRID_STATE"] = testpath/"state"
     ENV["VAPOR_GRID_LOAD"] = "0"
     ENV["VAPOR_GRID_SQUEEZE"] = "0"
-    assert_equal "vapor-grid 2026.12.31", shell_output("#{bin}/vapor-grid --version").strip
+    assert_equal "vapor-grid 2027.1.1", shell_output("#{bin}/vapor-grid --version").strip
     assert_match "Remote checks are off.", shell_output("#{bin}/vapor-grid hosts")
     assert_match "No saved checks.", shell_output("#{bin}/vapor-grid check")
     assert_equal "ready", shell_output("#{bin}/vapor-grid run --lane demo -- /bin/echo ready").strip

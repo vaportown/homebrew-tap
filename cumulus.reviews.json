@@ -25,9 +25,9 @@
   },
   "grid.install": {
     "assessment": "supported",
-    "date": "2026-12-31",
-    "evidence": "The four formula downloads matched SHA256SUMS and the builds from vaportown/vapor-grid main 4c62694d, run 53057218742. GitHub release verification passed for v2026.12.31 and each of its eight files. With the Apple silicon binary, vapor grid hosts and vapor-grid hosts agreed in a fresh home with remote checks off. The version, local lane, saved check, empty queue, and two-way matrix tests passed. The installer kept the same binary on a second run. Both Linux architectures passed the native, batch, and loopback SSH tests in that run.",
-    "fingerprint": "0d64b07be95eb0351d45ada42bcc5cde61ca991ddbc77aa3963f18e570d7babc"
+    "date": "2027-01-01",
+    "evidence": "Vapor Grid v2027.1.1, release 506010972 at 1ac81508. GitHub verified the release and all eight assets. The four formula hashes match fresh macOS and Linux downloads. In a temporary home on Apple silicon, vapor grid hosts and vapor-grid hosts listed only the local computer with remote checks off. A local command and a saved check returned the expected text on first and repeat installation.",
+    "fingerprint": "95b227e09a8cfc60c2b526cfcafac1967c64f38378054446cb5b4ed0a9ba0cec"
   },
   "review.check": {
     "assessment": "supported",
