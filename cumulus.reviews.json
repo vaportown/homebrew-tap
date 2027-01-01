@@ -26,8 +26,8 @@
   "grid.install": {
     "assessment": "supported",
     "date": "2027-01-01",
-    "evidence": "Vapor Grid v2027.1.1+4, release 506199115 at 48e05f69. GitHub verified the immutable release and all eight files. Separate downloads matched the staged files and all four formula checksums. In a temporary home on Apple silicon, Vapor and Grid listed the same local host with remote checks off. With simulated idle load, a local command, saved check, empty queue, and two-way split passed. A repeat install kept the same executable.",
-    "fingerprint": "b060aacf3e19fcef9259ae571b559be1ae12620e0ab384ca3c65608b5f260da7"
+    "evidence": "Vapor Grid v2027.1.1+5, release 506561289 at 1be2ea0a. GitHub verified the immutable release and its eight files. Separate downloads matched both architectures on macOS and Linux against the staged executables and formula hashes. In an isolated Apple silicon home, Vapor and Grid showed the local host with remote checks off. The lane, saved command, empty queue, and two-way split passed under simulated idle load. A second installation kept the executable.",
+    "fingerprint": "7f8990cb4cf29797d3dd4c34e83478860fba598fbc924e6b85901684b82de72e"
   },
   "review.check": {
     "assessment": "supported",
